@@ -2,7 +2,7 @@
 .homepage {
   width: 100%;
   overflow-x: hidden;
-  background: #ffffff;
+  background: transparent;
 }
 
 /* Navigation Bar */
@@ -36,7 +36,7 @@
 .nav-logo {
   font-size: 1.5rem;
   font-weight: 700;
-  color: #667eea;
+  color: var(--torii-red);
   cursor: pointer;
 }
 
@@ -64,14 +64,14 @@
 }
 
 .nav-service-link:hover {
-  background: rgba(102, 126, 234, 0.1);
-  color: #667eea;
+  background: rgba(230, 74, 25, 0.1);
+  color: var(--torii-red);
 }
 
 .nav-exercise-link {
-  background: rgba(102, 126, 234, 0.1);
-  border: 1px solid rgba(102, 126, 234, 0.3);
-  color: #667eea;
+  background: rgba(230, 74, 25, 0.1);
+  border: 1px solid rgba(230, 74, 25, 0.3);
+  color: var(--torii-red);
   cursor: pointer;
   padding: 6px 10px;
   border-radius: 8px;
@@ -83,9 +83,10 @@
 }
 
 .nav-exercise-link:hover {
-  background: #667eea;
-  border-color: #667eea;
+  background: var(--torii-red);
+  border-color: var(--torii-red);
   transform: scale(1.1);
+  color: white;
 }
 
 /* Auth Buttons */
@@ -96,7 +97,7 @@
 
 .btn-login-header {
   padding: 10px 24px;
-  background: #667eea;
+  background: var(--torii-red);
   color: white;
   border: none;
   border-radius: 25px;
@@ -104,13 +105,13 @@
   font-size: 0.95rem;
   cursor: pointer;
   transition: all 0.3s ease;
-  box-shadow: 0 4px 12px rgba(102, 126, 234, 0.3);
+  box-shadow: 0 4px 12px rgba(230, 74, 25, 0.3);
 }
 
 .btn-login-header:hover {
-  background: #5a67d8;
+  background: var(--torii-red-dark);
   transform: translateY(-2px);
-  box-shadow: 0 6px 16px rgba(102, 126, 234, 0.4);
+  box-shadow: 0 6px 16px rgba(230, 74, 25, 0.4);
 }
 
 /* User Menu in Navigation */
@@ -125,9 +126,9 @@
   align-items: center;
   gap: 10px;
   padding: 8px 16px;
-  background: rgba(102, 126, 234, 0.1);
-  border: 2px solid #667eea;
-  color: #667eea;
+  background: rgba(230, 74, 25, 0.1);
+  border: 2px solid var(--torii-red);
+  color: var(--torii-red);
   border-radius: 25px;
   cursor: pointer;
   font-size: 0.95rem;
@@ -136,7 +137,7 @@
 }
 
 .nav-profile-button:hover {
-  background: #667eea;
+  background: var(--torii-red);
   color: white;
 }
 
@@ -145,21 +146,21 @@
   height: 40px;
   border-radius: 50%;
   object-fit: cover;
-  border: 2px solid #667eea;
+  border: 2px solid var(--torii-red);
 }
 
 .nav-user-avatar-placeholder {
   width: 40px;
   height: 40px;
   border-radius: 50%;
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  background: linear-gradient(135deg, var(--torii-red) 0%, var(--torii-red-dark) 100%);
   color: white;
   display: flex;
   align-items: center;
   justify-content: center;
   font-weight: 700;
   font-size: 1.1rem;
-  border: 2px solid #667eea;
+  border: 2px solid var(--torii-red);
 }
 
 .nav-user-name {
@@ -194,8 +195,9 @@
 
 .btn-start-now {
   padding: 16px 32px;
-  background: white;
-  color: #667eea;
+  background: rgba(255, 255, 255, 0.9);
+  backdrop-filter: blur(5px);
+  color: var(--torii-red-dark);
   border: none;
   border-radius: 30px;
   font-size: 1.1rem;
@@ -210,10 +212,10 @@
   box-shadow: 0 8px 25px rgba(0,0,0,0.2);
 }
 
-/* Hero Section - New Design */
+/* Hero Section - Torii Design */
 .hero-new {
   min-height: 100vh;
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  background: linear-gradient(135deg, #8A250C 0%, var(--torii-red) 100%);
   padding: 120px 24px 80px;
   position: relative;
   overflow: hidden;
@@ -222,12 +224,19 @@
 .hero-new::before {
   content: '';
   position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
   bottom: 0;
-  background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.05'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
-  opacity: 0.3;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 800px;
+  height: 600px;
+  background: 
+    linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)) center 20px / 600px 30px no-repeat,
+    linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)) center 70px / 500px 20px no-repeat,
+    linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)) 150px 20px / 40px 580px no-repeat,
+    linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)) 610px 20px / 40px 580px no-repeat;
+  opacity: 0.15;
+  z-index: 0;
+  pointer-events: none;
 }
 
 .hero-container {
@@ -253,10 +262,11 @@
 }
 
 .gradient-text-new {
-  background: linear-gradient(135deg, #ffd89b 0%, #19547b 100%);
+  background: linear-gradient(135deg, #FFD1DC 0%, #FFF0F5 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
+  text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
 }
 
 .hero-subtitle-new {

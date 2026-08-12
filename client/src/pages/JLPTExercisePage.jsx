@@ -37,7 +37,7 @@ function JLPTExercisePage({ onBack, level, user }) {
             'e'
           ],
           correctAnswer: 0,
-          explanation: '「あ」は「a」と読みます。ひらがなの最初の文字です。'
+          explanation: 'Chữ "あ" được đọc là "a". Đây là ký tự đầu tiên trong bảng chữ cái Hiragana.'
         },
         {
           id: 2,
@@ -52,7 +52,7 @@ function JLPTExercisePage({ onBack, level, user }) {
             'Goodbye'
           ],
           correctAnswer: 1,
-          explanation: '「こんにちは」は昼間の挨拶で、「Hello」や「Good afternoon」の意味です。'
+          explanation: '"こんにちは" (Konnichiwa) là lời chào dùng vào ban ngày, có nghĩa là "Xin chào" hoặc "Chào buổi chiều".'
         },
         {
           id: 3,
@@ -65,7 +65,7 @@ function JLPTExercisePage({ onBack, level, user }) {
             'に'
           ],
           correctAnswer: 0,
-          explanation: '「〜は」は主題を表す助詞です。「私は学生です」という意味になります。'
+          explanation: 'Trợ từ "は" (wa) dùng để chỉ chủ đề của câu. "私は学生です" có nghĩa là "Tôi là học sinh".'
         },
         {
           id: 4,
@@ -82,7 +82,7 @@ function JLPTExercisePage({ onBack, level, user }) {
             'よん'
           ],
           correctAnswer: 0,
-          explanation: '「一」は「いち」と読みます。数字の「1」を表す漢字です。'
+          explanation: 'Chữ Hán "一" được đọc là "ichi", tượng trưng cho số 1.'
         },
         {
           id: 5,
@@ -97,7 +97,7 @@ function JLPTExercisePage({ onBack, level, user }) {
             'Please'
           ],
           correctAnswer: 1,
-          explanation: '「ありがとう」は「Thank you」の意味で、感謝を表す言葉です。'
+          explanation: '"ありがとう" (Arigatou) có nghĩa là "Cảm ơn", dùng để bày tỏ sự biết ơn.'
         }
       ],
       n4: [
@@ -116,7 +116,7 @@ function JLPTExercisePage({ onBack, level, user }) {
             'がくこ'
           ],
           correctAnswer: 0,
-          explanation: '「学校」は「がっこう」と読みます。「学」は音読みで「がく」、「校」は「こう」ですが、連濁により「がっこう」となります。'
+          explanation: 'Từ "学校" đọc là "gakkou" (Trường học). Tuy "学" đọc là "gaku", nhưng khi ghép âm sẽ xảy ra hiện tượng biến âm thành "gakkou".'
         },
         {
           id: 2,
@@ -131,7 +131,7 @@ function JLPTExercisePage({ onBack, level, user }) {
             'ショッピング'
           ],
           correctAnswer: 0,
-          explanation: '公園で行う運動として最も適切なのは「ジョギング」です。'
+          explanation: 'Hoạt động thể dục phù hợp nhất diễn ra ở công viên trong các đáp án là "ジョギング" (chạy bộ).'
         },
         {
           id: 3,
@@ -144,7 +144,7 @@ function JLPTExercisePage({ onBack, level, user }) {
             'を'
           ],
           correctAnswer: 0,
-          explanation: '「〜と」は一緒に行動する相手を表す助詞です。'
+          explanation: 'Trợ từ "と" (to) được dùng để chỉ đối tượng cùng thực hiện một hành động (cùng với ai đó).'
         },
         {
           id: 4,
@@ -158,7 +158,7 @@ function JLPTExercisePage({ onBack, level, user }) {
             '楽しくなかった'
           ],
           correctAnswer: 1,
-          explanation: '文章では「友達と買い物に行きました」と明確に述べられています。'
+          explanation: 'Đoạn văn đã nêu rõ ràng là "友達と買い物に行きました" (Tôi đã đi mua sắm cùng bạn).'
         },
         {
           id: 5,
@@ -171,7 +171,7 @@ function JLPTExercisePage({ onBack, level, user }) {
             'Cheap'
           ],
           correctAnswer: 1,
-          explanation: '「便利」は「Convenient」の意味で、使いやすい、都合が良いという意味です。'
+          explanation: '"便利" (benri) có nghĩa là "tiện lợi", dễ sử dụng hoặc thuận tiện.'
         }
       ],
       n3: [
@@ -190,7 +190,7 @@ function JLPTExercisePage({ onBack, level, user }) {
             'きょうさい'
           ],
           correctAnswer: 0,
-          explanation: '「経済」は「けいざい」と読みます。経済活動や経済学を表す言葉です。'
+          explanation: 'Từ "経済" đọc là "keizai" (Kinh tế), dùng để chỉ các hoạt động kinh tế hoặc ngành kinh tế học.'
         },
         {
           id: 2,
@@ -203,7 +203,7 @@ function JLPTExercisePage({ onBack, level, user }) {
             '持っていた'
           ],
           correctAnswer: 0,
-          explanation: '「持っていく」は話し手から離れる方向への移動を表します。'
+          explanation: '"持っていく" (motte iku) biểu thị hành động mang một vật rời xa khỏi vị trí của người nói.'
         },
         {
           id: 3,
@@ -219,7 +219,7 @@ function JLPTExercisePage({ onBack, level, user }) {
             '冬には桜が咲きます'
           ],
           correctAnswer: 2,
-          explanation: '文章では春夏秋冬それぞれの特徴が述べられています。'
+          explanation: 'Đoạn văn miêu tả đặc điểm riêng biệt của bốn mùa: xuân, hạ, thu, đông.'
         },
         {
           id: 4,
@@ -232,7 +232,7 @@ function JLPTExercisePage({ onBack, level, user }) {
             'To postpone'
           ],
           correctAnswer: 1,
-          explanation: '「実施する」は計画などを実際に行うことを意味します。'
+          explanation: '"実施する" (jisshi suru) mang ý nghĩa tiến hành hoặc thực hiện một kế hoạch nào đó trong thực tế.'
         },
         {
           id: 5,
@@ -245,7 +245,7 @@ function JLPTExercisePage({ onBack, level, user }) {
             'または'
           ],
           correctAnswer: 0,
-          explanation: '「〜だけでなく」は「not only... but also」の意味で、追加の情報を表します。'
+          explanation: 'Mẫu câu "〜だけでなく" có nghĩa là "không chỉ... mà còn...", dùng để bổ sung thêm thông tin.'
         }
       ],
       n2: [
@@ -261,7 +261,7 @@ function JLPTExercisePage({ onBack, level, user }) {
             'げんけい'
           ],
           correctAnswer: 0,
-          explanation: '「環境」は「かんきょう」と読みます。周囲の状況や自然環境を表す言葉です。'
+          explanation: 'Từ "環境" đọc là "kankyou" (Môi trường), dùng để chỉ hoàn cảnh xung quanh hoặc môi trường tự nhiên.'
         },
         {
           id: 2,
@@ -274,7 +274,7 @@ function JLPTExercisePage({ onBack, level, user }) {
             'ように'
           ],
           correctAnswer: 0,
-          explanation: '「〜にもかかわらず」は逆接を表し、「despite」の意味です。'
+          explanation: 'Mẫu câu "〜にもかかわらず" biểu thị sự nhượng bộ, nghịch lý, có nghĩa là "mặc dù...".'
         },
         {
           id: 3,
@@ -288,7 +288,7 @@ function JLPTExercisePage({ onBack, level, user }) {
             'コミュニケーションは不要だ'
           ],
           correctAnswer: 2,
-          explanation: '筆者は技術の利点と問題点を述べた上で、バランスの必要性を主張しています。'
+          explanation: 'Sau khi nêu ra những mặt lợi và hại của công nghệ, tác giả nhấn mạnh sự cần thiết của việc cân bằng.'
         },
         {
           id: 4,
@@ -301,7 +301,7 @@ function JLPTExercisePage({ onBack, level, user }) {
             'To ignore'
           ],
           correctAnswer: 1,
-          explanation: '「促進する」は物事の進行を早めたり、発展を助けることを意味します。'
+          explanation: '"促進する" (sokushin suru) mang ý nghĩa thúc đẩy, đẩy nhanh tiến độ hoặc hỗ trợ sự phát triển.'
         },
         {
           id: 5,
@@ -314,7 +314,7 @@ function JLPTExercisePage({ onBack, level, user }) {
             'がち'
           ],
           correctAnswer: 0,
-          explanation: '「〜べく」は目的を表し、「in order to」の意味です。'
+          explanation: 'Mẫu ngữ pháp "〜べく" diễn tả mục đích, mang ý nghĩa "để (làm gì đó)".'
         }
       ],
       n1: [
@@ -330,7 +330,7 @@ function JLPTExercisePage({ onBack, level, user }) {
             'げんじょ'
           ],
           correctAnswer: 0,
-          explanation: '「顕著」は「けんちょ」と読みます。明らかで目立つという意味です。'
+          explanation: 'Từ "顕著" đọc là "kencho" (Nổi bật, rõ rệt), có nghĩa là rất rõ ràng và dễ nhận thấy.'
         },
         {
           id: 2,
@@ -343,7 +343,7 @@ function JLPTExercisePage({ onBack, level, user }) {
             'あるから'
           ],
           correctAnswer: 0,
-          explanation: '「〜あっての」は「〜があってこそ」という意味で、不可欠な条件を表します。'
+          explanation: 'Mẫu ngữ pháp "〜あっての" mang ý nghĩa "nhờ có... mới có...", biểu thị một điều kiện không thể thiếu.'
         },
         {
           id: 3,
@@ -357,7 +357,7 @@ function JLPTExercisePage({ onBack, level, user }) {
             'グローバル化は不要だ'
           ],
           correctAnswer: 2,
-          explanation: '筆者は表面的な理解を超えた深層的な文化理解と共存の姿勢の重要性を主張しています。'
+          explanation: 'Tác giả nhấn mạnh tầm quan trọng của việc thấu hiểu văn hóa ở tầng sâu (hơn là hiểu hời hợt) và thái độ chung sống hòa bình.'
         },
         {
           id: 4,
@@ -370,7 +370,7 @@ function JLPTExercisePage({ onBack, level, user }) {
             'To ignore'
           ],
           correctAnswer: 1,
-          explanation: '「顕在化する」は隠れていたものが明らかになることを意味します。'
+          explanation: '"顕在化する" (kenzaika suru) mang ý nghĩa phơi bày ra, hiện hình (những thứ đang bị che giấu).'
         },
         {
           id: 5,
@@ -383,7 +383,7 @@ function JLPTExercisePage({ onBack, level, user }) {
             'ものの'
           ],
           correctAnswer: 0,
-          explanation: '「〜にして」は「〜でありながら」という意味で、両立する性質を表します。'
+          explanation: 'Mẫu ngữ pháp "〜にして" mang ý nghĩa "đồng thời là...", dùng để chỉ hai tính chất cùng tồn tại.'
         }
       ]
     }
@@ -406,6 +406,21 @@ function JLPTExercisePage({ onBack, level, user }) {
   const handleAnswerSelect = (index) => {
     if (!showFeedback) {
       setSelectedAnswer(index)
+      
+      // Auto check answer
+      setShowFeedback(true)
+      const isCorrect = index === questions[currentQuestion].correctAnswer
+      
+      const newAnswers = [...userAnswers]
+      newAnswers[currentQuestion] = {
+        selected: index,
+        correct: isCorrect
+      }
+      setUserAnswers(newAnswers)
+
+      if (isCorrect) {
+        setScore(prev => prev + 1)
+      }
     }
   }
 
@@ -645,15 +660,7 @@ function JLPTExercisePage({ onBack, level, user }) {
                 ← 前へ
               </button>
             )}
-            {!showFeedback ? (
-              <button
-                className="btn btn-primary"
-                onClick={handleCheckAnswer}
-                disabled={selectedAnswer === null}
-              >
-                答えを確認
-              </button>
-            ) : (
+            {showFeedback && (
               <button className="btn btn-primary" onClick={handleNextQuestion}>
                 {currentQuestion < questions.length - 1 ? '次へ →' : '結果を見る'}
               </button>

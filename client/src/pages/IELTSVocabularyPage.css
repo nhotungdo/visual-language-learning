@@ -1,0 +1,326 @@
+.ielts-vocab-page {
+  min-height: 100vh;
+  padding: 40px 20px;
+  background: linear-gradient(135deg, #1a0b14 0%, #2c0e18 100%); /* Deep red/dark theme */
+  position: relative;
+  z-index: 1;
+}
+
+/* Background aesthetic pattern (Subtle Japanese waves) */
+.ielts-vocab-page::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background-image: radial-gradient(rgba(231, 76, 60, 0.05) 2px, transparent 2px);
+  background-size: 30px 30px;
+  z-index: -1;
+  pointer-events: none;
+}
+
+.vocab-header {
+  text-align: center;
+  margin-bottom: 40px;
+  position: relative;
+  padding-top: 20px;
+}
+
+.vocab-header h2 {
+  font-size: 3rem;
+  color: #fff;
+  margin-bottom: 10px;
+  font-family: 'Outfit', sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  text-shadow: 0 0 20px rgba(231, 76, 60, 0.6);
+}
+
+.vocab-header p {
+  color: #ffb8c6; /* Soft sakura pink */
+  font-size: 1.1rem;
+}
+
+.back-btn-vocab {
+  position: absolute;
+  left: 20px;
+  top: 20px;
+  background: rgba(231, 76, 60, 0.2);
+  border: 1px solid rgba(231, 76, 60, 0.4);
+  color: white;
+  padding: 10px 20px;
+  border-radius: 30px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 600;
+  transition: all 0.3s ease;
+  backdrop-filter: blur(10px);
+}
+
+.back-btn-vocab:hover {
+  background: rgba(231, 76, 60, 0.8);
+  transform: translateX(-5px);
+  box-shadow: 0 5px 15px rgba(231, 76, 60, 0.4);
+}
+
+/* Band Selector Tabs */
+.band-selector {
+  display: flex;
+  gap: 15px;
+  overflow-x: auto;
+  padding: 10px 20px 20px 20px;
+  justify-content: center;
+  margin-bottom: 40px;
+  scrollbar-width: none; /* Firefox */
+}
+
+.band-selector::-webkit-scrollbar {
+  display: none; /* Safari and Chrome */
+}
+
+.band-btn {
+  padding: 12px 24px;
+  border-radius: 30px;
+  border: 1px solid rgba(255, 117, 140, 0.2);
+  background: rgba(255, 255, 255, 0.05);
+  color: #ffb8c6;
+  cursor: pointer;
+  font-weight: 600;
+  white-space: nowrap;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  backdrop-filter: blur(10px);
+  font-family: 'Outfit', sans-serif;
+}
+
+.band-btn:hover {
+  background: rgba(255, 117, 140, 0.15);
+  transform: translateY(-2px);
+}
+
+.band-btn.active {
+  background: linear-gradient(135deg, #e74c3c 0%, #c0392b 100%);
+  color: white;
+  border-color: transparent;
+  box-shadow: 0 8px 20px rgba(231, 76, 60, 0.4);
+  transform: translateY(-3px);
+}
+
+/* Vocabulary Grid */
+.vocab-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 25px;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+.vocab-card {
+  background: rgba(44, 20, 30, 0.6); /* Glassmorphism on dark red */
+  border: 1px solid rgba(255, 117, 140, 0.2);
+  border-radius: 20px;
+  padding: 30px 20px;
+  cursor: pointer;
+  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  position: relative;
+  overflow: hidden;
+  backdrop-filter: blur(10px);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  min-height: 180px;
+}
+
+/* Japanese pattern in card background */
+.vocab-card::before {
+  content: '';
+  position: absolute;
+  top: 0; right: 0;
+  width: 120px; height: 120px;
+  background: radial-gradient(circle at top right, rgba(231, 76, 60, 0.15), transparent 70%);
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  pointer-events: none;
+}
+
+.vocab-card:hover {
+  transform: translateY(-10px);
+  background: rgba(44, 20, 30, 0.8);
+  border-color: rgba(231, 76, 60, 0.6);
+  box-shadow: 0 15px 30px rgba(0, 0, 0, 0.4), 0 0 20px rgba(231, 76, 60, 0.3);
+}
+
+.vocab-card:hover::before {
+  opacity: 1;
+}
+
+.vocab-card.selected {
+  background: rgba(231, 76, 60, 0.15);
+  border-color: #e74c3c;
+  box-shadow: inset 0 0 20px rgba(231, 76, 60, 0.1), 0 10px 30px rgba(0, 0, 0, 0.4);
+}
+
+.vocab-word {
+  font-size: 2.2rem;
+  font-weight: 700;
+  color: #fff;
+  margin-bottom: 10px;
+  font-family: 'Outfit', sans-serif;
+  letter-spacing: 1px;
+}
+
+.vocab-type {
+  font-size: 0.9rem;
+  color: #ffb8c6;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  margin-bottom: 15px;
+  font-weight: 600;
+  background: rgba(231, 76, 60, 0.2);
+  padding: 4px 12px;
+  border-radius: 20px;
+}
+
+.vocab-meaning {
+  font-size: 1.2rem;
+  color: #e2e8f0;
+}
+
+/* Detail Panel Glassmorphism */
+.vocab-detail-panel {
+  max-width: 800px;
+  margin: 50px auto 0;
+  background: rgba(30, 15, 20, 0.7);
+  border: 1px solid rgba(231, 76, 60, 0.3);
+  border-radius: 24px;
+  padding: 40px;
+  backdrop-filter: blur(20px);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5), 0 0 40px rgba(231, 76, 60, 0.1);
+  animation: slideUpFade 0.5s ease forwards;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Decorative Torii or Sakura element in detail panel */
+.vocab-detail-panel::after {
+  content: '🌸';
+  position: absolute;
+  bottom: -30px;
+  right: -20px;
+  font-size: 150px;
+  opacity: 0.08;
+  transform: rotate(-15deg);
+  pointer-events: none;
+}
+
+.detail-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 30px;
+  border-bottom: 1px solid rgba(231, 76, 60, 0.3);
+  padding-bottom: 20px;
+}
+
+.detail-header h3 {
+  font-size: 3.5rem;
+  color: #fff;
+  font-family: 'Outfit', sans-serif;
+  margin: 0;
+  background: linear-gradient(to right, #fff, #ffb8c6);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.btn-play-audio {
+  background: linear-gradient(135deg, #e74c3c 0%, #c0392b 100%);
+  border: none;
+  width: 65px;
+  height: 65px;
+  border-radius: 50%;
+  font-size: 1.6rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  box-shadow: 0 5px 20px rgba(231, 76, 60, 0.5);
+  color: white;
+}
+
+.btn-play-audio:hover {
+  transform: scale(1.1) rotate(5deg);
+  box-shadow: 0 8px 30px rgba(231, 76, 60, 0.7);
+}
+
+.detail-info {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.info-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 20px;
+}
+
+.info-label {
+  color: #e74c3c;
+  font-weight: 700;
+  min-width: 120px;
+  font-size: 1.1rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.info-value {
+  color: #e2e8f0;
+  font-size: 1.2rem;
+  line-height: 1.6;
+}
+
+@keyframes slideUpFade {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .vocab-header h2 {
+    font-size: 2rem;
+  }
+  
+  .band-selector {
+    justify-content: flex-start;
+  }
+  
+  .vocab-grid {
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  }
+  
+  .vocab-detail-panel {
+    padding: 25px;
+    margin: 30px 20px 0;
+  }
+  
+  .detail-header h3 {
+    font-size: 2.2rem;
+  }
+  
+  .info-row {
+    flex-direction: column;
+    gap: 5px;
+  }
+  .info-label {
+    min-width: auto;
+  }
+}

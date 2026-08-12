@@ -35,7 +35,7 @@ function IELTSExercisePage({ onBack, level, user }) {
             'Tired'
           ],
           correctAnswer: 1,
-          explanation: '"Happy" means feeling or showing pleasure or contentment, which is the same as "joyful".'
+          explanation: '"Happy" có nghĩa là vui vẻ, cảm thấy hạnh phúc, đồng nghĩa với từ "Joyful".'
         },
         {
           id: 2,
@@ -48,7 +48,7 @@ function IELTSExercisePage({ onBack, level, user }) {
             'She gone to school every day.'
           ],
           correctAnswer: 1,
-          explanation: 'With third person singular (she/he/it) in present simple, we add "s" to the verb: "goes".'
+          explanation: 'Với chủ ngữ ngôi thứ 3 số ít (she/he/it) trong thì hiện tại đơn, ta phải thêm "s" hoặc "es" vào động từ: "goes".'
         },
         {
           id: 3,
@@ -61,7 +61,7 @@ function IELTSExercisePage({ onBack, level, user }) {
             'John is tired'
           ],
           correctAnswer: 2,
-          explanation: 'The passage clearly states John is a student and he likes reading books.'
+          explanation: 'Đoạn văn nêu rõ John là một học sinh và cậu ấy thích đọc sách.'
         },
         {
           id: 4,
@@ -76,7 +76,7 @@ function IELTSExercisePage({ onBack, level, user }) {
             'write'
           ],
           correctAnswer: 0,
-          explanation: 'We "eat" breakfast. This is a common collocation in English.'
+          explanation: 'Ta dùng cụm từ "eat breakfast" (ăn sáng). Đây là một cụm từ (collocation) phổ biến trong tiếng Anh.'
         },
         {
           id: 5,
@@ -89,7 +89,7 @@ function IELTSExercisePage({ onBack, level, user }) {
             'bookies'
           ],
           correctAnswer: 1,
-          explanation: 'Most nouns form the plural by adding "s": book → books.'
+          explanation: 'Hầu hết các danh từ tạo dạng số nhiều bằng cách thêm "s": book → books.'
         }
       ],
       intermediate: [
@@ -107,7 +107,7 @@ function IELTSExercisePage({ onBack, level, user }) {
             'It requires less maintenance'
           ],
           correctAnswer: 1,
-          explanation: 'The passage explicitly states that renewable energy sources "produce minimal greenhouse gas emissions".'
+          explanation: 'Đoạn văn chỉ rõ rằng các nguồn năng lượng tái tạo "tạo ra lượng khí thải nhà kính ở mức tối thiểu".'
         },
         {
           id: 2,
@@ -122,7 +122,7 @@ function IELTSExercisePage({ onBack, level, user }) {
             'fluctuated'
           ],
           correctAnswer: 1,
-          explanation: 'Based on the positive context, "increased" is the most appropriate word.'
+          explanation: 'Dựa trên ngữ cảnh tích cực của câu, "increased" (tăng lên) là từ phù hợp nhất.'
         },
         {
           id: 3,
@@ -135,7 +135,7 @@ function IELTSExercisePage({ onBack, level, user }) {
             'I have seen that movie two days ago.'
           ],
           correctAnswer: 2,
-          explanation: 'Present perfect is used with "before" (unspecified time). We don\'t use it with specific past time expressions like "yesterday" or "two days ago".'
+          explanation: 'Thì hiện tại hoàn thành được dùng với "before" (thời gian không xác định). Ta không dùng thì này với các mốc thời gian trong quá khứ cụ thể như "yesterday".'
         },
         {
           id: 4,
@@ -151,7 +151,7 @@ function IELTSExercisePage({ onBack, level, user }) {
             'Online learning requires no effort'
           ],
           correctAnswer: 1,
-          explanation: 'The passage mentions both benefits (flexibility, convenience) and challenges (requires self-discipline).'
+          explanation: 'Đoạn văn đề cập đến cả lợi ích (linh hoạt, tiện lợi) và thách thức (yêu cầu tính tự giác cao).'
         },
         {
           id: 5,
@@ -164,7 +164,7 @@ function IELTSExercisePage({ onBack, level, user }) {
             'To organize efficiently'
           ],
           correctAnswer: 1,
-          explanation: '"Procrastinate" means to delay or postpone something, especially out of habitual carelessness or laziness.'
+          explanation: '"Procrastinate" có nghĩa là trì hoãn, chần chừ làm một việc gì đó do thói quen bất cẩn hoặc lười biếng.'
         }
       ],
       advanced: [
@@ -182,7 +182,7 @@ function IELTSExercisePage({ onBack, level, user }) {
             'Traditional methods are superior to technology'
           ],
           correctAnswer: 2,
-          explanation: 'The passage clearly states that "the most effective approach combines digital tools with face-to-face instruction".'
+          explanation: 'Đoạn văn nêu rõ rằng "phương pháp hiệu quả nhất là kết hợp công cụ kỹ thuật số với việc dạy học trực tiếp".'
         },
         {
           id: 2,
@@ -195,7 +195,7 @@ function IELTSExercisePage({ onBack, level, user }) {
             'If I know, I would have come earlier.'
           ],
           correctAnswer: 1,
-          explanation: 'This is a third conditional sentence, which requires "had + past participle" in the if-clause and "would have + past participle" in the main clause.'
+          explanation: 'Đây là câu điều kiện loại 3, yêu cầu cấu trúc "had + V3/ed" ở mệnh đề If và "would have + V3/ed" ở mệnh đề chính.'
         },
         {
           id: 3,
@@ -208,7 +208,7 @@ function IELTSExercisePage({ onBack, level, user }) {
             'analytical'
           ],
           correctAnswer: 1,
-          explanation: '"Rhetorical" refers to language designed to persuade or impress, often appealing to emotions rather than logic.'
+          explanation: '"Rhetorical" đề cập đến ngôn từ được thiết kế nhằm mục đích thuyết phục hoặc gây ấn tượng, thường đánh vào cảm xúc hơn là tính logic.'
         },
         {
           id: 4,
@@ -222,7 +222,7 @@ function IELTSExercisePage({ onBack, level, user }) {
             'AI has no impact on society'
           ],
           correctAnswer: 2,
-          explanation: 'The author presents a balanced view, acknowledging both opportunities and challenges, suggesting careful consideration is needed.'
+          explanation: 'Tác giả đưa ra một cái nhìn khách quan, thừa nhận cả cơ hội lẫn thách thức, đồng thời gợi ý rằng cần phải cân nhắc cẩn thận.'
         },
         {
           id: 5,
@@ -235,7 +235,7 @@ function IELTSExercisePage({ onBack, level, user }) {
             'I suggest that he is going to the doctor.'
           ],
           correctAnswer: 1,
-          explanation: 'After verbs like "suggest", "recommend", "insist", we use the subjunctive mood: base form of the verb without "s" for third person.'
+          explanation: 'Sau các động từ như "suggest", "recommend", "insist", ta dùng thể giả định (subjunctive mood): động từ nguyên mẫu không chia "s" cho ngôi thứ ba.'
         }
       ],
       expert: [
@@ -251,7 +251,7 @@ function IELTSExercisePage({ onBack, level, user }) {
             'Historical interpretation should ignore social context'
           ],
           correctAnswer: 1,
-          explanation: 'The passage explicitly states that contemporary frameworks posit "knowledge is inherently contextual and socially constructed".'
+          explanation: 'Đoạn văn chỉ rõ rằng các khuôn khổ học thuyết đương đại cho rằng "kiến thức mang tính ngữ cảnh và được kiến tạo về mặt xã hội".'
         },
         {
           id: 2,
@@ -264,7 +264,7 @@ function IELTSExercisePage({ onBack, level, user }) {
             'orthodox'
           ],
           correctAnswer: 1,
-          explanation: '"Iconoclastic" means attacking or criticizing cherished beliefs or institutions, fitting the context of contradicting established consensus.'
+          explanation: '"Iconoclastic" có nghĩa là đả kích hoặc đi ngược lại những niềm tin hay thể chế lâu đời, hoàn toàn phù hợp với ngữ cảnh mâu thuẫn với sự đồng thuận chung.'
         },
         {
           id: 3,
@@ -277,7 +277,7 @@ function IELTSExercisePage({ onBack, level, user }) {
             'If she will be here, she would help us.'
           ],
           correctAnswer: 1,
-          explanation: 'In formal English, the subjunctive "were" is used for all persons in contrary-to-fact conditions.'
+          explanation: 'Trong tiếng Anh trang trọng, giả định cách "were" được dùng cho tất cả các ngôi trong câu điều kiện trái với thực tế.'
         },
         {
           id: 4,
@@ -291,7 +291,7 @@ function IELTSExercisePage({ onBack, level, user }) {
             'Circular reasoning'
           ],
           correctAnswer: 1,
-          explanation: 'The author challenges the nature vs. nurture dichotomy as a "false binary" and presents evidence for a more nuanced view.'
+          explanation: 'Tác giả bác bỏ sự phân đôi giữa bản chất và nuôi dưỡng vì cho đó là "sự nhị nguyên sai lầm", và đưa ra bằng chứng cho một góc nhìn tinh tế hơn.'
         },
         {
           id: 5,
@@ -304,7 +304,7 @@ function IELTSExercisePage({ onBack, level, user }) {
             'sagacious'
           ],
           correctAnswer: 1,
-          explanation: '"Specious" means superficially plausible but actually wrong, perfectly describing an argument that appears logical but is flawed.'
+          explanation: '"Specious" có nghĩa là bề ngoài có vẻ đúng nhưng thực chất lại sai, mô tả hoàn hảo một lập luận có vẻ hợp lý nhưng đầy lỗ hổng.'
         }
       ]
     }
@@ -327,6 +327,21 @@ function IELTSExercisePage({ onBack, level, user }) {
   const handleAnswerSelect = (index) => {
     if (!showFeedback) {
       setSelectedAnswer(index)
+      
+      // Auto check answer
+      setShowFeedback(true)
+      const isCorrect = index === questions[currentQuestion].correctAnswer
+      
+      const newAnswers = [...userAnswers]
+      newAnswers[currentQuestion] = {
+        selected: index,
+        correct: isCorrect
+      }
+      setUserAnswers(newAnswers)
+
+      if (isCorrect) {
+        setScore(prev => prev + 1)
+      }
     }
   }
 
@@ -519,15 +534,7 @@ function IELTSExercisePage({ onBack, level, user }) {
                 ← Previous
               </button>
             )}
-            {!showFeedback ? (
-              <button
-                className="btn btn-primary"
-                onClick={handleCheckAnswer}
-                disabled={selectedAnswer === null}
-              >
-                Check Answer
-              </button>
-            ) : (
+            {showFeedback && (
               <button className="btn btn-primary" onClick={handleNextQuestion}>
                 {currentQuestion < questions.length - 1 ? 'Next Question →' : 'View Results'}
               </button>

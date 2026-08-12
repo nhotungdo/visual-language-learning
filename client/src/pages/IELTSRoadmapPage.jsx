@@ -144,11 +144,7 @@ function IELTSRoadmapPage({ onBack, user, onNavigate }) {
               <div
                 key={level.id}
                 className={`level-card ${selectedLevel === level.id ? 'selected' : ''}`}
-                onClick={() => {
-                  setSelectedLevel(level.id)
-                  // Navigate to level-specific learning page
-                  onNavigate('ielts-exercise', { level: level.id })
-                }}
+                onClick={() => setSelectedLevel(level.id)}
               >
                 <div className="level-header">
                   <h3>{level.name}</h3>
@@ -170,6 +166,28 @@ function IELTSRoadmapPage({ onBack, user, onNavigate }) {
                     {level.topics.map((topic, idx) => (
                       <span key={idx} className="topic-tag">{topic}</span>
                     ))}
+                  </div>
+
+                  <div className="level-actions" style={{ display: 'flex', gap: '10px', marginTop: '15px' }}>
+                    <button 
+                      onClick={(e) => {
+                        e.stopPropagation()
+                        const bandMap = { beginner: 'band3', intermediate: 'band5', advanced: 'band7', expert: 'band9' }
+                        onNavigate('ielts-vocabulary', { level: bandMap[level.id] || 'band1' })
+                      }}
+                      style={{ flex: 1, padding: '10px', borderRadius: '8px', cursor: 'pointer', border: 'none', background: '#3b82f6', color: 'white', fontWeight: 'bold' }}
+                    >
+                      Học Từ vựng
+                    </button>
+                    <button 
+                      onClick={(e) => {
+                        e.stopPropagation()
+                        onNavigate('ielts-exercise', { level: level.id })
+                      }}
+                      style={{ flex: 1, padding: '10px', borderRadius: '8px', cursor: 'pointer', border: 'none', background: '#10b981', color: 'white', fontWeight: 'bold' }}
+                    >
+                      Làm bài tập
+                    </button>
                   </div>
                 </div>
               </div>

@@ -8,11 +8,13 @@ import IELTSRoadmapPage from './pages/IELTSRoadmapPage'
 import JLPTRoadmapPage from './pages/JLPTRoadmapPage'
 import IELTSExercisePage from './pages/IELTSExercisePage'
 import JLPTExercisePage from './pages/JLPTExercisePage'
+import IELTSVocabularyPage from './pages/IELTSVocabularyPage'
 import KanaLearningPage from './pages/KanaLearningPage'
 import KanjiLearningPage from './pages/KanjiLearningPage'
 import VocabularyCard from './components/VocabularyCard'
 import VocabularyList from './components/VocabularyList'
 import AddVocabulary from './components/AddVocabulary'
+import SakuraAnimation from './components/SakuraAnimation'
 import { AuthProvider, useAuth } from './context/AuthContext'
 import api from './utils/api'
 import { performStartupChecks } from './utils/errorHandler'
@@ -29,6 +31,7 @@ function AppContent() {
   const [error, setError] = useState(null)
   const [configError, setConfigError] = useState(null)
   const [exerciseLevel, setExerciseLevel] = useState(null)
+  const [vocabLevel, setVocabLevel] = useState('band1')
   const [kanaType, setKanaType] = useState('hiragana')
 
   // Startup checks
@@ -161,8 +164,19 @@ function AppContent() {
   if (view === 'ielts-roadmap') {
     return <IELTSRoadmapPage onBack={() => setView('home')} user={user} onNavigate={(newView, params) => {
       setView(newView)
-      if (params?.level) setExerciseLevel(params.level)
+      if (params?.level) {
+        if (newView === 'ielts-vocabulary') setVocabLevel(params.level)
+        else setExerciseLevel(params.level)
+      }
     }} />
+  }
+
+  // Show IELTS Vocabulary page
+  if (view === 'ielts-vocabulary') {
+    return <IELTSVocabularyPage 
+      onBack={() => setView('ielts-roadmap')} 
+      level={vocabLevel} 
+    />
   }
 
   // Show JLPT roadmap page
@@ -297,6 +311,7 @@ function App() {
   return (
     <GoogleOAuthProvider clientId={GOOGLE_CLIENT_ID}>
       <AuthProvider>
+        <SakuraAnimation />
         <AppContent />
       </AuthProvider>
     </GoogleOAuthProvider>

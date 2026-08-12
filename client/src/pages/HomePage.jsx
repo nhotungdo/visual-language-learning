@@ -15,10 +15,17 @@ function HomePage({ onGetStarted, user, onLogout, onNavigate }) {
             <div className="nav-services">
               <div className="nav-service-group">
                 <button
-                  className="nav-service-link"
+                  className="nav-exercise-link"
                   onClick={() => onNavigate('ielts-roadmap')}
                 >
                   IELTS
+                </button>
+                <button
+                  className="nav-exercise-link"
+                  onClick={() => onNavigate('ielts-vocabulary', { level: 'band1' })}
+                  title="Học từ vựng IELTS"
+                >
+                  📚
                 </button>
                 <button
                   className="nav-exercise-link"
@@ -30,10 +37,24 @@ function HomePage({ onGetStarted, user, onLogout, onNavigate }) {
               </div>
               <div className="nav-service-group">
                 <button
-                  className="nav-service-link"
+                  className="nav-exercise-link"
                   onClick={() => onNavigate('jlpt-roadmap')}
                 >
                   JLPT
+                </button>
+                <button
+                  className="nav-exercise-link"
+                  onClick={() => onNavigate('hiragana')}
+                  title="Học Hiragana"
+                >
+                  あ
+                </button>
+                <button
+                  className="nav-exercise-link"
+                  onClick={() => onNavigate('katakana')}
+                  title="Học Katakana"
+                >
+                  ア
                 </button>
                 <button
                   className="nav-exercise-link"
