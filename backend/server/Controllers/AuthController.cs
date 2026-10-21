@@ -267,10 +267,20 @@ public class AuthController : ControllerBase
         return Ok(new { message = "Logged out successfully" });
     }
 
+    private byte[] GetJwtKey()
+    {
+        var key = _configuration["Jwt:Key"];
+        if (string.IsNullOrWhiteSpace(key) || Encoding.UTF8.GetByteCount(key) < 32)
+        {
+            throw new InvalidOperationException("JWT Secret Key 'Jwt:Key' is not configured or is shorter than 32 bytes (256 bits).");
+        }
+        return Encoding.UTF8.GetBytes(key);
+    }
+
     private string GenerateJwtToken(User user)
     {
         var jwtSettings = _configuration.GetSection("Jwt");
-        var key = Encoding.ASCII.GetBytes(jwtSettings["Key"] ?? "super_secret_key_1234567890123456"); // Fallback for dev
+        var key = GetJwtKey();
         
         var claims = new[]
         {
@@ -305,8 +315,7 @@ public class AuthController : ControllerBase
 
     private ClaimsPrincipal? GetPrincipalFromExpiredToken(string? token)
     {
-        var jwtSettings = _configuration.GetSection("Jwt");
-        var key = Encoding.ASCII.GetBytes(jwtSettings["Key"] ?? "super_secret_key_1234567890123456");
+        var key = GetJwtKey();
 
         var tokenValidationParameters = new TokenValidationParameters
         {

@@ -1,3 +1,4 @@
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using server.Data;
@@ -7,6 +8,7 @@ namespace server.Controllers;
 
 [Route("api/[controller]")]
 [ApiController]
+[Authorize]
 public class VocabulariesController : ControllerBase
 {
     private readonly AppDbContext _context;

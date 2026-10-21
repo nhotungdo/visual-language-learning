@@ -1,3 +1,14 @@
+-- ==============================================================================
+-- VISUAL LANGUAGE LEARNING - DATABASE DESIGN REFERENCE
+-- ==============================================================================
+-- LƯU Ý QUAN TRỌNG VỀ KIẾN TRÚC:
+-- 1. File db.sql này đóng vai trò là TÀI LIỆU THIẾT KẾ KIẾN TRÚC BAN ĐẦU và script
+--    tham khảo cho DBA/nhà phát triển.
+-- 2. Trong dự án thực tế, CSDL được quản lý tự động bởi EF Core Code-First Migrations
+--    (nằm trong backend/server/Migrations/). EF Core Migrations là Single Source of
+--    Truth (SSOT) cho toàn bộ schema và cập nhật cấu trúc database.
+-- ==============================================================================
+
 CREATE TABLE users (
     id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
 
@@ -5,9 +16,9 @@ CREATE TABLE users (
     email VARCHAR(255) UNIQUE NOT NULL,
     avatar_url TEXT,
 
-    -- OAuth (Google, Facebook, Apple...)
+    -- OAuth (Google, Facebook, Apple...) hoặc Email auth
     provider VARCHAR(50) NOT NULL DEFAULT 'google',
-    provider_user_id VARCHAR(255) NOT NULL,
+    provider_user_id VARCHAR(255), -- Nullable (Đã đồng bộ với EF Core Migration 'MakeProviderUserIdNullable' cho đăng ký qua email)
 
     -- Optional (chỉ dùng nếu sau này thêm login email/password)
     password_hash TEXT,

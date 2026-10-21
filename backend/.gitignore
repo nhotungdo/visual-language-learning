@@ -1,0 +1,13 @@
+# Secrets - KHÔNG commit .env
+.env
+.env.*
+!.env.example
+
+# Build artifacts
+bin/
+obj/
+
+# Visual Studio
+.vs/
+*.user
+*.suo

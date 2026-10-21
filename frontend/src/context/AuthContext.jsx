@@ -1,5 +1,5 @@
 import { createContext, useContext, useState, useEffect } from 'react'
-import api from '../utils/api'
+import api, { SESSION_EXPIRED_EVENT } from '../utils/api'
 
 const AuthContext = createContext(null)
 
@@ -18,7 +18,6 @@ export const AuthProvider = ({ children }) => {
   useEffect(() => {
     // Check for existing session
     const token = localStorage.getItem('accessToken')
-    const refreshToken = localStorage.getItem('refreshToken')
     const storedUser = localStorage.getItem('user')
 
     if (token && storedUser) {
@@ -26,33 +25,13 @@ export const AuthProvider = ({ children }) => {
     }
     setLoading(false)
 
-    // Set up token refresh interval
-    if (token && refreshToken) {
-      const refreshInterval = setInterval(() => {
-        refreshAccessToken(token, refreshToken)
-      }, 6 * 24 * 60 * 60 * 1000) // Refresh every 6 days
-
-      return () => clearInterval(refreshInterval)
-    }
+    // Lắng nghe sự kiện session hết hạn từ api.js:
+    // api.js tự refresh token khi gặp 401; nếu refresh thất bại nó sẽ clear
+    // localStorage và phát sự kiện này → đồng bộ state đăng nhập (> 7 ngày token hết hạn).
+    const handleSessionExpired = () => setUser(null)
+    window.addEventListener(SESSION_EXPIRED_EVENT, handleSessionExpired)
+    return () => window.removeEventListener(SESSION_EXPIRED_EVENT, handleSessionExpired)
   }, [])
-
-  const refreshAccessToken = async (accessToken, refreshToken) => {
-    try {
-      const res = await api.refreshToken(accessToken, refreshToken)
-      if (res?.ok) {
-        const data = res.data
-        localStorage.setItem('accessToken', data.token)
-        localStorage.setItem('refreshToken', data.refreshToken)
-        localStorage.setItem('user', JSON.stringify(data.user))
-        setUser(data.user)
-      } else {
-        logout()
-      }
-    } catch (error) {
-      console.error('Token refresh failed:', error)
-      logout()
-    }
-  }
 
   const login = (authData) => {
     localStorage.setItem('accessToken', authData.token)
@@ -63,7 +42,7 @@ export const AuthProvider = ({ children }) => {
 
   const logout = async () => {
     const token = localStorage.getItem('accessToken')
-    
+
     if (token) {
       try {
         await api.logout(token)
