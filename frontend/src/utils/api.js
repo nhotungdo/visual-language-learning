@@ -172,8 +172,19 @@ export const api = {
   },
 
   // Vocabulary endpoints (tự gắn Authorization)
-  getVocabularies: async () => {
-    return await request('/api/vocabularies')
+  // params: { level, topic, language, search } — tất cả optional
+  getVocabularies: async (params = {}) => {
+    const qs = Object.entries(params)
+      .filter(([, v]) => v !== undefined && v !== null && v !== '')
+      .map(([k, v]) => `${encodeURIComponent(k)}=${encodeURIComponent(v)}`)
+      .join('&')
+    return await request(`/api/vocabularies${qs ? `?${qs}` : ''}`)
+  },
+
+  // Liệt kê chủ đề (category) + số từ mỗi chủ đề, có thể filter theo language (EN/JP)
+  getTopics: async (language) => {
+    const qs = language ? `?language=${encodeURIComponent(language)}` : ''
+    return await request(`/api/vocabularies/topics${qs}`)
   },
 
   addVocabulary: async (data) => {

@@ -250,6 +250,34 @@ namespace server.Migrations
                             Code = "N1",
                             Description = "N1",
                             ExamId = 2
+                        },
+                        new
+                        {
+                            Id = 10,
+                            Code = "beginner",
+                            Description = "IELTS Beginner (3.0 - 4.5)",
+                            ExamId = 1
+                        },
+                        new
+                        {
+                            Id = 11,
+                            Code = "intermediate",
+                            Description = "IELTS Intermediate (5.0 - 6.0)",
+                            ExamId = 1
+                        },
+                        new
+                        {
+                            Id = 12,
+                            Code = "advanced",
+                            Description = "IELTS Advanced (6.5 - 7.5)",
+                            ExamId = 1
+                        },
+                        new
+                        {
+                            Id = 13,
+                            Code = "expert",
+                            Description = "IELTS Expert (8.0 - 9.0)",
+                            ExamId = 1
                         });
                 });
 
@@ -593,6 +621,9 @@ namespace server.Migrations
 
                     NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
 
+                    b.Property<string>("Category")
+                        .HasColumnType("text");
+
                     b.Property<string>("Example")
                         .HasColumnType("text");
 
@@ -606,6 +637,9 @@ namespace server.Migrations
                         .HasColumnType("text");
 
                     b.Property<string>("Pronunciation")
+                        .HasColumnType("text");
+
+                    b.Property<string>("Reading")
                         .HasColumnType("text");
 
                     b.Property<string>("Word")

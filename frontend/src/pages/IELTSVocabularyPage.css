@@ -324,3 +324,43 @@
     min-width: auto;
   }
 }
+
+/* === Phần mới: ảnh từ vocabulary_images + tag trình độ/chủ đề === */
+.vocab-card-image {
+  width: 100%;
+  height: 110px;
+  object-fit: cover;
+  border-radius: 10px;
+  margin-bottom: 8px;
+}
+
+.vocab-phonetics {
+  font-size: 0.8rem;
+  color: #8b5cf6;
+  margin: 2px 0;
+  font-weight: 500;
+}
+
+.vocab-tags {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-top: 6px;
+}
+
+.vocab-tag {
+  font-size: 0.68rem;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-weight: 600;
+}
+
+.vocab-tag.level {
+  background: #ede9fe;
+  color: #6d28d9;
+}
+
+.vocab-tag.topic {
+  background: #dcfce7;
+  color: #15803d;
+}

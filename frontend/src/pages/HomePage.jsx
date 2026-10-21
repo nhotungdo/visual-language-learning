@@ -22,7 +22,7 @@ function HomePage({ onGetStarted, user, onLogout, onNavigate }) {
                 </button>
                 <button
                   className="nav-exercise-link"
-                  onClick={() => onNavigate('ielts-vocabulary', { level: 'band1' })}
+                  onClick={() => onNavigate('ielts-vocabulary', { level: 'beginner' })}
                   title="Học từ vựng IELTS"
                 >
                   📚

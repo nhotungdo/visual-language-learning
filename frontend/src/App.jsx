@@ -14,6 +14,7 @@ import KanjiLearningPage from './pages/KanjiLearningPage'
 import VocabularyCard from './components/VocabularyCard'
 import VocabularyList from './components/VocabularyList'
 import AddVocabulary from './components/AddVocabulary'
+import VocabularyFilterBar from './components/VocabularyFilterBar'
 import SakuraAnimation from './components/SakuraAnimation'
 import { AuthProvider, useAuth } from './context/AuthContext'
 import api from './utils/api'
@@ -31,8 +32,10 @@ function AppContent() {
   const [error, setError] = useState(null)
   const [configError, setConfigError] = useState(null)
   const [exerciseLevel, setExerciseLevel] = useState(null)
-  const [vocabLevel, setVocabLevel] = useState('band1')
+  const [vocabLevel, setVocabLevel] = useState('beginner')
   const [kanaType, setKanaType] = useState('hiragana')
+  // Bộ filter dùng chung cho view flashcard + list (?level=&topic=&language=&search=)
+  const [vocabFilter, setVocabFilter] = useState({ language: '', level: '', topic: '', search: '' })
 
   // Startup checks
   useEffect(() => {
@@ -42,16 +45,27 @@ function AppContent() {
     }
   }, [])
 
+  // Fetch vocabularies theo filter hiện tại (flashcard + list dùng cùng bộ filter)
   useEffect(() => {
-    if (user && view !== 'home' && view !== 'auth' && view !== 'profile') {
+    if (user && (view === 'flashcard' || view === 'list')) {
       fetchVocabularies()
     }
-  }, [view, user])
+  }, [view, user, vocabFilter])
+
+  // Reset flashcard khi đổi filter
+  useEffect(() => {
+    setCurrentIndex(0)
+    setShowAnswer(false)
+  }, [vocabFilter])
+
+  const handleFilterChange = (patch) => {
+    setVocabFilter((prev) => ({ ...prev, ...patch }))
+  }
 
   const fetchVocabularies = async () => {
     try {
       setLoading(true)
-      const res = await api.getVocabularies()
+      const res = await api.getVocabularies(vocabFilter)
       if (!res?.ok) {
         throw new Error(`Server returned error: ${res?.status || 'unknown'}`)
       }
@@ -272,7 +286,13 @@ function AppContent() {
       </header>
 
       <main className="app-main">
-        {vocabularies.length === 0 ? (
+        {(view === 'flashcard' || view === 'list') && (
+          <VocabularyFilterBar
+            value={vocabFilter}
+            onChange={handleFilterChange}
+          />
+        )}
+        {view === 'flashcard' && vocabularies.length === 0 ? (
           <div className="empty-state">
             <p>Chưa có từ vựng nào. Hãy thêm từ mới!</p>
             <button onClick={() => setView('add')}>Thêm từ vựng</button>

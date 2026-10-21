@@ -172,8 +172,7 @@ function IELTSRoadmapPage({ onBack, user, onNavigate }) {
                     <button 
                       onClick={(e) => {
                         e.stopPropagation()
-                        const bandMap = { beginner: 'band3', intermediate: 'band5', advanced: 'band7', expert: 'band9' }
-                        onNavigate('ielts-vocabulary', { level: bandMap[level.id] || 'band1' })
+                        onNavigate('ielts-vocabulary', { level: level.id || 'beginner' })
                       }}
                       style={{ flex: 1, padding: '10px', borderRadius: '8px', cursor: 'pointer', border: 'none', background: '#3b82f6', color: 'white', fontWeight: 'bold' }}
                     >

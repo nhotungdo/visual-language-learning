@@ -120,11 +120,17 @@ using (var scope = app.Services.CreateScope())
     try
     {
         db.Database.Migrate();
+
+        // Seed dữ liệu flashcards IELTS/JLPT vào PostgreSQL (idempotent)
+        DbSeeder.SeedVocabularies(db, logger);
+
+        // Seed ảnh mẫu vào vocabulary_images (idempotent)
+        DbSeeder.SeedVocabularyImages(db, logger);
     }
     catch (Exception ex)
     {
         // Use the previously resolved logger to record migration errors
-        logger.LogError(ex, "An error occurred while migrating the database.");
+        logger.LogError(ex, "An error occurred while migrating or seeding the database.");
     }
 }
 

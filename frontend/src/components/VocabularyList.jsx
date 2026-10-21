@@ -30,7 +30,7 @@ function VocabularyList({ vocabularies, onDelete, onRefresh }) {
 
       <div className="vocabulary-grid">
         {filteredVocabularies.map(vocab => {
-          let imgSrc = vocab?.imageUrl || vocab?.vocabularyImages?.[0]?.imageUrl || vocab?.VocabularyImages?.[0]?.imageUrl
+          let imgSrc = vocab?.images?.[0] || vocab?.imageUrl || vocab?.vocabularyImages?.[0]?.imageUrl || vocab?.VocabularyImages?.[0]?.imageUrl
           if (imgSrc && !imgSrc.startsWith('http')) {
             imgSrc = `${API_URL}${imgSrc.startsWith('/') ? '' : '/'}${imgSrc}`
           }
@@ -41,7 +41,7 @@ function VocabularyList({ vocabularies, onDelete, onRefresh }) {
               </div>
               <div className="vocab-info">
                 <h3>{vocab.word}</h3>
-                <p className="vocab-translation">{vocab.translation}</p>
+                <p className="vocab-translation">{vocab.meaning}</p>
                 {vocab.example && (
                   <p className="vocab-example">{vocab.example}</p>
                 )}

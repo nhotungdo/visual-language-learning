@@ -18,13 +18,115 @@ public class VocabulariesController : ControllerBase
         _context = context;
     }
 
-    // GET: api/Vocabularies
+    // GET: api/Vocabularies?level=n5&topic=verbs&language=jp&search=an
+    // Ví dụ: ?language=ie&level=beginner&topic=education
+    //  - language: mã language (EN/JP, không phân biệt hoa thường) 
+    //  - level   : mã Level (N5, beginner, "6.0", ...)
+    //  - topic   : category (education, verbs, food, ...) hoặc id của Topic
+    //  - search  : tìm trong Word / Reading / Meaning
+    // Trả về DTO phẳng (tránh cycle khi serialize navigation Property Language <-> Vocabularies)
     [HttpGet]
-    public async Task<ActionResult<IEnumerable<Vocabulary>>> GetVocabularies()
+    public async Task<ActionResult<IEnumerable<object>>> GetVocabularies(
+        [FromQuery] string? level,
+        [FromQuery] string? topic,
+        [FromQuery] string? language,
+        [FromQuery] string? search)
     {
-        return await _context.Vocabularies
+        var query = _context.Vocabularies
             .Include(v => v.VocabularyImages)
+            .Include(v => v.Level)
+            .Include(v => v.Language)
+            .AsQueryable();
+
+        if (!string.IsNullOrWhiteSpace(language))
+        {
+            var lang = language.Trim();
+            query = query.Where(v =>
+                v.Language!.Code.ToLower() == lang.ToLower() ||
+                v.Language!.Name.ToLower() == lang.ToLower());
+        }
+
+        if (!string.IsNullOrWhiteSpace(level))
+        {
+            var lvl = level.Trim().ToLower();
+            query = query.Where(v => v.Level!.Code!.ToLower() == lvl);
+        }
+
+        if (!string.IsNullOrWhiteSpace(topic))
+        {
+            var tpc = topic.Trim().ToLower();
+            // topic là số nguyên -> filter theo Topics.Id (kết nối qua Category), ngược lại filter theo tên
+            if (int.TryParse(tpc, out var topicId))
+            {
+                var topicTitle = await _context.Topics
+                    .Where(t => t.Id == topicId)
+                    .Select(t => t.Title!.ToLower())
+                    .FirstOrDefaultAsync();
+                if (!string.IsNullOrEmpty(topicTitle))
+                {
+                    query = query.Where(v => v.Category!.ToLower() == topicTitle);
+                }
+                else
+                {
+                    query = query.Where(v => false); // topic id không tồn tại
+                }
+            }
+            else
+            {
+                query = query.Where(v => v.Category != null && v.Category.ToLower().Contains(tpc));
+            }
+        }
+
+        if (!string.IsNullOrWhiteSpace(search))
+        {
+            var q = search.Trim().ToLower();
+            query = query.Where(v =>
+                (v.Word != null && v.Word.ToLower().Contains(q)) ||
+                (v.Reading != null && v.Reading.Contains(search.Trim())) ||
+                (v.Meaning != null && v.Meaning.ToLower().Contains(q)) ||
+                (v.Example != null && v.Example.ToLower().Contains(q)));
+        }
+
+        return await query
+            .OrderBy(v => v.LevelId)
+            .ThenBy(v => v.Id)
+            .Select(v => new
+            {
+                id = v.Id,
+                languageId = v.LanguageId,
+                level = v.Level != null ? v.Level.Code : null,
+                word = v.Word,
+                pronunciation = v.Pronunciation,
+                reading = v.Reading,
+                meaning = v.Meaning,
+                example = v.Example,
+                category = v.Category,
+                images = v.VocabularyImages.Select(i => i.ImageUrl).ToList()
+            })
             .ToListAsync();
+    }
+
+    // GET: api/Vocabularies/topics?language=jp
+    // Liệt kê các category (chủ đề) hiện có và số từ vựng mỗi chủ đề, để UI dựng bộ lọc
+    [HttpGet("topics")]
+    public async Task<ActionResult<object>> GetTopics([FromQuery] string? language)
+    {
+        var query = _context.Vocabularies.AsQueryable();
+
+        if (!string.IsNullOrWhiteSpace(language))
+        {
+            var lang = language.Trim().ToLower();
+            query = query.Where(v => v.Language!.Code.ToLower() == lang);
+        }
+
+        var topics = await query
+            .Where(v => v.Category != null)
+            .GroupBy(v => v.Category!)
+            .Select(g => new { topic = g.Key, count = g.Count() })
+            .OrderBy(t => t.topic)
+            .ToListAsync();
+
+        return Ok(topics);
     }
 
     // GET: api/Vocabularies/5

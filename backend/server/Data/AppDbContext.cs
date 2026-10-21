@@ -64,5 +64,13 @@ public class AppDbContext : DbContext
             new Level { Id = 8, ExamId = 2, Code = "N2", Description = "N2" },
             new Level { Id = 9, ExamId = 2, Code = "N1", Description = "N1" }
         );
+
+        // Levels IELTS theo mức định hướng của trang Roadmap (co tồn tại với band cũ)
+        modelBuilder.Entity<Level>().HasData(
+            new Level { Id = 10, ExamId = 1, Code = "beginner", Description = "IELTS Beginner (3.0 - 4.5)" },
+            new Level { Id = 11, ExamId = 1, Code = "intermediate", Description = "IELTS Intermediate (5.0 - 6.0)" },
+            new Level { Id = 12, ExamId = 1, Code = "advanced", Description = "IELTS Advanced (6.5 - 7.5)" },
+            new Level { Id = 13, ExamId = 1, Code = "expert", Description = "IELTS Expert (8.0 - 9.0)" }
+        );
     }
 }

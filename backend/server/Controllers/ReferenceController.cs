@@ -22,9 +22,26 @@ public class ReferenceController : ControllerBase
         return await _context.Languages.ToListAsync();
     }
 
+    // GET: api/reference/exams
+    // Trả DTO phẳng: tránh cycle khi serialize (Level.Exam <-> Exam.Levels gây 500)
     [HttpGet("exams")]
-    public async Task<ActionResult<IEnumerable<Exam>>> GetExams()
+    public async Task<ActionResult<IEnumerable<object>>> GetExams()
     {
-        return await _context.Exams.Include(e => e.Levels).ToListAsync();
+        return await _context.Exams
+            .Include(e => e.Levels)
+            .OrderBy(e => e.Id)
+            .Select(e => new
+            {
+                id = e.Id,
+                code = e.Code,
+                name = e.Name,
+                levels = e.Levels.OrderBy(l => l.Id).Select(l => new
+                {
+                    id = l.Id,
+                    code = l.Code,
+                    description = l.Description
+                }).ToList()
+            })
+            .ToListAsync();
     }
 }

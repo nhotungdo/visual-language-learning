@@ -1,0 +1,807 @@
+Using launch settings from F:\OJT-Review\visual-language-learning\backend\server\Properties\launchSettings.json...
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (57ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      SELECT EXISTS (
+    SELECT 1 FROM pg_catalog.pg_class c
+    JOIN pg_catalog.pg_namespace n ON n.oid=c.relnamespace
+    WHERE n.nspname='public' AND
+          c.relname='__EFMigrationsHistory'
+)
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (2ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      SELECT "MigrationId", "ProductVersion"
+      FROM "__EFMigrationsHistory"
+      ORDER BY "MigrationId";
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (2ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      SELECT EXISTS (
+    SELECT 1 FROM pg_catalog.pg_class c
+    JOIN pg_catalog.pg_namespace n ON n.oid=c.relnamespace
+    WHERE n.nspname='public' AND
+          c.relname='__EFMigrationsHistory'
+)
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (2ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      SELECT EXISTS (
+    SELECT 1 FROM pg_catalog.pg_class c
+    JOIN pg_catalog.pg_namespace n ON n.oid=c.relnamespace
+    WHERE n.nspname='public' AND
+          c.relname='__EFMigrationsHistory'
+)
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      SELECT "MigrationId", "ProductVersion"
+      FROM "__EFMigrationsHistory"
+      ORDER BY "MigrationId";
+info: Microsoft.EntityFrameworkCore.Migrations[20405]
+      No migrations were applied. The database is already up to date.
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (58ms) [Parameters=[@__Select_0='?' (DbType = Object)], CommandType='Text', CommandTimeout='30']
+      SELECT v."Id", v."Category", v."Example", v."LanguageId", v."LevelId", v."Meaning", v."Pronunciation", v."Reading", v."Word"
+      FROM "Vocabularies" AS v
+      WHERE v."Word" = ANY (@__Select_0) OR (v."Word" IS NULL AND array_position(@__Select_0, NULL) IS NOT NULL)
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (37ms) [Parameters=[@p8='?' (DbType = Int32), @p0='?', @p1='?', @p2='?' (DbType = Int32), @p3='?' (DbType = Int32), @p4='?', @p5='?', @p6='?', @p7='?', @p17='?' (DbType = Int32), @p9='?', @p10='?', @p11='?' (DbType = Int32), @p12='?' (DbType = Int32), @p13='?', @p14='?', @p15='?', @p16='?', @p26='?' (DbType = Int32), @p18='?', @p19='?', @p20='?' (DbType = Int32), @p21='?' (DbType = Int32), @p22='?', @p23='?', @p24='?', @p25='?', @p35='?' (DbType = Int32), @p27='?', @p28='?', @p29='?' (DbType = Int32), @p30='?' (DbType = Int32), @p31='?', @p32='?', @p33='?', @p34='?', @p44='?' (DbType = Int32), @p36='?', @p37='?', @p38='?' (DbType = Int32), @p39='?' (DbType = Int32), @p40='?', @p41='?', @p42='?', @p43='?', @p53='?' (DbType = Int32), @p45='?', @p46='?', @p47='?' (DbType = Int32), @p48='?' (DbType = Int32), @p49='?', @p50='?', @p51='?', @p52='?', @p62='?' (DbType = Int32), @p54='?', @p55='?', @p56='?' (DbType = Int32), @p57='?' (DbType = Int32), @p58='?', @p59='?', @p60='?', @p61='?', @p71='?' (DbType = Int32), @p63='?', @p64='?', @p65='?' (DbType = Int32), @p66='?' (DbType = Int32), @p67='?', @p68='?', @p69='?', @p70='?', @p80='?' (DbType = Int32), @p72='?', @p73='?', @p74='?' (DbType = Int32), @p75='?' (DbType = Int32), @p76='?', @p77='?', @p78='?', @p79='?', @p89='?' (DbType = Int32), @p81='?', @p82='?', @p83='?' (DbType = Int32), @p84='?' (DbType = Int32), @p85='?', @p86='?', @p87='?', @p88='?', @p98='?' (DbType = Int32), @p90='?', @p91='?', @p92='?' (DbType = Int32), @p93='?' (DbType = Int32), @p94='?', @p95='?', @p96='?', @p97='?', @p107='?' (DbType = Int32), @p99='?', @p100='?', @p101='?' (DbType = Int32), @p102='?' (DbType = Int32), @p103='?', @p104='?', @p105='?', @p106='?', @p116='?' (DbType = Int32), @p108='?', @p109='?', @p110='?' (DbType = Int32), @p111='?' (DbType = Int32), @p112='?', @p113='?', @p114='?', @p115='?', @p125='?' (DbType = Int32), @p117='?', @p118='?', @p119='?' (DbType = Int32), @p120='?' (DbType = Int32), @p121='?', @p122='?', @p123='?', @p124='?', @p134='?' (DbType = Int32), @p126='?', @p127='?', @p128='?' (DbType = Int32), @p129='?' (DbType = Int32), @p130='?', @p131='?', @p132='?', @p133='?', @p143='?' (DbType = Int32), @p135='?', @p136='?', @p137='?' (DbType = Int32), @p138='?' (DbType = Int32), @p139='?', @p140='?', @p141='?', @p142='?', @p152='?' (DbType = Int32), @p144='?', @p145='?', @p146='?' (DbType = Int32), @p147='?' (DbType = Int32), @p148='?', @p149='?', @p150='?', @p151='?', @p161='?' (DbType = Int32), @p153='?', @p154='?', @p155='?' (DbType = Int32), @p156='?' (DbType = Int32), @p157='?', @p158='?', @p159='?', @p160='?', @p170='?' (DbType = Int32), @p162='?', @p163='?', @p164='?' (DbType = Int32), @p165='?' (DbType = Int32), @p166='?', @p167='?', @p168='?', @p169='?', @p179='?' (DbType = Int32), @p171='?', @p172='?', @p173='?' (DbType = Int32), @p174='?' (DbType = Int32), @p175='?', @p176='?', @p177='?', @p178='?', @p188='?' (DbType = Int32), @p180='?', @p181='?', @p182='?' (DbType = Int32), @p183='?' (DbType = Int32), @p184='?', @p185='?', @p186='?', @p187='?', @p197='?' (DbType = Int32), @p189='?', @p190='?', @p191='?' (DbType = Int32), @p192='?' (DbType = Int32), @p193='?', @p194='?', @p195='?', @p196='?', @p206='?' (DbType = Int32), @p198='?', @p199='?', @p200='?' (DbType = Int32), @p201='?' (DbType = Int32), @p202='?', @p203='?', @p204='?', @p205='?', @p215='?' (DbType = Int32), @p207='?', @p208='?', @p209='?' (DbType = Int32), @p210='?' (DbType = Int32), @p211='?', @p212='?', @p213='?', @p214='?', @p224='?' (DbType = Int32), @p216='?', @p217='?', @p218='?' (DbType = Int32), @p219='?' (DbType = Int32), @p220='?', @p221='?', @p222='?', @p223='?', @p233='?' (DbType = Int32), @p225='?', @p226='?', @p227='?' (DbType = Int32), @p228='?' (DbType = Int32), @p229='?', @p230='?', @p231='?', @p232='?', @p242='?' (DbType = Int32), @p234='?', @p235='?', @p236='?' (DbType = Int32), @p237='?' (DbType = Int32), @p238='?', @p239='?', @p240='?', @p241='?', @p251='?' (DbType = Int32), @p243='?', @p244='?', @p245='?' (DbType = Int32), @p246='?' (DbType = Int32), @p247='?', @p248='?', @p249='?', @p250='?', @p260='?' (DbType = Int32), @p252='?', @p253='?', @p254='?' (DbType = Int32), @p255='?' (DbType = Int32), @p256='?', @p257='?', @p258='?', @p259='?', @p269='?' (DbType = Int32), @p261='?', @p262='?', @p263='?' (DbType = Int32), @p264='?' (DbType = Int32), @p265='?', @p266='?', @p267='?', @p268='?', @p278='?' (DbType = Int32), @p270='?', @p271='?', @p272='?' (DbType = Int32), @p273='?' (DbType = Int32), @p274='?', @p275='?', @p276='?', @p277='?', @p287='?' (DbType = Int32), @p279='?', @p280='?', @p281='?' (DbType = Int32), @p282='?' (DbType = Int32), @p283='?', @p284='?', @p285='?', @p286='?', @p296='?' (DbType = Int32), @p288='?', @p289='?', @p290='?' (DbType = Int32), @p291='?' (DbType = Int32), @p292='?', @p293='?', @p294='?', @p295='?', @p305='?' (DbType = Int32), @p297='?', @p298='?', @p299='?' (DbType = Int32), @p300='?' (DbType = Int32), @p301='?', @p302='?', @p303='?', @p304='?', @p314='?' (DbType = Int32), @p306='?', @p307='?', @p308='?' (DbType = Int32), @p309='?' (DbType = Int32), @p310='?', @p311='?', @p312='?', @p313='?', @p323='?' (DbType = Int32), @p315='?', @p316='?', @p317='?' (DbType = Int32), @p318='?' (DbType = Int32), @p319='?', @p320='?', @p321='?', @p322='?', @p332='?' (DbType = Int32), @p324='?', @p325='?', @p326='?' (DbType = Int32), @p327='?' (DbType = Int32), @p328='?', @p329='?', @p330='?', @p331='?', @p341='?' (DbType = Int32), @p333='?', @p334='?', @p335='?' (DbType = Int32), @p336='?' (DbType = Int32), @p337='?', @p338='?', @p339='?', @p340='?', @p350='?' (DbType = Int32), @p342='?', @p343='?', @p344='?' (DbType = Int32), @p345='?' (DbType = Int32), @p346='?', @p347='?', @p348='?', @p349='?', @p359='?' (DbType = Int32), @p351='?', @p352='?', @p353='?' (DbType = Int32), @p354='?' (DbType = Int32), @p355='?', @p356='?', @p357='?', @p358='?', @p368='?' (DbType = Int32), @p360='?', @p361='?', @p362='?' (DbType = Int32), @p363='?' (DbType = Int32), @p364='?', @p365='?', @p366='?', @p367='?', @p377='?' (DbType = Int32), @p369='?', @p370='?', @p371='?' (DbType = Int32), @p372='?' (DbType = Int32), @p373='?', @p374='?', @p375='?', @p376='?', @p386='?' (DbType = Int32), @p378='?', @p379='?', @p380='?' (DbType = Int32), @p381='?' (DbType = Int32), @p382='?', @p383='?', @p384='?', @p385='?', @p395='?' (DbType = Int32), @p387='?', @p388='?', @p389='?' (DbType = Int32), @p390='?' (DbType = Int32), @p391='?', @p392='?', @p393='?', @p394='?', @p404='?' (DbType = Int32), @p396='?', @p397='?', @p398='?' (DbType = Int32), @p399='?' (DbType = Int32), @p400='?', @p401='?', @p402='?', @p403='?', @p413='?' (DbType = Int32), @p405='?', @p406='?', @p407='?' (DbType = Int32), @p408='?' (DbType = Int32), @p409='?', @p410='?', @p411='?', @p412='?', @p422='?' (DbType = Int32), @p414='?', @p415='?', @p416='?' (DbType = Int32), @p417='?' (DbType = Int32), @p418='?', @p419='?', @p420='?', @p421='?', @p431='?' (DbType = Int32), @p423='?', @p424='?', @p425='?' (DbType = Int32), @p426='?' (DbType = Int32), @p427='?', @p428='?', @p429='?', @p430='?', @p440='?' (DbType = Int32), @p432='?', @p433='?', @p434='?' (DbType = Int32), @p435='?' (DbType = Int32), @p436='?', @p437='?', @p438='?', @p439='?', @p449='?' (DbType = Int32), @p441='?', @p442='?', @p443='?' (DbType = Int32), @p444='?' (DbType = Int32), @p445='?', @p446='?', @p447='?', @p448='?', @p458='?' (DbType = Int32), @p450='?', @p451='?', @p452='?' (DbType = Int32), @p453='?' (DbType = Int32), @p454='?', @p455='?', @p456='?', @p457='?', @p467='?' (DbType = Int32), @p459='?', @p460='?', @p461='?' (DbType = Int32), @p462='?' (DbType = Int32), @p463='?', @p464='?', @p465='?', @p466='?', @p476='?' (DbType = Int32), @p468='?', @p469='?', @p470='?' (DbType = Int32), @p471='?' (DbType = Int32), @p472='?', @p473='?', @p474='?', @p475='?', @p485='?' (DbType = Int32), @p477='?', @p478='?', @p479='?' (DbType = Int32), @p480='?' (DbType = Int32), @p481='?', @p482='?', @p483='?', @p484='?', @p494='?' (DbType = Int32), @p486='?', @p487='?', @p488='?' (DbType = Int32), @p489='?' (DbType = Int32), @p490='?', @p491='?', @p492='?', @p493='?', @p503='?' (DbType = Int32), @p495='?', @p496='?', @p497='?' (DbType = Int32), @p498='?' (DbType = Int32), @p499='?', @p500='?', @p501='?', @p502='?', @p512='?' (DbType = Int32), @p504='?', @p505='?', @p506='?' (DbType = Int32), @p507='?' (DbType = Int32), @p508='?', @p509='?', @p510='?', @p511='?', @p521='?' (DbType = Int32), @p513='?', @p514='?', @p515='?' (DbType = Int32), @p516='?' (DbType = Int32), @p517='?', @p518='?', @p519='?', @p520='?', @p530='?' (DbType = Int32), @p522='?', @p523='?', @p524='?' (DbType = Int32), @p525='?' (DbType = Int32), @p526='?', @p527='?', @p528='?', @p529='?', @p539='?' (DbType = Int32), @p531='?', @p532='?', @p533='?' (DbType = Int32), @p534='?' (DbType = Int32), @p535='?', @p536='?', @p537='?', @p538='?', @p548='?' (DbType = Int32), @p540='?', @p541='?', @p542='?' (DbType = Int32), @p543='?' (DbType = Int32), @p544='?', @p545='?', @p546='?', @p547='?', @p557='?' (DbType = Int32), @p549='?', @p550='?', @p551='?' (DbType = Int32), @p552='?' (DbType = Int32), @p553='?', @p554='?', @p555='?', @p556='?', @p566='?' (DbType = Int32), @p558='?', @p559='?', @p560='?' (DbType = Int32), @p561='?' (DbType = Int32), @p562='?', @p563='?', @p564='?', @p565='?', @p575='?' (DbType = Int32), @p567='?', @p568='?', @p569='?' (DbType = Int32), @p570='?' (DbType = Int32), @p571='?', @p572='?', @p573='?', @p574='?', @p584='?' (DbType = Int32), @p576='?', @p577='?', @p578='?' (DbType = Int32), @p579='?' (DbType = Int32), @p580='?', @p581='?', @p582='?', @p583='?', @p593='?' (DbType = Int32), @p585='?', @p586='?', @p587='?' (DbType = Int32), @p588='?' (DbType = Int32), @p589='?', @p590='?', @p591='?', @p592='?', @p602='?' (DbType = Int32), @p594='?', @p595='?', @p596='?' (DbType = Int32), @p597='?' (DbType = Int32), @p598='?', @p599='?', @p600='?', @p601='?', @p611='?' (DbType = Int32), @p603='?', @p604='?', @p605='?' (DbType = Int32), @p606='?' (DbType = Int32), @p607='?', @p608='?', @p609='?', @p610='?', @p620='?' (DbType = Int32), @p612='?', @p613='?', @p614='?' (DbType = Int32), @p615='?' (DbType = Int32), @p616='?', @p617='?', @p618='?', @p619='?', @p629='?' (DbType = Int32), @p621='?', @p622='?', @p623='?' (DbType = Int32), @p624='?' (DbType = Int32), @p625='?', @p626='?', @p627='?', @p628='?', @p638='?' (DbType = Int32), @p630='?', @p631='?', @p632='?' (DbType = Int32), @p633='?' (DbType = Int32), @p634='?', @p635='?', @p636='?', @p637='?', @p647='?' (DbType = Int32), @p639='?', @p640='?', @p641='?' (DbType = Int32), @p642='?' (DbType = Int32), @p643='?', @p644='?', @p645='?', @p646='?', @p656='?' (DbType = Int32), @p648='?', @p649='?', @p650='?' (DbType = Int32), @p651='?' (DbType = Int32), @p652='?', @p653='?', @p654='?', @p655='?', @p665='?' (DbType = Int32), @p657='?', @p658='?', @p659='?' (DbType = Int32), @p660='?' (DbType = Int32), @p661='?', @p662='?', @p663='?', @p664='?', @p674='?' (DbType = Int32), @p666='?', @p667='?', @p668='?' (DbType = Int32), @p669='?' (DbType = Int32), @p670='?', @p671='?', @p672='?', @p673='?', @p683='?' (DbType = Int32), @p675='?', @p676='?', @p677='?' (DbType = Int32), @p678='?' (DbType = Int32), @p679='?', @p680='?', @p681='?', @p682='?', @p692='?' (DbType = Int32), @p684='?', @p685='?', @p686='?' (DbType = Int32), @p687='?' (DbType = Int32), @p688='?', @p689='?', @p690='?', @p691='?', @p701='?' (DbType = Int32), @p693='?', @p694='?', @p695='?' (DbType = Int32), @p696='?' (DbType = Int32), @p697='?', @p698='?', @p699='?', @p700='?', @p710='?' (DbType = Int32), @p702='?', @p703='?', @p704='?' (DbType = Int32), @p705='?' (DbType = Int32), @p706='?', @p707='?', @p708='?', @p709='?', @p719='?' (DbType = Int32), @p711='?', @p712='?', @p713='?' (DbType = Int32), @p714='?' (DbType = Int32), @p715='?', @p716='?', @p717='?', @p718='?', @p728='?' (DbType = Int32), @p720='?', @p721='?', @p722='?' (DbType = Int32), @p723='?' (DbType = Int32), @p724='?', @p725='?', @p726='?', @p727='?', @p737='?' (DbType = Int32), @p729='?', @p730='?', @p731='?' (DbType = Int32), @p732='?' (DbType = Int32), @p733='?', @p734='?', @p735='?', @p736='?', @p746='?' (DbType = Int32), @p738='?', @p739='?', @p740='?' (DbType = Int32), @p741='?' (DbType = Int32), @p742='?', @p743='?', @p744='?', @p745='?', @p755='?' (DbType = Int32), @p747='?', @p748='?', @p749='?' (DbType = Int32), @p750='?' (DbType = Int32), @p751='?', @p752='?', @p753='?', @p754='?', @p764='?' (DbType = Int32), @p756='?', @p757='?', @p758='?' (DbType = Int32), @p759='?' (DbType = Int32), @p760='?', @p761='?', @p762='?', @p763='?', @p773='?' (DbType = Int32), @p765='?', @p766='?', @p767='?' (DbType = Int32), @p768='?' (DbType = Int32), @p769='?', @p770='?', @p771='?', @p772='?', @p782='?' (DbType = Int32), @p774='?', @p775='?', @p776='?' (DbType = Int32), @p777='?' (DbType = Int32), @p778='?', @p779='?', @p780='?', @p781='?', @p791='?' (DbType = Int32), @p783='?', @p784='?', @p785='?' (DbType = Int32), @p786='?' (DbType = Int32), @p787='?', @p788='?', @p789='?', @p790='?', @p800='?' (DbType = Int32), @p792='?', @p793='?', @p794='?' (DbType = Int32), @p795='?' (DbType = Int32), @p796='?', @p797='?', @p798='?', @p799='?', @p809='?' (DbType = Int32), @p801='?', @p802='?', @p803='?' (DbType = Int32), @p804='?' (DbType = Int32), @p805='?', @p806='?', @p807='?', @p808='?', @p818='?' (DbType = Int32), @p810='?', @p811='?', @p812='?' (DbType = Int32), @p813='?' (DbType = Int32), @p814='?', @p815='?', @p816='?', @p817='?', @p827='?' (DbType = Int32), @p819='?', @p820='?', @p821='?' (DbType = Int32), @p822='?' (DbType = Int32), @p823='?', @p824='?', @p825='?', @p826='?', @p836='?' (DbType = Int32), @p828='?', @p829='?', @p830='?' (DbType = Int32), @p831='?' (DbType = Int32), @p832='?', @p833='?', @p834='?', @p835='?', @p845='?' (DbType = Int32), @p837='?', @p838='?', @p839='?' (DbType = Int32), @p840='?' (DbType = Int32), @p841='?', @p842='?', @p843='?', @p844='?', @p854='?' (DbType = Int32), @p846='?', @p847='?', @p848='?' (DbType = Int32), @p849='?' (DbType = Int32), @p850='?', @p851='?', @p852='?', @p853='?', @p863='?' (DbType = Int32), @p855='?', @p856='?', @p857='?' (DbType = Int32), @p858='?' (DbType = Int32), @p859='?', @p860='?', @p861='?', @p862='?', @p872='?' (DbType = Int32), @p864='?', @p865='?', @p866='?' (DbType = Int32), @p867='?' (DbType = Int32), @p868='?', @p869='?', @p870='?', @p871='?', @p881='?' (DbType = Int32), @p873='?', @p874='?', @p875='?' (DbType = Int32), @p876='?' (DbType = Int32), @p877='?', @p878='?', @p879='?', @p880='?', @p890='?' (DbType = Int32), @p882='?', @p883='?', @p884='?' (DbType = Int32), @p885='?' (DbType = Int32), @p886='?', @p887='?', @p888='?', @p889='?', @p899='?' (DbType = Int32), @p891='?', @p892='?', @p893='?' (DbType = Int32), @p894='?' (DbType = Int32), @p895='?', @p896='?', @p897='?', @p898='?', @p908='?' (DbType = Int32), @p900='?', @p901='?', @p902='?' (DbType = Int32), @p903='?' (DbType = Int32), @p904='?', @p905='?', @p906='?', @p907='?', @p917='?' (DbType = Int32), @p909='?', @p910='?', @p911='?' (DbType = Int32), @p912='?' (DbType = Int32), @p913='?', @p914='?', @p915='?', @p916='?', @p926='?' (DbType = Int32), @p918='?', @p919='?', @p920='?' (DbType = Int32), @p921='?' (DbType = Int32), @p922='?', @p923='?', @p924='?', @p925='?', @p935='?' (DbType = Int32), @p927='?', @p928='?', @p929='?' (DbType = Int32), @p930='?' (DbType = Int32), @p931='?', @p932='?', @p933='?', @p934='?', @p944='?' (DbType = Int32), @p936='?', @p937='?', @p938='?' (DbType = Int32), @p939='?' (DbType = Int32), @p940='?', @p941='?', @p942='?', @p943='?', @p953='?' (DbType = Int32), @p945='?', @p946='?', @p947='?' (DbType = Int32), @p948='?' (DbType = Int32), @p949='?', @p950='?', @p951='?', @p952='?', @p962='?' (DbType = Int32), @p954='?', @p955='?', @p956='?' (DbType = Int32), @p957='?' (DbType = Int32), @p958='?', @p959='?', @p960='?', @p961='?', @p971='?' (DbType = Int32), @p963='?', @p964='?', @p965='?' (DbType = Int32), @p966='?' (DbType = Int32), @p967='?', @p968='?', @p969='?', @p970='?', @p980='?' (DbType = Int32), @p972='?', @p973='?', @p974='?' (DbType = Int32), @p975='?' (DbType = Int32), @p976='?', @p977='?', @p978='?', @p979='?', @p989='?' (DbType = Int32), @p981='?', @p982='?', @p983='?' (DbType = Int32), @p984='?' (DbType = Int32), @p985='?', @p986='?', @p987='?', @p988='?', @p998='?' (DbType = Int32), @p990='?', @p991='?', @p992='?' (DbType = Int32), @p993='?' (DbType = Int32), @p994='?', @p995='?', @p996='?', @p997='?', @p1007='?' (DbType = Int32), @p999='?', @p1000='?', @p1001='?' (DbType = Int32), @p1002='?' (DbType = Int32), @p1003='?', @p1004='?', @p1005='?', @p1006='?', @p1016='?' (DbType = Int32), @p1008='?', @p1009='?', @p1010='?' (DbType = Int32), @p1011='?' (DbType = Int32), @p1012='?', @p1013='?', @p1014='?', @p1015='?', @p1025='?' (DbType = Int32), @p1017='?', @p1018='?', @p1019='?' (DbType = Int32), @p1020='?' (DbType = Int32), @p1021='?', @p1022='?', @p1023='?', @p1024='?', @p1034='?' (DbType = Int32), @p1026='?', @p1027='?', @p1028='?' (DbType = Int32), @p1029='?' (DbType = Int32), @p1030='?', @p1031='?', @p1032='?', @p1033='?', @p1043='?' (DbType = Int32), @p1035='?', @p1036='?', @p1037='?' (DbType = Int32), @p1038='?' (DbType = Int32), @p1039='?', @p1040='?', @p1041='?', @p1042='?', @p1052='?' (DbType = Int32), @p1044='?', @p1045='?', @p1046='?' (DbType = Int32), @p1047='?' (DbType = Int32), @p1048='?', @p1049='?', @p1050='?', @p1051='?', @p1061='?' (DbType = Int32), @p1053='?', @p1054='?', @p1055='?' (DbType = Int32), @p1056='?' (DbType = Int32), @p1057='?', @p1058='?', @p1059='?', @p1060='?', @p1070='?' (DbType = Int32), @p1062='?', @p1063='?', @p1064='?' (DbType = Int32), @p1065='?' (DbType = Int32), @p1066='?', @p1067='?', @p1068='?', @p1069='?', @p1079='?' (DbType = Int32), @p1071='?', @p1072='?', @p1073='?' (DbType = Int32), @p1074='?' (DbType = Int32), @p1075='?', @p1076='?', @p1077='?', @p1078='?', @p1088='?' (DbType = Int32), @p1080='?', @p1081='?', @p1082='?' (DbType = Int32), @p1083='?' (DbType = Int32), @p1084='?', @p1085='?', @p1086='?', @p1087='?', @p1097='?' (DbType = Int32), @p1089='?', @p1090='?', @p1091='?' (DbType = Int32), @p1092='?' (DbType = Int32), @p1093='?', @p1094='?', @p1095='?', @p1096='?', @p1106='?' (DbType = Int32), @p1098='?', @p1099='?', @p1100='?' (DbType = Int32), @p1101='?' (DbType = Int32), @p1102='?', @p1103='?', @p1104='?', @p1105='?', @p1115='?' (DbType = Int32), @p1107='?', @p1108='?', @p1109='?' (DbType = Int32), @p1110='?' (DbType = Int32), @p1111='?', @p1112='?', @p1113='?', @p1114='?', @p1124='?' (DbType = Int32), @p1116='?', @p1117='?', @p1118='?' (DbType = Int32), @p1119='?' (DbType = Int32), @p1120='?', @p1121='?', @p1122='?', @p1123='?', @p1133='?' (DbType = Int32), @p1125='?', @p1126='?', @p1127='?' (DbType = Int32), @p1128='?' (DbType = Int32), @p1129='?', @p1130='?', @p1131='?', @p1132='?', @p1142='?' (DbType = Int32), @p1134='?', @p1135='?', @p1136='?' (DbType = Int32), @p1137='?' (DbType = Int32), @p1138='?', @p1139='?', @p1140='?', @p1141='?', @p1151='?' (DbType = Int32), @p1143='?', @p1144='?', @p1145='?' (DbType = Int32), @p1146='?' (DbType = Int32), @p1147='?', @p1148='?', @p1149='?', @p1150='?', @p1160='?' (DbType = Int32), @p1152='?', @p1153='?', @p1154='?' (DbType = Int32), @p1155='?' (DbType = Int32), @p1156='?', @p1157='?', @p1158='?', @p1159='?', @p1169='?' (DbType = Int32), @p1161='?', @p1162='?', @p1163='?' (DbType = Int32), @p1164='?' (DbType = Int32), @p1165='?', @p1166='?', @p1167='?', @p1168='?', @p1178='?' (DbType = Int32), @p1170='?', @p1171='?', @p1172='?' (DbType = Int32), @p1173='?' (DbType = Int32), @p1174='?', @p1175='?', @p1176='?', @p1177='?', @p1187='?' (DbType = Int32), @p1179='?', @p1180='?', @p1181='?' (DbType = Int32), @p1182='?' (DbType = Int32), @p1183='?', @p1184='?', @p1185='?', @p1186='?', @p1196='?' (DbType = Int32), @p1188='?', @p1189='?', @p1190='?' (DbType = Int32), @p1191='?' (DbType = Int32), @p1192='?', @p1193='?', @p1194='?', @p1195='?', @p1205='?' (DbType = Int32), @p1197='?', @p1198='?', @p1199='?' (DbType = Int32), @p1200='?' (DbType = Int32), @p1201='?', @p1202='?', @p1203='?', @p1204='?', @p1214='?' (DbType = Int32), @p1206='?', @p1207='?', @p1208='?' (DbType = Int32), @p1209='?' (DbType = Int32), @p1210='?', @p1211='?', @p1212='?', @p1213='?', @p1223='?' (DbType = Int32), @p1215='?', @p1216='?', @p1217='?' (DbType = Int32), @p1218='?' (DbType = Int32), @p1219='?', @p1220='?', @p1221='?', @p1222='?', @p1232='?' (DbType = Int32), @p1224='?', @p1225='?', @p1226='?' (DbType = Int32), @p1227='?' (DbType = Int32), @p1228='?', @p1229='?', @p1230='?', @p1231='?', @p1241='?' (DbType = Int32), @p1233='?', @p1234='?', @p1235='?' (DbType = Int32), @p1236='?' (DbType = Int32), @p1237='?', @p1238='?', @p1239='?', @p1240='?', @p1250='?' (DbType = Int32), @p1242='?', @p1243='?', @p1244='?' (DbType = Int32), @p1245='?' (DbType = Int32), @p1246='?', @p1247='?', @p1248='?', @p1249='?', @p1259='?' (DbType = Int32), @p1251='?', @p1252='?', @p1253='?' (DbType = Int32), @p1254='?' (DbType = Int32), @p1255='?', @p1256='?', @p1257='?', @p1258='?', @p1268='?' (DbType = Int32), @p1260='?', @p1261='?', @p1262='?' (DbType = Int32), @p1263='?' (DbType = Int32), @p1264='?', @p1265='?', @p1266='?', @p1267='?', @p1277='?' (DbType = Int32), @p1269='?', @p1270='?', @p1271='?' (DbType = Int32), @p1272='?' (DbType = Int32), @p1273='?', @p1274='?', @p1275='?', @p1276='?', @p1286='?' (DbType = Int32), @p1278='?', @p1279='?', @p1280='?' (DbType = Int32), @p1281='?' (DbType = Int32), @p1282='?', @p1283='?', @p1284='?', @p1285='?', @p1295='?' (DbType = Int32), @p1287='?', @p1288='?', @p1289='?' (DbType = Int32), @p1290='?' (DbType = Int32), @p1291='?', @p1292='?', @p1293='?', @p1294='?', @p1304='?' (DbType = Int32), @p1296='?', @p1297='?', @p1298='?' (DbType = Int32), @p1299='?' (DbType = Int32), @p1300='?', @p1301='?', @p1302='?', @p1303='?', @p1313='?' (DbType = Int32), @p1305='?', @p1306='?', @p1307='?' (DbType = Int32), @p1308='?' (DbType = Int32), @p1309='?', @p1310='?', @p1311='?', @p1312='?', @p1322='?' (DbType = Int32), @p1314='?', @p1315='?', @p1316='?' (DbType = Int32), @p1317='?' (DbType = Int32), @p1318='?', @p1319='?', @p1320='?', @p1321='?', @p1331='?' (DbType = Int32), @p1323='?', @p1324='?', @p1325='?' (DbType = Int32), @p1326='?' (DbType = Int32), @p1327='?', @p1328='?', @p1329='?', @p1330='?', @p1340='?' (DbType = Int32), @p1332='?', @p1333='?', @p1334='?' (DbType = Int32), @p1335='?' (DbType = Int32), @p1336='?', @p1337='?', @p1338='?', @p1339='?', @p1349='?' (DbType = Int32), @p1341='?', @p1342='?', @p1343='?' (DbType = Int32), @p1344='?' (DbType = Int32), @p1345='?', @p1346='?', @p1347='?', @p1348='?', @p1358='?' (DbType = Int32), @p1350='?', @p1351='?', @p1352='?' (DbType = Int32), @p1353='?' (DbType = Int32), @p1354='?', @p1355='?', @p1356='?', @p1357='?', @p1367='?' (DbType = Int32), @p1359='?', @p1360='?', @p1361='?' (DbType = Int32), @p1362='?' (DbType = Int32), @p1363='?', @p1364='?', @p1365='?', @p1366='?', @p1376='?' (DbType = Int32), @p1368='?', @p1369='?', @p1370='?' (DbType = Int32), @p1371='?' (DbType = Int32), @p1372='?', @p1373='?', @p1374='?', @p1375='?', @p1385='?' (DbType = Int32), @p1377='?', @p1378='?', @p1379='?' (DbType = Int32), @p1380='?' (DbType = Int32), @p1381='?', @p1382='?', @p1383='?', @p1384='?', @p1394='?' (DbType = Int32), @p1386='?', @p1387='?', @p1388='?' (DbType = Int32), @p1389='?' (DbType = Int32), @p1390='?', @p1391='?', @p1392='?', @p1393='?', @p1403='?' (DbType = Int32), @p1395='?', @p1396='?', @p1397='?' (DbType = Int32), @p1398='?' (DbType = Int32), @p1399='?', @p1400='?', @p1401='?', @p1402='?', @p1412='?' (DbType = Int32), @p1404='?', @p1405='?', @p1406='?' (DbType = Int32), @p1407='?' (DbType = Int32), @p1408='?', @p1409='?', @p1410='?', @p1411='?', @p1421='?' (DbType = Int32), @p1413='?', @p1414='?', @p1415='?' (DbType = Int32), @p1416='?' (DbType = Int32), @p1417='?', @p1418='?', @p1419='?', @p1420='?', @p1430='?' (DbType = Int32), @p1422='?', @p1423='?', @p1424='?' (DbType = Int32), @p1425='?' (DbType = Int32), @p1426='?', @p1427='?', @p1428='?', @p1429='?', @p1439='?' (DbType = Int32), @p1431='?', @p1432='?', @p1433='?' (DbType = Int32), @p1434='?' (DbType = Int32), @p1435='?', @p1436='?', @p1437='?', @p1438='?', @p1448='?' (DbType = Int32), @p1440='?', @p1441='?', @p1442='?' (DbType = Int32), @p1443='?' (DbType = Int32), @p1444='?', @p1445='?', @p1446='?', @p1447='?', @p1457='?' (DbType = Int32), @p1449='?', @p1450='?', @p1451='?' (DbType = Int32), @p1452='?' (DbType = Int32), @p1453='?', @p1454='?', @p1455='?', @p1456='?', @p1466='?' (DbType = Int32), @p1458='?', @p1459='?', @p1460='?' (DbType = Int32), @p1461='?' (DbType = Int32), @p1462='?', @p1463='?', @p1464='?', @p1465='?', @p1475='?' (DbType = Int32), @p1467='?', @p1468='?', @p1469='?' (DbType = Int32), @p1470='?' (DbType = Int32), @p1471='?', @p1472='?', @p1473='?', @p1474='?', @p1484='?' (DbType = Int32), @p1476='?', @p1477='?', @p1478='?' (DbType = Int32), @p1479='?' (DbType = Int32), @p1480='?', @p1481='?', @p1482='?', @p1483='?', @p1493='?' (DbType = Int32), @p1485='?', @p1486='?', @p1487='?' (DbType = Int32), @p1488='?' (DbType = Int32), @p1489='?', @p1490='?', @p1491='?', @p1492='?', @p1502='?' (DbType = Int32), @p1494='?', @p1495='?', @p1496='?' (DbType = Int32), @p1497='?' (DbType = Int32), @p1498='?', @p1499='?', @p1500='?', @p1501='?', @p1511='?' (DbType = Int32), @p1503='?', @p1504='?', @p1505='?' (DbType = Int32), @p1506='?' (DbType = Int32), @p1507='?', @p1508='?', @p1509='?', @p1510='?', @p1520='?' (DbType = Int32), @p1512='?', @p1513='?', @p1514='?' (DbType = Int32), @p1515='?' (DbType = Int32), @p1516='?', @p1517='?', @p1518='?', @p1519='?', @p1529='?' (DbType = Int32), @p1521='?', @p1522='?', @p1523='?' (DbType = Int32), @p1524='?' (DbType = Int32), @p1525='?', @p1526='?', @p1527='?', @p1528='?', @p1538='?' (DbType = Int32), @p1530='?', @p1531='?', @p1532='?' (DbType = Int32), @p1533='?' (DbType = Int32), @p1534='?', @p1535='?', @p1536='?', @p1537='?', @p1547='?' (DbType = Int32), @p1539='?', @p1540='?', @p1541='?' (DbType = Int32), @p1542='?' (DbType = Int32), @p1543='?', @p1544='?', @p1545='?', @p1546='?', @p1556='?' (DbType = Int32), @p1548='?', @p1549='?', @p1550='?' (DbType = Int32), @p1551='?' (DbType = Int32), @p1552='?', @p1553='?', @p1554='?', @p1555='?', @p1565='?' (DbType = Int32), @p1557='?', @p1558='?', @p1559='?' (DbType = Int32), @p1560='?' (DbType = Int32), @p1561='?', @p1562='?', @p1563='?', @p1564='?', @p1574='?' (DbType = Int32), @p1566='?', @p1567='?', @p1568='?' (DbType = Int32), @p1569='?' (DbType = Int32), @p1570='?', @p1571='?', @p1572='?', @p1573='?', @p1583='?' (DbType = Int32), @p1575='?', @p1576='?', @p1577='?' (DbType = Int32), @p1578='?' (DbType = Int32), @p1579='?', @p1580='?', @p1581='?', @p1582='?', @p1592='?' (DbType = Int32), @p1584='?', @p1585='?', @p1586='?' (DbType = Int32), @p1587='?' (DbType = Int32), @p1588='?', @p1589='?', @p1590='?', @p1591='?', @p1601='?' (DbType = Int32), @p1593='?', @p1594='?', @p1595='?' (DbType = Int32), @p1596='?' (DbType = Int32), @p1597='?', @p1598='?', @p1599='?', @p1600='?', @p1610='?' (DbType = Int32), @p1602='?', @p1603='?', @p1604='?' (DbType = Int32), @p1605='?' (DbType = Int32), @p1606='?', @p1607='?', @p1608='?', @p1609='?', @p1619='?' (DbType = Int32), @p1611='?', @p1612='?', @p1613='?' (DbType = Int32), @p1614='?' (DbType = Int32), @p1615='?', @p1616='?', @p1617='?', @p1618='?', @p1628='?' (DbType = Int32), @p1620='?', @p1621='?', @p1622='?' (DbType = Int32), @p1623='?' (DbType = Int32), @p1624='?', @p1625='?', @p1626='?', @p1627='?', @p1637='?' (DbType = Int32), @p1629='?', @p1630='?', @p1631='?' (DbType = Int32), @p1632='?' (DbType = Int32), @p1633='?', @p1634='?', @p1635='?', @p1636='?', @p1646='?' (DbType = Int32), @p1638='?', @p1639='?', @p1640='?' (DbType = Int32), @p1641='?' (DbType = Int32), @p1642='?', @p1643='?', @p1644='?', @p1645='?', @p1655='?' (DbType = Int32), @p1647='?', @p1648='?', @p1649='?' (DbType = Int32), @p1650='?' (DbType = Int32), @p1651='?', @p1652='?', @p1653='?', @p1654='?', @p1664='?' (DbType = Int32), @p1656='?', @p1657='?', @p1658='?' (DbType = Int32), @p1659='?' (DbType = Int32), @p1660='?', @p1661='?', @p1662='?', @p1663='?', @p1673='?' (DbType = Int32), @p1665='?', @p1666='?', @p1667='?' (DbType = Int32), @p1668='?' (DbType = Int32), @p1669='?', @p1670='?', @p1671='?', @p1672='?', @p1682='?' (DbType = Int32), @p1674='?', @p1675='?', @p1676='?' (DbType = Int32), @p1677='?' (DbType = Int32), @p1678='?', @p1679='?', @p1680='?', @p1681='?', @p1691='?' (DbType = Int32), @p1683='?', @p1684='?', @p1685='?' (DbType = Int32), @p1686='?' (DbType = Int32), @p1687='?', @p1688='?', @p1689='?', @p1690='?', @p1700='?' (DbType = Int32), @p1692='?', @p1693='?', @p1694='?' (DbType = Int32), @p1695='?' (DbType = Int32), @p1696='?', @p1697='?', @p1698='?', @p1699='?', @p1709='?' (DbType = Int32), @p1701='?', @p1702='?', @p1703='?' (DbType = Int32), @p1704='?' (DbType = Int32), @p1705='?', @p1706='?', @p1707='?', @p1708='?', @p1718='?' (DbType = Int32), @p1710='?', @p1711='?', @p1712='?' (DbType = Int32), @p1713='?' (DbType = Int32), @p1714='?', @p1715='?', @p1716='?', @p1717='?', @p1727='?' (DbType = Int32), @p1719='?', @p1720='?', @p1721='?' (DbType = Int32), @p1722='?' (DbType = Int32), @p1723='?', @p1724='?', @p1725='?', @p1726='?', @p1736='?' (DbType = Int32), @p1728='?', @p1729='?', @p1730='?' (DbType = Int32), @p1731='?' (DbType = Int32), @p1732='?', @p1733='?', @p1734='?', @p1735='?', @p1745='?' (DbType = Int32), @p1737='?', @p1738='?', @p1739='?' (DbType = Int32), @p1740='?' (DbType = Int32), @p1741='?', @p1742='?', @p1743='?', @p1744='?', @p1754='?' (DbType = Int32), @p1746='?', @p1747='?', @p1748='?' (DbType = Int32), @p1749='?' (DbType = Int32), @p1750='?', @p1751='?', @p1752='?', @p1753='?', @p1763='?' (DbType = Int32), @p1755='?', @p1756='?', @p1757='?' (DbType = Int32), @p1758='?' (DbType = Int32), @p1759='?', @p1760='?', @p1761='?', @p1762='?', @p1772='?' (DbType = Int32), @p1764='?', @p1765='?', @p1766='?' (DbType = Int32), @p1767='?' (DbType = Int32), @p1768='?', @p1769='?', @p1770='?', @p1771='?', @p1781='?' (DbType = Int32), @p1773='?', @p1774='?', @p1775='?' (DbType = Int32), @p1776='?' (DbType = Int32), @p1777='?', @p1778='?', @p1779='?', @p1780='?', @p1790='?' (DbType = Int32), @p1782='?', @p1783='?', @p1784='?' (DbType = Int32), @p1785='?' (DbType = Int32), @p1786='?', @p1787='?', @p1788='?', @p1789='?', @p1799='?' (DbType = Int32), @p1791='?', @p1792='?', @p1793='?' (DbType = Int32), @p1794='?' (DbType = Int32), @p1795='?', @p1796='?', @p1797='?', @p1798='?'], CommandType='Text', CommandTimeout='30']
+      UPDATE "Vocabularies" SET "Category" = @p0, "Example" = @p1, "LanguageId" = @p2, "LevelId" = @p3, "Meaning" = @p4, "Pronunciation" = @p5, "Reading" = @p6, "Word" = @p7
+      WHERE "Id" = @p8;
+      UPDATE "Vocabularies" SET "Category" = @p9, "Example" = @p10, "LanguageId" = @p11, "LevelId" = @p12, "Meaning" = @p13, "Pronunciation" = @p14, "Reading" = @p15, "Word" = @p16
+      WHERE "Id" = @p17;
+      UPDATE "Vocabularies" SET "Category" = @p18, "Example" = @p19, "LanguageId" = @p20, "LevelId" = @p21, "Meaning" = @p22, "Pronunciation" = @p23, "Reading" = @p24, "Word" = @p25
+      WHERE "Id" = @p26;
+      UPDATE "Vocabularies" SET "Category" = @p27, "Example" = @p28, "LanguageId" = @p29, "LevelId" = @p30, "Meaning" = @p31, "Pronunciation" = @p32, "Reading" = @p33, "Word" = @p34
+      WHERE "Id" = @p35;
+      UPDATE "Vocabularies" SET "Category" = @p36, "Example" = @p37, "LanguageId" = @p38, "LevelId" = @p39, "Meaning" = @p40, "Pronunciation" = @p41, "Reading" = @p42, "Word" = @p43
+      WHERE "Id" = @p44;
+      UPDATE "Vocabularies" SET "Category" = @p45, "Example" = @p46, "LanguageId" = @p47, "LevelId" = @p48, "Meaning" = @p49, "Pronunciation" = @p50, "Reading" = @p51, "Word" = @p52
+      WHERE "Id" = @p53;
+      UPDATE "Vocabularies" SET "Category" = @p54, "Example" = @p55, "LanguageId" = @p56, "LevelId" = @p57, "Meaning" = @p58, "Pronunciation" = @p59, "Reading" = @p60, "Word" = @p61
+      WHERE "Id" = @p62;
+      UPDATE "Vocabularies" SET "Category" = @p63, "Example" = @p64, "LanguageId" = @p65, "LevelId" = @p66, "Meaning" = @p67, "Pronunciation" = @p68, "Reading" = @p69, "Word" = @p70
+      WHERE "Id" = @p71;
+      UPDATE "Vocabularies" SET "Category" = @p72, "Example" = @p73, "LanguageId" = @p74, "LevelId" = @p75, "Meaning" = @p76, "Pronunciation" = @p77, "Reading" = @p78, "Word" = @p79
+      WHERE "Id" = @p80;
+      UPDATE "Vocabularies" SET "Category" = @p81, "Example" = @p82, "LanguageId" = @p83, "LevelId" = @p84, "Meaning" = @p85, "Pronunciation" = @p86, "Reading" = @p87, "Word" = @p88
+      WHERE "Id" = @p89;
+      UPDATE "Vocabularies" SET "Category" = @p90, "Example" = @p91, "LanguageId" = @p92, "LevelId" = @p93, "Meaning" = @p94, "Pronunciation" = @p95, "Reading" = @p96, "Word" = @p97
+      WHERE "Id" = @p98;
+      UPDATE "Vocabularies" SET "Category" = @p99, "Example" = @p100, "LanguageId" = @p101, "LevelId" = @p102, "Meaning" = @p103, "Pronunciation" = @p104, "Reading" = @p105, "Word" = @p106
+      WHERE "Id" = @p107;
+      UPDATE "Vocabularies" SET "Category" = @p108, "Example" = @p109, "LanguageId" = @p110, "LevelId" = @p111, "Meaning" = @p112, "Pronunciation" = @p113, "Reading" = @p114, "Word" = @p115
+      WHERE "Id" = @p116;
+      UPDATE "Vocabularies" SET "Category" = @p117, "Example" = @p118, "LanguageId" = @p119, "LevelId" = @p120, "Meaning" = @p121, "Pronunciation" = @p122, "Reading" = @p123, "Word" = @p124
+      WHERE "Id" = @p125;
+      UPDATE "Vocabularies" SET "Category" = @p126, "Example" = @p127, "LanguageId" = @p128, "LevelId" = @p129, "Meaning" = @p130, "Pronunciation" = @p131, "Reading" = @p132, "Word" = @p133
+      WHERE "Id" = @p134;
+      UPDATE "Vocabularies" SET "Category" = @p135, "Example" = @p136, "LanguageId" = @p137, "LevelId" = @p138, "Meaning" = @p139, "Pronunciation" = @p140, "Reading" = @p141, "Word" = @p142
+      WHERE "Id" = @p143;
+      UPDATE "Vocabularies" SET "Category" = @p144, "Example" = @p145, "LanguageId" = @p146, "LevelId" = @p147, "Meaning" = @p148, "Pronunciation" = @p149, "Reading" = @p150, "Word" = @p151
+      WHERE "Id" = @p152;
+      UPDATE "Vocabularies" SET "Category" = @p153, "Example" = @p154, "LanguageId" = @p155, "LevelId" = @p156, "Meaning" = @p157, "Pronunciation" = @p158, "Reading" = @p159, "Word" = @p160
+      WHERE "Id" = @p161;
+      UPDATE "Vocabularies" SET "Category" = @p162, "Example" = @p163, "LanguageId" = @p164, "LevelId" = @p165, "Meaning" = @p166, "Pronunciation" = @p167, "Reading" = @p168, "Word" = @p169
+      WHERE "Id" = @p170;
+      UPDATE "Vocabularies" SET "Category" = @p171, "Example" = @p172, "LanguageId" = @p173, "LevelId" = @p174, "Meaning" = @p175, "Pronunciation" = @p176, "Reading" = @p177, "Word" = @p178
+      WHERE "Id" = @p179;
+      UPDATE "Vocabularies" SET "Category" = @p180, "Example" = @p181, "LanguageId" = @p182, "LevelId" = @p183, "Meaning" = @p184, "Pronunciation" = @p185, "Reading" = @p186, "Word" = @p187
+      WHERE "Id" = @p188;
+      UPDATE "Vocabularies" SET "Category" = @p189, "Example" = @p190, "LanguageId" = @p191, "LevelId" = @p192, "Meaning" = @p193, "Pronunciation" = @p194, "Reading" = @p195, "Word" = @p196
+      WHERE "Id" = @p197;
+      UPDATE "Vocabularies" SET "Category" = @p198, "Example" = @p199, "LanguageId" = @p200, "LevelId" = @p201, "Meaning" = @p202, "Pronunciation" = @p203, "Reading" = @p204, "Word" = @p205
+      WHERE "Id" = @p206;
+      UPDATE "Vocabularies" SET "Category" = @p207, "Example" = @p208, "LanguageId" = @p209, "LevelId" = @p210, "Meaning" = @p211, "Pronunciation" = @p212, "Reading" = @p213, "Word" = @p214
+      WHERE "Id" = @p215;
+      UPDATE "Vocabularies" SET "Category" = @p216, "Example" = @p217, "LanguageId" = @p218, "LevelId" = @p219, "Meaning" = @p220, "Pronunciation" = @p221, "Reading" = @p222, "Word" = @p223
+      WHERE "Id" = @p224;
+      UPDATE "Vocabularies" SET "Category" = @p225, "Example" = @p226, "LanguageId" = @p227, "LevelId" = @p228, "Meaning" = @p229, "Pronunciation" = @p230, "Reading" = @p231, "Word" = @p232
+      WHERE "Id" = @p233;
+      UPDATE "Vocabularies" SET "Category" = @p234, "Example" = @p235, "LanguageId" = @p236, "LevelId" = @p237, "Meaning" = @p238, "Pronunciation" = @p239, "Reading" = @p240, "Word" = @p241
+      WHERE "Id" = @p242;
+      UPDATE "Vocabularies" SET "Category" = @p243, "Example" = @p244, "LanguageId" = @p245, "LevelId" = @p246, "Meaning" = @p247, "Pronunciation" = @p248, "Reading" = @p249, "Word" = @p250
+      WHERE "Id" = @p251;
+      UPDATE "Vocabularies" SET "Category" = @p252, "Example" = @p253, "LanguageId" = @p254, "LevelId" = @p255, "Meaning" = @p256, "Pronunciation" = @p257, "Reading" = @p258, "Word" = @p259
+      WHERE "Id" = @p260;
+      UPDATE "Vocabularies" SET "Category" = @p261, "Example" = @p262, "LanguageId" = @p263, "LevelId" = @p264, "Meaning" = @p265, "Pronunciation" = @p266, "Reading" = @p267, "Word" = @p268
+      WHERE "Id" = @p269;
+      UPDATE "Vocabularies" SET "Category" = @p270, "Example" = @p271, "LanguageId" = @p272, "LevelId" = @p273, "Meaning" = @p274, "Pronunciation" = @p275, "Reading" = @p276, "Word" = @p277
+      WHERE "Id" = @p278;
+      UPDATE "Vocabularies" SET "Category" = @p279, "Example" = @p280, "LanguageId" = @p281, "LevelId" = @p282, "Meaning" = @p283, "Pronunciation" = @p284, "Reading" = @p285, "Word" = @p286
+      WHERE "Id" = @p287;
+      UPDATE "Vocabularies" SET "Category" = @p288, "Example" = @p289, "LanguageId" = @p290, "LevelId" = @p291, "Meaning" = @p292, "Pronunciation" = @p293, "Reading" = @p294, "Word" = @p295
+      WHERE "Id" = @p296;
+      UPDATE "Vocabularies" SET "Category" = @p297, "Example" = @p298, "LanguageId" = @p299, "LevelId" = @p300, "Meaning" = @p301, "Pronunciation" = @p302, "Reading" = @p303, "Word" = @p304
+      WHERE "Id" = @p305;
+      UPDATE "Vocabularies" SET "Category" = @p306, "Example" = @p307, "LanguageId" = @p308, "LevelId" = @p309, "Meaning" = @p310, "Pronunciation" = @p311, "Reading" = @p312, "Word" = @p313
+      WHERE "Id" = @p314;
+      UPDATE "Vocabularies" SET "Category" = @p315, "Example" = @p316, "LanguageId" = @p317, "LevelId" = @p318, "Meaning" = @p319, "Pronunciation" = @p320, "Reading" = @p321, "Word" = @p322
+      WHERE "Id" = @p323;
+      UPDATE "Vocabularies" SET "Category" = @p324, "Example" = @p325, "LanguageId" = @p326, "LevelId" = @p327, "Meaning" = @p328, "Pronunciation" = @p329, "Reading" = @p330, "Word" = @p331
+      WHERE "Id" = @p332;
+      UPDATE "Vocabularies" SET "Category" = @p333, "Example" = @p334, "LanguageId" = @p335, "LevelId" = @p336, "Meaning" = @p337, "Pronunciation" = @p338, "Reading" = @p339, "Word" = @p340
+      WHERE "Id" = @p341;
+      UPDATE "Vocabularies" SET "Category" = @p342, "Example" = @p343, "LanguageId" = @p344, "LevelId" = @p345, "Meaning" = @p346, "Pronunciation" = @p347, "Reading" = @p348, "Word" = @p349
+      WHERE "Id" = @p350;
+      UPDATE "Vocabularies" SET "Category" = @p351, "Example" = @p352, "LanguageId" = @p353, "LevelId" = @p354, "Meaning" = @p355, "Pronunciation" = @p356, "Reading" = @p357, "Word" = @p358
+      WHERE "Id" = @p359;
+      UPDATE "Vocabularies" SET "Category" = @p360, "Example" = @p361, "LanguageId" = @p362, "LevelId" = @p363, "Meaning" = @p364, "Pronunciation" = @p365, "Reading" = @p366, "Word" = @p367
+      WHERE "Id" = @p368;
+      UPDATE "Vocabularies" SET "Category" = @p369, "Example" = @p370, "LanguageId" = @p371, "LevelId" = @p372, "Meaning" = @p373, "Pronunciation" = @p374, "Reading" = @p375, "Word" = @p376
+      WHERE "Id" = @p377;
+      UPDATE "Vocabularies" SET "Category" = @p378, "Example" = @p379, "LanguageId" = @p380, "LevelId" = @p381, "Meaning" = @p382, "Pronunciation" = @p383, "Reading" = @p384, "Word" = @p385
+      WHERE "Id" = @p386;
+      UPDATE "Vocabularies" SET "Category" = @p387, "Example" = @p388, "LanguageId" = @p389, "LevelId" = @p390, "Meaning" = @p391, "Pronunciation" = @p392, "Reading" = @p393, "Word" = @p394
+      WHERE "Id" = @p395;
+      UPDATE "Vocabularies" SET "Category" = @p396, "Example" = @p397, "LanguageId" = @p398, "LevelId" = @p399, "Meaning" = @p400, "Pronunciation" = @p401, "Reading" = @p402, "Word" = @p403
+      WHERE "Id" = @p404;
+      UPDATE "Vocabularies" SET "Category" = @p405, "Example" = @p406, "LanguageId" = @p407, "LevelId" = @p408, "Meaning" = @p409, "Pronunciation" = @p410, "Reading" = @p411, "Word" = @p412
+      WHERE "Id" = @p413;
+      UPDATE "Vocabularies" SET "Category" = @p414, "Example" = @p415, "LanguageId" = @p416, "LevelId" = @p417, "Meaning" = @p418, "Pronunciation" = @p419, "Reading" = @p420, "Word" = @p421
+      WHERE "Id" = @p422;
+      UPDATE "Vocabularies" SET "Category" = @p423, "Example" = @p424, "LanguageId" = @p425, "LevelId" = @p426, "Meaning" = @p427, "Pronunciation" = @p428, "Reading" = @p429, "Word" = @p430
+      WHERE "Id" = @p431;
+      UPDATE "Vocabularies" SET "Category" = @p432, "Example" = @p433, "LanguageId" = @p434, "LevelId" = @p435, "Meaning" = @p436, "Pronunciation" = @p437, "Reading" = @p438, "Word" = @p439
+      WHERE "Id" = @p440;
+      UPDATE "Vocabularies" SET "Category" = @p441, "Example" = @p442, "LanguageId" = @p443, "LevelId" = @p444, "Meaning" = @p445, "Pronunciation" = @p446, "Reading" = @p447, "Word" = @p448
+      WHERE "Id" = @p449;
+      UPDATE "Vocabularies" SET "Category" = @p450, "Example" = @p451, "LanguageId" = @p452, "LevelId" = @p453, "Meaning" = @p454, "Pronunciation" = @p455, "Reading" = @p456, "Word" = @p457
+      WHERE "Id" = @p458;
+      UPDATE "Vocabularies" SET "Category" = @p459, "Example" = @p460, "LanguageId" = @p461, "LevelId" = @p462, "Meaning" = @p463, "Pronunciation" = @p464, "Reading" = @p465, "Word" = @p466
+      WHERE "Id" = @p467;
+      UPDATE "Vocabularies" SET "Category" = @p468, "Example" = @p469, "LanguageId" = @p470, "LevelId" = @p471, "Meaning" = @p472, "Pronunciation" = @p473, "Reading" = @p474, "Word" = @p475
+      WHERE "Id" = @p476;
+      UPDATE "Vocabularies" SET "Category" = @p477, "Example" = @p478, "LanguageId" = @p479, "LevelId" = @p480, "Meaning" = @p481, "Pronunciation" = @p482, "Reading" = @p483, "Word" = @p484
+      WHERE "Id" = @p485;
+      UPDATE "Vocabularies" SET "Category" = @p486, "Example" = @p487, "LanguageId" = @p488, "LevelId" = @p489, "Meaning" = @p490, "Pronunciation" = @p491, "Reading" = @p492, "Word" = @p493
+      WHERE "Id" = @p494;
+      UPDATE "Vocabularies" SET "Category" = @p495, "Example" = @p496, "LanguageId" = @p497, "LevelId" = @p498, "Meaning" = @p499, "Pronunciation" = @p500, "Reading" = @p501, "Word" = @p502
+      WHERE "Id" = @p503;
+      UPDATE "Vocabularies" SET "Category" = @p504, "Example" = @p505, "LanguageId" = @p506, "LevelId" = @p507, "Meaning" = @p508, "Pronunciation" = @p509, "Reading" = @p510, "Word" = @p511
+      WHERE "Id" = @p512;
+      UPDATE "Vocabularies" SET "Category" = @p513, "Example" = @p514, "LanguageId" = @p515, "LevelId" = @p516, "Meaning" = @p517, "Pronunciation" = @p518, "Reading" = @p519, "Word" = @p520
+      WHERE "Id" = @p521;
+      UPDATE "Vocabularies" SET "Category" = @p522, "Example" = @p523, "LanguageId" = @p524, "LevelId" = @p525, "Meaning" = @p526, "Pronunciation" = @p527, "Reading" = @p528, "Word" = @p529
+      WHERE "Id" = @p530;
+      UPDATE "Vocabularies" SET "Category" = @p531, "Example" = @p532, "LanguageId" = @p533, "LevelId" = @p534, "Meaning" = @p535, "Pronunciation" = @p536, "Reading" = @p537, "Word" = @p538
+      WHERE "Id" = @p539;
+      UPDATE "Vocabularies" SET "Category" = @p540, "Example" = @p541, "LanguageId" = @p542, "LevelId" = @p543, "Meaning" = @p544, "Pronunciation" = @p545, "Reading" = @p546, "Word" = @p547
+      WHERE "Id" = @p548;
+      UPDATE "Vocabularies" SET "Category" = @p549, "Example" = @p550, "LanguageId" = @p551, "LevelId" = @p552, "Meaning" = @p553, "Pronunciation" = @p554, "Reading" = @p555, "Word" = @p556
+      WHERE "Id" = @p557;
+      UPDATE "Vocabularies" SET "Category" = @p558, "Example" = @p559, "LanguageId" = @p560, "LevelId" = @p561, "Meaning" = @p562, "Pronunciation" = @p563, "Reading" = @p564, "Word" = @p565
+      WHERE "Id" = @p566;
+      UPDATE "Vocabularies" SET "Category" = @p567, "Example" = @p568, "LanguageId" = @p569, "LevelId" = @p570, "Meaning" = @p571, "Pronunciation" = @p572, "Reading" = @p573, "Word" = @p574
+      WHERE "Id" = @p575;
+      UPDATE "Vocabularies" SET "Category" = @p576, "Example" = @p577, "LanguageId" = @p578, "LevelId" = @p579, "Meaning" = @p580, "Pronunciation" = @p581, "Reading" = @p582, "Word" = @p583
+      WHERE "Id" = @p584;
+      UPDATE "Vocabularies" SET "Category" = @p585, "Example" = @p586, "LanguageId" = @p587, "LevelId" = @p588, "Meaning" = @p589, "Pronunciation" = @p590, "Reading" = @p591, "Word" = @p592
+      WHERE "Id" = @p593;
+      UPDATE "Vocabularies" SET "Category" = @p594, "Example" = @p595, "LanguageId" = @p596, "LevelId" = @p597, "Meaning" = @p598, "Pronunciation" = @p599, "Reading" = @p600, "Word" = @p601
+      WHERE "Id" = @p602;
+      UPDATE "Vocabularies" SET "Category" = @p603, "Example" = @p604, "LanguageId" = @p605, "LevelId" = @p606, "Meaning" = @p607, "Pronunciation" = @p608, "Reading" = @p609, "Word" = @p610
+      WHERE "Id" = @p611;
+      UPDATE "Vocabularies" SET "Category" = @p612, "Example" = @p613, "LanguageId" = @p614, "LevelId" = @p615, "Meaning" = @p616, "Pronunciation" = @p617, "Reading" = @p618, "Word" = @p619
+      WHERE "Id" = @p620;
+      UPDATE "Vocabularies" SET "Category" = @p621, "Example" = @p622, "LanguageId" = @p623, "LevelId" = @p624, "Meaning" = @p625, "Pronunciation" = @p626, "Reading" = @p627, "Word" = @p628
+      WHERE "Id" = @p629;
+      UPDATE "Vocabularies" SET "Category" = @p630, "Example" = @p631, "LanguageId" = @p632, "LevelId" = @p633, "Meaning" = @p634, "Pronunciation" = @p635, "Reading" = @p636, "Word" = @p637
+      WHERE "Id" = @p638;
+      UPDATE "Vocabularies" SET "Category" = @p639, "Example" = @p640, "LanguageId" = @p641, "LevelId" = @p642, "Meaning" = @p643, "Pronunciation" = @p644, "Reading" = @p645, "Word" = @p646
+      WHERE "Id" = @p647;
+      UPDATE "Vocabularies" SET "Category" = @p648, "Example" = @p649, "LanguageId" = @p650, "LevelId" = @p651, "Meaning" = @p652, "Pronunciation" = @p653, "Reading" = @p654, "Word" = @p655
+      WHERE "Id" = @p656;
+      UPDATE "Vocabularies" SET "Category" = @p657, "Example" = @p658, "LanguageId" = @p659, "LevelId" = @p660, "Meaning" = @p661, "Pronunciation" = @p662, "Reading" = @p663, "Word" = @p664
+      WHERE "Id" = @p665;
+      UPDATE "Vocabularies" SET "Category" = @p666, "Example" = @p667, "LanguageId" = @p668, "LevelId" = @p669, "Meaning" = @p670, "Pronunciation" = @p671, "Reading" = @p672, "Word" = @p673
+      WHERE "Id" = @p674;
+      UPDATE "Vocabularies" SET "Category" = @p675, "Example" = @p676, "LanguageId" = @p677, "LevelId" = @p678, "Meaning" = @p679, "Pronunciation" = @p680, "Reading" = @p681, "Word" = @p682
+      WHERE "Id" = @p683;
+      UPDATE "Vocabularies" SET "Category" = @p684, "Example" = @p685, "LanguageId" = @p686, "LevelId" = @p687, "Meaning" = @p688, "Pronunciation" = @p689, "Reading" = @p690, "Word" = @p691
+      WHERE "Id" = @p692;
+      UPDATE "Vocabularies" SET "Category" = @p693, "Example" = @p694, "LanguageId" = @p695, "LevelId" = @p696, "Meaning" = @p697, "Pronunciation" = @p698, "Reading" = @p699, "Word" = @p700
+      WHERE "Id" = @p701;
+      UPDATE "Vocabularies" SET "Category" = @p702, "Example" = @p703, "LanguageId" = @p704, "LevelId" = @p705, "Meaning" = @p706, "Pronunciation" = @p707, "Reading" = @p708, "Word" = @p709
+      WHERE "Id" = @p710;
+      UPDATE "Vocabularies" SET "Category" = @p711, "Example" = @p712, "LanguageId" = @p713, "LevelId" = @p714, "Meaning" = @p715, "Pronunciation" = @p716, "Reading" = @p717, "Word" = @p718
+      WHERE "Id" = @p719;
+      UPDATE "Vocabularies" SET "Category" = @p720, "Example" = @p721, "LanguageId" = @p722, "LevelId" = @p723, "Meaning" = @p724, "Pronunciation" = @p725, "Reading" = @p726, "Word" = @p727
+      WHERE "Id" = @p728;
+      UPDATE "Vocabularies" SET "Category" = @p729, "Example" = @p730, "LanguageId" = @p731, "LevelId" = @p732, "Meaning" = @p733, "Pronunciation" = @p734, "Reading" = @p735, "Word" = @p736
+      WHERE "Id" = @p737;
+      UPDATE "Vocabularies" SET "Category" = @p738, "Example" = @p739, "LanguageId" = @p740, "LevelId" = @p741, "Meaning" = @p742, "Pronunciation" = @p743, "Reading" = @p744, "Word" = @p745
+      WHERE "Id" = @p746;
+      UPDATE "Vocabularies" SET "Category" = @p747, "Example" = @p748, "LanguageId" = @p749, "LevelId" = @p750, "Meaning" = @p751, "Pronunciation" = @p752, "Reading" = @p753, "Word" = @p754
+      WHERE "Id" = @p755;
+      UPDATE "Vocabularies" SET "Category" = @p756, "Example" = @p757, "LanguageId" = @p758, "LevelId" = @p759, "Meaning" = @p760, "Pronunciation" = @p761, "Reading" = @p762, "Word" = @p763
+      WHERE "Id" = @p764;
+      UPDATE "Vocabularies" SET "Category" = @p765, "Example" = @p766, "LanguageId" = @p767, "LevelId" = @p768, "Meaning" = @p769, "Pronunciation" = @p770, "Reading" = @p771, "Word" = @p772
+      WHERE "Id" = @p773;
+      UPDATE "Vocabularies" SET "Category" = @p774, "Example" = @p775, "LanguageId" = @p776, "LevelId" = @p777, "Meaning" = @p778, "Pronunciation" = @p779, "Reading" = @p780, "Word" = @p781
+      WHERE "Id" = @p782;
+      UPDATE "Vocabularies" SET "Category" = @p783, "Example" = @p784, "LanguageId" = @p785, "LevelId" = @p786, "Meaning" = @p787, "Pronunciation" = @p788, "Reading" = @p789, "Word" = @p790
+      WHERE "Id" = @p791;
+      UPDATE "Vocabularies" SET "Category" = @p792, "Example" = @p793, "LanguageId" = @p794, "LevelId" = @p795, "Meaning" = @p796, "Pronunciation" = @p797, "Reading" = @p798, "Word" = @p799
+      WHERE "Id" = @p800;
+      UPDATE "Vocabularies" SET "Category" = @p801, "Example" = @p802, "LanguageId" = @p803, "LevelId" = @p804, "Meaning" = @p805, "Pronunciation" = @p806, "Reading" = @p807, "Word" = @p808
+      WHERE "Id" = @p809;
+      UPDATE "Vocabularies" SET "Category" = @p810, "Example" = @p811, "LanguageId" = @p812, "LevelId" = @p813, "Meaning" = @p814, "Pronunciation" = @p815, "Reading" = @p816, "Word" = @p817
+      WHERE "Id" = @p818;
+      UPDATE "Vocabularies" SET "Category" = @p819, "Example" = @p820, "LanguageId" = @p821, "LevelId" = @p822, "Meaning" = @p823, "Pronunciation" = @p824, "Reading" = @p825, "Word" = @p826
+      WHERE "Id" = @p827;
+      UPDATE "Vocabularies" SET "Category" = @p828, "Example" = @p829, "LanguageId" = @p830, "LevelId" = @p831, "Meaning" = @p832, "Pronunciation" = @p833, "Reading" = @p834, "Word" = @p835
+      WHERE "Id" = @p836;
+      UPDATE "Vocabularies" SET "Category" = @p837, "Example" = @p838, "LanguageId" = @p839, "LevelId" = @p840, "Meaning" = @p841, "Pronunciation" = @p842, "Reading" = @p843, "Word" = @p844
+      WHERE "Id" = @p845;
+      UPDATE "Vocabularies" SET "Category" = @p846, "Example" = @p847, "LanguageId" = @p848, "LevelId" = @p849, "Meaning" = @p850, "Pronunciation" = @p851, "Reading" = @p852, "Word" = @p853
+      WHERE "Id" = @p854;
+      UPDATE "Vocabularies" SET "Category" = @p855, "Example" = @p856, "LanguageId" = @p857, "LevelId" = @p858, "Meaning" = @p859, "Pronunciation" = @p860, "Reading" = @p861, "Word" = @p862
+      WHERE "Id" = @p863;
+      UPDATE "Vocabularies" SET "Category" = @p864, "Example" = @p865, "LanguageId" = @p866, "LevelId" = @p867, "Meaning" = @p868, "Pronunciation" = @p869, "Reading" = @p870, "Word" = @p871
+      WHERE "Id" = @p872;
+      UPDATE "Vocabularies" SET "Category" = @p873, "Example" = @p874, "LanguageId" = @p875, "LevelId" = @p876, "Meaning" = @p877, "Pronunciation" = @p878, "Reading" = @p879, "Word" = @p880
+      WHERE "Id" = @p881;
+      UPDATE "Vocabularies" SET "Category" = @p882, "Example" = @p883, "LanguageId" = @p884, "LevelId" = @p885, "Meaning" = @p886, "Pronunciation" = @p887, "Reading" = @p888, "Word" = @p889
+      WHERE "Id" = @p890;
+      UPDATE "Vocabularies" SET "Category" = @p891, "Example" = @p892, "LanguageId" = @p893, "LevelId" = @p894, "Meaning" = @p895, "Pronunciation" = @p896, "Reading" = @p897, "Word" = @p898
+      WHERE "Id" = @p899;
+      UPDATE "Vocabularies" SET "Category" = @p900, "Example" = @p901, "LanguageId" = @p902, "LevelId" = @p903, "Meaning" = @p904, "Pronunciation" = @p905, "Reading" = @p906, "Word" = @p907
+      WHERE "Id" = @p908;
+      UPDATE "Vocabularies" SET "Category" = @p909, "Example" = @p910, "LanguageId" = @p911, "LevelId" = @p912, "Meaning" = @p913, "Pronunciation" = @p914, "Reading" = @p915, "Word" = @p916
+      WHERE "Id" = @p917;
+      UPDATE "Vocabularies" SET "Category" = @p918, "Example" = @p919, "LanguageId" = @p920, "LevelId" = @p921, "Meaning" = @p922, "Pronunciation" = @p923, "Reading" = @p924, "Word" = @p925
+      WHERE "Id" = @p926;
+      UPDATE "Vocabularies" SET "Category" = @p927, "Example" = @p928, "LanguageId" = @p929, "LevelId" = @p930, "Meaning" = @p931, "Pronunciation" = @p932, "Reading" = @p933, "Word" = @p934
+      WHERE "Id" = @p935;
+      UPDATE "Vocabularies" SET "Category" = @p936, "Example" = @p937, "LanguageId" = @p938, "LevelId" = @p939, "Meaning" = @p940, "Pronunciation" = @p941, "Reading" = @p942, "Word" = @p943
+      WHERE "Id" = @p944;
+      UPDATE "Vocabularies" SET "Category" = @p945, "Example" = @p946, "LanguageId" = @p947, "LevelId" = @p948, "Meaning" = @p949, "Pronunciation" = @p950, "Reading" = @p951, "Word" = @p952
+      WHERE "Id" = @p953;
+      UPDATE "Vocabularies" SET "Category" = @p954, "Example" = @p955, "LanguageId" = @p956, "LevelId" = @p957, "Meaning" = @p958, "Pronunciation" = @p959, "Reading" = @p960, "Word" = @p961
+      WHERE "Id" = @p962;
+      UPDATE "Vocabularies" SET "Category" = @p963, "Example" = @p964, "LanguageId" = @p965, "LevelId" = @p966, "Meaning" = @p967, "Pronunciation" = @p968, "Reading" = @p969, "Word" = @p970
+      WHERE "Id" = @p971;
+      UPDATE "Vocabularies" SET "Category" = @p972, "Example" = @p973, "LanguageId" = @p974, "LevelId" = @p975, "Meaning" = @p976, "Pronunciation" = @p977, "Reading" = @p978, "Word" = @p979
+      WHERE "Id" = @p980;
+      UPDATE "Vocabularies" SET "Category" = @p981, "Example" = @p982, "LanguageId" = @p983, "LevelId" = @p984, "Meaning" = @p985, "Pronunciation" = @p986, "Reading" = @p987, "Word" = @p988
+      WHERE "Id" = @p989;
+      UPDATE "Vocabularies" SET "Category" = @p990, "Example" = @p991, "LanguageId" = @p992, "LevelId" = @p993, "Meaning" = @p994, "Pronunciation" = @p995, "Reading" = @p996, "Word" = @p997
+      WHERE "Id" = @p998;
+      UPDATE "Vocabularies" SET "Category" = @p999, "Example" = @p1000, "LanguageId" = @p1001, "LevelId" = @p1002, "Meaning" = @p1003, "Pronunciation" = @p1004, "Reading" = @p1005, "Word" = @p1006
+      WHERE "Id" = @p1007;
+      UPDATE "Vocabularies" SET "Category" = @p1008, "Example" = @p1009, "LanguageId" = @p1010, "LevelId" = @p1011, "Meaning" = @p1012, "Pronunciation" = @p1013, "Reading" = @p1014, "Word" = @p1015
+      WHERE "Id" = @p1016;
+      UPDATE "Vocabularies" SET "Category" = @p1017, "Example" = @p1018, "LanguageId" = @p1019, "LevelId" = @p1020, "Meaning" = @p1021, "Pronunciation" = @p1022, "Reading" = @p1023, "Word" = @p1024
+      WHERE "Id" = @p1025;
+      UPDATE "Vocabularies" SET "Category" = @p1026, "Example" = @p1027, "LanguageId" = @p1028, "LevelId" = @p1029, "Meaning" = @p1030, "Pronunciation" = @p1031, "Reading" = @p1032, "Word" = @p1033
+      WHERE "Id" = @p1034;
+      UPDATE "Vocabularies" SET "Category" = @p1035, "Example" = @p1036, "LanguageId" = @p1037, "LevelId" = @p1038, "Meaning" = @p1039, "Pronunciation" = @p1040, "Reading" = @p1041, "Word" = @p1042
+      WHERE "Id" = @p1043;
+      UPDATE "Vocabularies" SET "Category" = @p1044, "Example" = @p1045, "LanguageId" = @p1046, "LevelId" = @p1047, "Meaning" = @p1048, "Pronunciation" = @p1049, "Reading" = @p1050, "Word" = @p1051
+      WHERE "Id" = @p1052;
+      UPDATE "Vocabularies" SET "Category" = @p1053, "Example" = @p1054, "LanguageId" = @p1055, "LevelId" = @p1056, "Meaning" = @p1057, "Pronunciation" = @p1058, "Reading" = @p1059, "Word" = @p1060
+      WHERE "Id" = @p1061;
+      UPDATE "Vocabularies" SET "Category" = @p1062, "Example" = @p1063, "LanguageId" = @p1064, "LevelId" = @p1065, "Meaning" = @p1066, "Pronunciation" = @p1067, "Reading" = @p1068, "Word" = @p1069
+      WHERE "Id" = @p1070;
+      UPDATE "Vocabularies" SET "Category" = @p1071, "Example" = @p1072, "LanguageId" = @p1073, "LevelId" = @p1074, "Meaning" = @p1075, "Pronunciation" = @p1076, "Reading" = @p1077, "Word" = @p1078
+      WHERE "Id" = @p1079;
+      UPDATE "Vocabularies" SET "Category" = @p1080, "Example" = @p1081, "LanguageId" = @p1082, "LevelId" = @p1083, "Meaning" = @p1084, "Pronunciation" = @p1085, "Reading" = @p1086, "Word" = @p1087
+      WHERE "Id" = @p1088;
+      UPDATE "Vocabularies" SET "Category" = @p1089, "Example" = @p1090, "LanguageId" = @p1091, "LevelId" = @p1092, "Meaning" = @p1093, "Pronunciation" = @p1094, "Reading" = @p1095, "Word" = @p1096
+      WHERE "Id" = @p1097;
+      UPDATE "Vocabularies" SET "Category" = @p1098, "Example" = @p1099, "LanguageId" = @p1100, "LevelId" = @p1101, "Meaning" = @p1102, "Pronunciation" = @p1103, "Reading" = @p1104, "Word" = @p1105
+      WHERE "Id" = @p1106;
+      UPDATE "Vocabularies" SET "Category" = @p1107, "Example" = @p1108, "LanguageId" = @p1109, "LevelId" = @p1110, "Meaning" = @p1111, "Pronunciation" = @p1112, "Reading" = @p1113, "Word" = @p1114
+      WHERE "Id" = @p1115;
+      UPDATE "Vocabularies" SET "Category" = @p1116, "Example" = @p1117, "LanguageId" = @p1118, "LevelId" = @p1119, "Meaning" = @p1120, "Pronunciation" = @p1121, "Reading" = @p1122, "Word" = @p1123
+      WHERE "Id" = @p1124;
+      UPDATE "Vocabularies" SET "Category" = @p1125, "Example" = @p1126, "LanguageId" = @p1127, "LevelId" = @p1128, "Meaning" = @p1129, "Pronunciation" = @p1130, "Reading" = @p1131, "Word" = @p1132
+      WHERE "Id" = @p1133;
+      UPDATE "Vocabularies" SET "Category" = @p1134, "Example" = @p1135, "LanguageId" = @p1136, "LevelId" = @p1137, "Meaning" = @p1138, "Pronunciation" = @p1139, "Reading" = @p1140, "Word" = @p1141
+      WHERE "Id" = @p1142;
+      UPDATE "Vocabularies" SET "Category" = @p1143, "Example" = @p1144, "LanguageId" = @p1145, "LevelId" = @p1146, "Meaning" = @p1147, "Pronunciation" = @p1148, "Reading" = @p1149, "Word" = @p1150
+      WHERE "Id" = @p1151;
+      UPDATE "Vocabularies" SET "Category" = @p1152, "Example" = @p1153, "LanguageId" = @p1154, "LevelId" = @p1155, "Meaning" = @p1156, "Pronunciation" = @p1157, "Reading" = @p1158, "Word" = @p1159
+      WHERE "Id" = @p1160;
+      UPDATE "Vocabularies" SET "Category" = @p1161, "Example" = @p1162, "LanguageId" = @p1163, "LevelId" = @p1164, "Meaning" = @p1165, "Pronunciation" = @p1166, "Reading" = @p1167, "Word" = @p1168
+      WHERE "Id" = @p1169;
+      UPDATE "Vocabularies" SET "Category" = @p1170, "Example" = @p1171, "LanguageId" = @p1172, "LevelId" = @p1173, "Meaning" = @p1174, "Pronunciation" = @p1175, "Reading" = @p1176, "Word" = @p1177
+      WHERE "Id" = @p1178;
+      UPDATE "Vocabularies" SET "Category" = @p1179, "Example" = @p1180, "LanguageId" = @p1181, "LevelId" = @p1182, "Meaning" = @p1183, "Pronunciation" = @p1184, "Reading" = @p1185, "Word" = @p1186
+      WHERE "Id" = @p1187;
+      UPDATE "Vocabularies" SET "Category" = @p1188, "Example" = @p1189, "LanguageId" = @p1190, "LevelId" = @p1191, "Meaning" = @p1192, "Pronunciation" = @p1193, "Reading" = @p1194, "Word" = @p1195
+      WHERE "Id" = @p1196;
+      UPDATE "Vocabularies" SET "Category" = @p1197, "Example" = @p1198, "LanguageId" = @p1199, "LevelId" = @p1200, "Meaning" = @p1201, "Pronunciation" = @p1202, "Reading" = @p1203, "Word" = @p1204
+      WHERE "Id" = @p1205;
+      UPDATE "Vocabularies" SET "Category" = @p1206, "Example" = @p1207, "LanguageId" = @p1208, "LevelId" = @p1209, "Meaning" = @p1210, "Pronunciation" = @p1211, "Reading" = @p1212, "Word" = @p1213
+      WHERE "Id" = @p1214;
+      UPDATE "Vocabularies" SET "Category" = @p1215, "Example" = @p1216, "LanguageId" = @p1217, "LevelId" = @p1218, "Meaning" = @p1219, "Pronunciation" = @p1220, "Reading" = @p1221, "Word" = @p1222
+      WHERE "Id" = @p1223;
+      UPDATE "Vocabularies" SET "Category" = @p1224, "Example" = @p1225, "LanguageId" = @p1226, "LevelId" = @p1227, "Meaning" = @p1228, "Pronunciation" = @p1229, "Reading" = @p1230, "Word" = @p1231
+      WHERE "Id" = @p1232;
+      UPDATE "Vocabularies" SET "Category" = @p1233, "Example" = @p1234, "LanguageId" = @p1235, "LevelId" = @p1236, "Meaning" = @p1237, "Pronunciation" = @p1238, "Reading" = @p1239, "Word" = @p1240
+      WHERE "Id" = @p1241;
+      UPDATE "Vocabularies" SET "Category" = @p1242, "Example" = @p1243, "LanguageId" = @p1244, "LevelId" = @p1245, "Meaning" = @p1246, "Pronunciation" = @p1247, "Reading" = @p1248, "Word" = @p1249
+      WHERE "Id" = @p1250;
+      UPDATE "Vocabularies" SET "Category" = @p1251, "Example" = @p1252, "LanguageId" = @p1253, "LevelId" = @p1254, "Meaning" = @p1255, "Pronunciation" = @p1256, "Reading" = @p1257, "Word" = @p1258
+      WHERE "Id" = @p1259;
+      UPDATE "Vocabularies" SET "Category" = @p1260, "Example" = @p1261, "LanguageId" = @p1262, "LevelId" = @p1263, "Meaning" = @p1264, "Pronunciation" = @p1265, "Reading" = @p1266, "Word" = @p1267
+      WHERE "Id" = @p1268;
+      UPDATE "Vocabularies" SET "Category" = @p1269, "Example" = @p1270, "LanguageId" = @p1271, "LevelId" = @p1272, "Meaning" = @p1273, "Pronunciation" = @p1274, "Reading" = @p1275, "Word" = @p1276
+      WHERE "Id" = @p1277;
+      UPDATE "Vocabularies" SET "Category" = @p1278, "Example" = @p1279, "LanguageId" = @p1280, "LevelId" = @p1281, "Meaning" = @p1282, "Pronunciation" = @p1283, "Reading" = @p1284, "Word" = @p1285
+      WHERE "Id" = @p1286;
+      UPDATE "Vocabularies" SET "Category" = @p1287, "Example" = @p1288, "LanguageId" = @p1289, "LevelId" = @p1290, "Meaning" = @p1291, "Pronunciation" = @p1292, "Reading" = @p1293, "Word" = @p1294
+      WHERE "Id" = @p1295;
+      UPDATE "Vocabularies" SET "Category" = @p1296, "Example" = @p1297, "LanguageId" = @p1298, "LevelId" = @p1299, "Meaning" = @p1300, "Pronunciation" = @p1301, "Reading" = @p1302, "Word" = @p1303
+      WHERE "Id" = @p1304;
+      UPDATE "Vocabularies" SET "Category" = @p1305, "Example" = @p1306, "LanguageId" = @p1307, "LevelId" = @p1308, "Meaning" = @p1309, "Pronunciation" = @p1310, "Reading" = @p1311, "Word" = @p1312
+      WHERE "Id" = @p1313;
+      UPDATE "Vocabularies" SET "Category" = @p1314, "Example" = @p1315, "LanguageId" = @p1316, "LevelId" = @p1317, "Meaning" = @p1318, "Pronunciation" = @p1319, "Reading" = @p1320, "Word" = @p1321
+      WHERE "Id" = @p1322;
+      UPDATE "Vocabularies" SET "Category" = @p1323, "Example" = @p1324, "LanguageId" = @p1325, "LevelId" = @p1326, "Meaning" = @p1327, "Pronunciation" = @p1328, "Reading" = @p1329, "Word" = @p1330
+      WHERE "Id" = @p1331;
+      UPDATE "Vocabularies" SET "Category" = @p1332, "Example" = @p1333, "LanguageId" = @p1334, "LevelId" = @p1335, "Meaning" = @p1336, "Pronunciation" = @p1337, "Reading" = @p1338, "Word" = @p1339
+      WHERE "Id" = @p1340;
+      UPDATE "Vocabularies" SET "Category" = @p1341, "Example" = @p1342, "LanguageId" = @p1343, "LevelId" = @p1344, "Meaning" = @p1345, "Pronunciation" = @p1346, "Reading" = @p1347, "Word" = @p1348
+      WHERE "Id" = @p1349;
+      UPDATE "Vocabularies" SET "Category" = @p1350, "Example" = @p1351, "LanguageId" = @p1352, "LevelId" = @p1353, "Meaning" = @p1354, "Pronunciation" = @p1355, "Reading" = @p1356, "Word" = @p1357
+      WHERE "Id" = @p1358;
+      UPDATE "Vocabularies" SET "Category" = @p1359, "Example" = @p1360, "LanguageId" = @p1361, "LevelId" = @p1362, "Meaning" = @p1363, "Pronunciation" = @p1364, "Reading" = @p1365, "Word" = @p1366
+      WHERE "Id" = @p1367;
+      UPDATE "Vocabularies" SET "Category" = @p1368, "Example" = @p1369, "LanguageId" = @p1370, "LevelId" = @p1371, "Meaning" = @p1372, "Pronunciation" = @p1373, "Reading" = @p1374, "Word" = @p1375
+      WHERE "Id" = @p1376;
+      UPDATE "Vocabularies" SET "Category" = @p1377, "Example" = @p1378, "LanguageId" = @p1379, "LevelId" = @p1380, "Meaning" = @p1381, "Pronunciation" = @p1382, "Reading" = @p1383, "Word" = @p1384
+      WHERE "Id" = @p1385;
+      UPDATE "Vocabularies" SET "Category" = @p1386, "Example" = @p1387, "LanguageId" = @p1388, "LevelId" = @p1389, "Meaning" = @p1390, "Pronunciation" = @p1391, "Reading" = @p1392, "Word" = @p1393
+      WHERE "Id" = @p1394;
+      UPDATE "Vocabularies" SET "Category" = @p1395, "Example" = @p1396, "LanguageId" = @p1397, "LevelId" = @p1398, "Meaning" = @p1399, "Pronunciation" = @p1400, "Reading" = @p1401, "Word" = @p1402
+      WHERE "Id" = @p1403;
+      UPDATE "Vocabularies" SET "Category" = @p1404, "Example" = @p1405, "LanguageId" = @p1406, "LevelId" = @p1407, "Meaning" = @p1408, "Pronunciation" = @p1409, "Reading" = @p1410, "Word" = @p1411
+      WHERE "Id" = @p1412;
+      UPDATE "Vocabularies" SET "Category" = @p1413, "Example" = @p1414, "LanguageId" = @p1415, "LevelId" = @p1416, "Meaning" = @p1417, "Pronunciation" = @p1418, "Reading" = @p1419, "Word" = @p1420
+      WHERE "Id" = @p1421;
+      UPDATE "Vocabularies" SET "Category" = @p1422, "Example" = @p1423, "LanguageId" = @p1424, "LevelId" = @p1425, "Meaning" = @p1426, "Pronunciation" = @p1427, "Reading" = @p1428, "Word" = @p1429
+      WHERE "Id" = @p1430;
+      UPDATE "Vocabularies" SET "Category" = @p1431, "Example" = @p1432, "LanguageId" = @p1433, "LevelId" = @p1434, "Meaning" = @p1435, "Pronunciation" = @p1436, "Reading" = @p1437, "Word" = @p1438
+      WHERE "Id" = @p1439;
+      UPDATE "Vocabularies" SET "Category" = @p1440, "Example" = @p1441, "LanguageId" = @p1442, "LevelId" = @p1443, "Meaning" = @p1444, "Pronunciation" = @p1445, "Reading" = @p1446, "Word" = @p1447
+      WHERE "Id" = @p1448;
+      UPDATE "Vocabularies" SET "Category" = @p1449, "Example" = @p1450, "LanguageId" = @p1451, "LevelId" = @p1452, "Meaning" = @p1453, "Pronunciation" = @p1454, "Reading" = @p1455, "Word" = @p1456
+      WHERE "Id" = @p1457;
+      UPDATE "Vocabularies" SET "Category" = @p1458, "Example" = @p1459, "LanguageId" = @p1460, "LevelId" = @p1461, "Meaning" = @p1462, "Pronunciation" = @p1463, "Reading" = @p1464, "Word" = @p1465
+      WHERE "Id" = @p1466;
+      UPDATE "Vocabularies" SET "Category" = @p1467, "Example" = @p1468, "LanguageId" = @p1469, "LevelId" = @p1470, "Meaning" = @p1471, "Pronunciation" = @p1472, "Reading" = @p1473, "Word" = @p1474
+      WHERE "Id" = @p1475;
+      UPDATE "Vocabularies" SET "Category" = @p1476, "Example" = @p1477, "LanguageId" = @p1478, "LevelId" = @p1479, "Meaning" = @p1480, "Pronunciation" = @p1481, "Reading" = @p1482, "Word" = @p1483
+      WHERE "Id" = @p1484;
+      UPDATE "Vocabularies" SET "Category" = @p1485, "Example" = @p1486, "LanguageId" = @p1487, "LevelId" = @p1488, "Meaning" = @p1489, "Pronunciation" = @p1490, "Reading" = @p1491, "Word" = @p1492
+      WHERE "Id" = @p1493;
+      UPDATE "Vocabularies" SET "Category" = @p1494, "Example" = @p1495, "LanguageId" = @p1496, "LevelId" = @p1497, "Meaning" = @p1498, "Pronunciation" = @p1499, "Reading" = @p1500, "Word" = @p1501
+      WHERE "Id" = @p1502;
+      UPDATE "Vocabularies" SET "Category" = @p1503, "Example" = @p1504, "LanguageId" = @p1505, "LevelId" = @p1506, "Meaning" = @p1507, "Pronunciation" = @p1508, "Reading" = @p1509, "Word" = @p1510
+      WHERE "Id" = @p1511;
+      UPDATE "Vocabularies" SET "Category" = @p1512, "Example" = @p1513, "LanguageId" = @p1514, "LevelId" = @p1515, "Meaning" = @p1516, "Pronunciation" = @p1517, "Reading" = @p1518, "Word" = @p1519
+      WHERE "Id" = @p1520;
+      UPDATE "Vocabularies" SET "Category" = @p1521, "Example" = @p1522, "LanguageId" = @p1523, "LevelId" = @p1524, "Meaning" = @p1525, "Pronunciation" = @p1526, "Reading" = @p1527, "Word" = @p1528
+      WHERE "Id" = @p1529;
+      UPDATE "Vocabularies" SET "Category" = @p1530, "Example" = @p1531, "LanguageId" = @p1532, "LevelId" = @p1533, "Meaning" = @p1534, "Pronunciation" = @p1535, "Reading" = @p1536, "Word" = @p1537
+      WHERE "Id" = @p1538;
+      UPDATE "Vocabularies" SET "Category" = @p1539, "Example" = @p1540, "LanguageId" = @p1541, "LevelId" = @p1542, "Meaning" = @p1543, "Pronunciation" = @p1544, "Reading" = @p1545, "Word" = @p1546
+      WHERE "Id" = @p1547;
+      UPDATE "Vocabularies" SET "Category" = @p1548, "Example" = @p1549, "LanguageId" = @p1550, "LevelId" = @p1551, "Meaning" = @p1552, "Pronunciation" = @p1553, "Reading" = @p1554, "Word" = @p1555
+      WHERE "Id" = @p1556;
+      UPDATE "Vocabularies" SET "Category" = @p1557, "Example" = @p1558, "LanguageId" = @p1559, "LevelId" = @p1560, "Meaning" = @p1561, "Pronunciation" = @p1562, "Reading" = @p1563, "Word" = @p1564
+      WHERE "Id" = @p1565;
+      UPDATE "Vocabularies" SET "Category" = @p1566, "Example" = @p1567, "LanguageId" = @p1568, "LevelId" = @p1569, "Meaning" = @p1570, "Pronunciation" = @p1571, "Reading" = @p1572, "Word" = @p1573
+      WHERE "Id" = @p1574;
+      UPDATE "Vocabularies" SET "Category" = @p1575, "Example" = @p1576, "LanguageId" = @p1577, "LevelId" = @p1578, "Meaning" = @p1579, "Pronunciation" = @p1580, "Reading" = @p1581, "Word" = @p1582
+      WHERE "Id" = @p1583;
+      UPDATE "Vocabularies" SET "Category" = @p1584, "Example" = @p1585, "LanguageId" = @p1586, "LevelId" = @p1587, "Meaning" = @p1588, "Pronunciation" = @p1589, "Reading" = @p1590, "Word" = @p1591
+      WHERE "Id" = @p1592;
+      UPDATE "Vocabularies" SET "Category" = @p1593, "Example" = @p1594, "LanguageId" = @p1595, "LevelId" = @p1596, "Meaning" = @p1597, "Pronunciation" = @p1598, "Reading" = @p1599, "Word" = @p1600
+      WHERE "Id" = @p1601;
+      UPDATE "Vocabularies" SET "Category" = @p1602, "Example" = @p1603, "LanguageId" = @p1604, "LevelId" = @p1605, "Meaning" = @p1606, "Pronunciation" = @p1607, "Reading" = @p1608, "Word" = @p1609
+      WHERE "Id" = @p1610;
+      UPDATE "Vocabularies" SET "Category" = @p1611, "Example" = @p1612, "LanguageId" = @p1613, "LevelId" = @p1614, "Meaning" = @p1615, "Pronunciation" = @p1616, "Reading" = @p1617, "Word" = @p1618
+      WHERE "Id" = @p1619;
+      UPDATE "Vocabularies" SET "Category" = @p1620, "Example" = @p1621, "LanguageId" = @p1622, "LevelId" = @p1623, "Meaning" = @p1624, "Pronunciation" = @p1625, "Reading" = @p1626, "Word" = @p1627
+      WHERE "Id" = @p1628;
+      UPDATE "Vocabularies" SET "Category" = @p1629, "Example" = @p1630, "LanguageId" = @p1631, "LevelId" = @p1632, "Meaning" = @p1633, "Pronunciation" = @p1634, "Reading" = @p1635, "Word" = @p1636
+      WHERE "Id" = @p1637;
+      UPDATE "Vocabularies" SET "Category" = @p1638, "Example" = @p1639, "LanguageId" = @p1640, "LevelId" = @p1641, "Meaning" = @p1642, "Pronunciation" = @p1643, "Reading" = @p1644, "Word" = @p1645
+      WHERE "Id" = @p1646;
+      UPDATE "Vocabularies" SET "Category" = @p1647, "Example" = @p1648, "LanguageId" = @p1649, "LevelId" = @p1650, "Meaning" = @p1651, "Pronunciation" = @p1652, "Reading" = @p1653, "Word" = @p1654
+      WHERE "Id" = @p1655;
+      UPDATE "Vocabularies" SET "Category" = @p1656, "Example" = @p1657, "LanguageId" = @p1658, "LevelId" = @p1659, "Meaning" = @p1660, "Pronunciation" = @p1661, "Reading" = @p1662, "Word" = @p1663
+      WHERE "Id" = @p1664;
+      UPDATE "Vocabularies" SET "Category" = @p1665, "Example" = @p1666, "LanguageId" = @p1667, "LevelId" = @p1668, "Meaning" = @p1669, "Pronunciation" = @p1670, "Reading" = @p1671, "Word" = @p1672
+      WHERE "Id" = @p1673;
+      UPDATE "Vocabularies" SET "Category" = @p1674, "Example" = @p1675, "LanguageId" = @p1676, "LevelId" = @p1677, "Meaning" = @p1678, "Pronunciation" = @p1679, "Reading" = @p1680, "Word" = @p1681
+      WHERE "Id" = @p1682;
+      UPDATE "Vocabularies" SET "Category" = @p1683, "Example" = @p1684, "LanguageId" = @p1685, "LevelId" = @p1686, "Meaning" = @p1687, "Pronunciation" = @p1688, "Reading" = @p1689, "Word" = @p1690
+      WHERE "Id" = @p1691;
+      UPDATE "Vocabularies" SET "Category" = @p1692, "Example" = @p1693, "LanguageId" = @p1694, "LevelId" = @p1695, "Meaning" = @p1696, "Pronunciation" = @p1697, "Reading" = @p1698, "Word" = @p1699
+      WHERE "Id" = @p1700;
+      UPDATE "Vocabularies" SET "Category" = @p1701, "Example" = @p1702, "LanguageId" = @p1703, "LevelId" = @p1704, "Meaning" = @p1705, "Pronunciation" = @p1706, "Reading" = @p1707, "Word" = @p1708
+      WHERE "Id" = @p1709;
+      UPDATE "Vocabularies" SET "Category" = @p1710, "Example" = @p1711, "LanguageId" = @p1712, "LevelId" = @p1713, "Meaning" = @p1714, "Pronunciation" = @p1715, "Reading" = @p1716, "Word" = @p1717
+      WHERE "Id" = @p1718;
+      UPDATE "Vocabularies" SET "Category" = @p1719, "Example" = @p1720, "LanguageId" = @p1721, "LevelId" = @p1722, "Meaning" = @p1723, "Pronunciation" = @p1724, "Reading" = @p1725, "Word" = @p1726
+      WHERE "Id" = @p1727;
+      UPDATE "Vocabularies" SET "Category" = @p1728, "Example" = @p1729, "LanguageId" = @p1730, "LevelId" = @p1731, "Meaning" = @p1732, "Pronunciation" = @p1733, "Reading" = @p1734, "Word" = @p1735
+      WHERE "Id" = @p1736;
+      UPDATE "Vocabularies" SET "Category" = @p1737, "Example" = @p1738, "LanguageId" = @p1739, "LevelId" = @p1740, "Meaning" = @p1741, "Pronunciation" = @p1742, "Reading" = @p1743, "Word" = @p1744
+      WHERE "Id" = @p1745;
+      UPDATE "Vocabularies" SET "Category" = @p1746, "Example" = @p1747, "LanguageId" = @p1748, "LevelId" = @p1749, "Meaning" = @p1750, "Pronunciation" = @p1751, "Reading" = @p1752, "Word" = @p1753
+      WHERE "Id" = @p1754;
+      UPDATE "Vocabularies" SET "Category" = @p1755, "Example" = @p1756, "LanguageId" = @p1757, "LevelId" = @p1758, "Meaning" = @p1759, "Pronunciation" = @p1760, "Reading" = @p1761, "Word" = @p1762
+      WHERE "Id" = @p1763;
+      UPDATE "Vocabularies" SET "Category" = @p1764, "Example" = @p1765, "LanguageId" = @p1766, "LevelId" = @p1767, "Meaning" = @p1768, "Pronunciation" = @p1769, "Reading" = @p1770, "Word" = @p1771
+      WHERE "Id" = @p1772;
+      UPDATE "Vocabularies" SET "Category" = @p1773, "Example" = @p1774, "LanguageId" = @p1775, "LevelId" = @p1776, "Meaning" = @p1777, "Pronunciation" = @p1778, "Reading" = @p1779, "Word" = @p1780
+      WHERE "Id" = @p1781;
+      UPDATE "Vocabularies" SET "Category" = @p1782, "Example" = @p1783, "LanguageId" = @p1784, "LevelId" = @p1785, "Meaning" = @p1786, "Pronunciation" = @p1787, "Reading" = @p1788, "Word" = @p1789
+      WHERE "Id" = @p1790;
+      UPDATE "Vocabularies" SET "Category" = @p1791, "Example" = @p1792, "LanguageId" = @p1793, "LevelId" = @p1794, "Meaning" = @p1795, "Pronunciation" = @p1796, "Reading" = @p1797, "Word" = @p1798
+      WHERE "Id" = @p1799;
+info: Program[0]
+      Vocabulary seed: inserted 0, patched 200 (total target 200).
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (3ms) [Parameters=[@__word_0='?', @__languageId_1='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+      SELECT t."Id", t."Category", t."Example", t."LanguageId", t."LevelId", t."Meaning", t."Pronunciation", t."Reading", t."Word", v0."Id", v0."ImageUrl", v0."VocabularyId"
+      FROM (
+          SELECT v."Id", v."Category", v."Example", v."LanguageId", v."LevelId", v."Meaning", v."Pronunciation", v."Reading", v."Word"
+          FROM "Vocabularies" AS v
+          WHERE v."Word" = @__word_0 AND v."LanguageId" = @__languageId_1
+          LIMIT 1
+      ) AS t
+      LEFT JOIN "VocabularyImages" AS v0 ON t."Id" = v0."VocabularyId"
+      ORDER BY t."Id"
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[@__word_0='?', @__languageId_1='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+      SELECT t."Id", t."Category", t."Example", t."LanguageId", t."LevelId", t."Meaning", t."Pronunciation", t."Reading", t."Word", v0."Id", v0."ImageUrl", v0."VocabularyId"
+      FROM (
+          SELECT v."Id", v."Category", v."Example", v."LanguageId", v."LevelId", v."Meaning", v."Pronunciation", v."Reading", v."Word"
+          FROM "Vocabularies" AS v
+          WHERE v."Word" = @__word_0 AND v."LanguageId" = @__languageId_1
+          LIMIT 1
+      ) AS t
+      LEFT JOIN "VocabularyImages" AS v0 ON t."Id" = v0."VocabularyId"
+      ORDER BY t."Id"
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[@__word_0='?', @__languageId_1='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+      SELECT t."Id", t."Category", t."Example", t."LanguageId", t."LevelId", t."Meaning", t."Pronunciation", t."Reading", t."Word", v0."Id", v0."ImageUrl", v0."VocabularyId"
+      FROM (
+          SELECT v."Id", v."Category", v."Example", v."LanguageId", v."LevelId", v."Meaning", v."Pronunciation", v."Reading", v."Word"
+          FROM "Vocabularies" AS v
+          WHERE v."Word" = @__word_0 AND v."LanguageId" = @__languageId_1
+          LIMIT 1
+      ) AS t
+      LEFT JOIN "VocabularyImages" AS v0 ON t."Id" = v0."VocabularyId"
+      ORDER BY t."Id"
+info: Program[0]
+      Vocabulary image seed: nothing to add.
+info: Microsoft.Hosting.Lifetime[14]
+      Now listening on: http://localhost:5000
+info: Microsoft.Hosting.Lifetime[0]
+      Application started. Press Ctrl+C to shut down.
+info: Microsoft.Hosting.Lifetime[0]
+      Hosting environment: Development
+info: Microsoft.Hosting.Lifetime[0]
+      Content root path: F:\OJT-Review\visual-language-learning\backend\server
+info: Program[0]
+      ApplicationStarted: Listening on http://localhost:5000
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (12ms) [Parameters=[@__request_Email_0='?'], CommandType='Text', CommandTimeout='30']
+      SELECT u."Id", u."AvatarUrl", u."CreatedAt", u."Email", u."FullName", u."IsActive", u."PasswordHash", u."Provider", u."ProviderUserId", u."RefreshToken", u."RefreshTokenExpiryTime", u."TargetLanguageId", u."TargetLevelId", u."UpdatedAt"
+      FROM "Users" AS u
+      WHERE u."Email" = @__request_Email_0
+      LIMIT 1
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (15ms) [Parameters=[@p3='?' (DbType = Guid), @p0='?', @p1='?' (DbType = DateTime), @p2='?' (DbType = DateTime)], CommandType='Text', CommandTimeout='30']
+      UPDATE "Users" SET "RefreshToken" = @p0, "RefreshTokenExpiryTime" = @p1, "UpdatedAt" = @p2
+      WHERE "Id" = @p3;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (2ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      SELECT e."Id", e."Code", e."Name", l."Id", l."Code", l."Description"
+      FROM "Exams" AS e
+      LEFT JOIN "Levels" AS l ON e."Id" = l."ExamId"
+      ORDER BY e."Id", l."Id"
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      SELECT e."Id", e."Code", e."Name", l."Id", l."Code", l."Description"
+      FROM "Exams" AS e
+      LEFT JOIN "Levels" AS l ON e."Id" = l."ExamId"
+      ORDER BY e."Id", l."Id"
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (4ms) [Parameters=[@__ToLower_0='?', @__lvl_1='?', @__tpc_2_contains='?'], CommandType='Text', CommandTimeout='30']
+      SELECT v."Id", v."LanguageId", l0."Code", v."Word", v."Pronunciation", v."Reading", v."Meaning", v."Example", v."Category", l."Id", l0."Id", v0."ImageUrl", v0."Id"
+      FROM "Vocabularies" AS v
+      LEFT JOIN "Languages" AS l ON v."LanguageId" = l."Id"
+      LEFT JOIN "Levels" AS l0 ON v."LevelId" = l0."Id"
+      LEFT JOIN "VocabularyImages" AS v0 ON v."Id" = v0."VocabularyId"
+      WHERE (lower(l."Code") = @__ToLower_0 OR lower(l."Name") = @__ToLower_0) AND lower(l0."Code") = @__lvl_1 AND v."Category" IS NOT NULL AND lower(v."Category") LIKE @__tpc_2_contains
+      ORDER BY v."LevelId", v."Id", l."Id", l0."Id"
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (2ms) [Parameters=[@__ToLower_0='?', @__lvl_1='?', @__tpc_2_contains='?'], CommandType='Text', CommandTimeout='30']
+      SELECT v."Id", v."LanguageId", l0."Code", v."Word", v."Pronunciation", v."Reading", v."Meaning", v."Example", v."Category", l."Id", l0."Id", v0."ImageUrl", v0."Id"
+      FROM "Vocabularies" AS v
+      LEFT JOIN "Languages" AS l ON v."LanguageId" = l."Id"
+      LEFT JOIN "Levels" AS l0 ON v."LevelId" = l0."Id"
+      LEFT JOIN "VocabularyImages" AS v0 ON v."Id" = v0."VocabularyId"
+      WHERE (lower(l."Code") = @__ToLower_0 OR lower(l."Name") = @__ToLower_0) AND lower(l0."Code") = @__lvl_1 AND v."Category" IS NOT NULL AND lower(v."Category") LIKE @__tpc_2_contains
+      ORDER BY v."LevelId", v."Id", l."Id", l0."Id"
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (2ms) [Parameters=[@__ToLower_0='?', @__lvl_1='?', @__tpc_2_contains='?'], CommandType='Text', CommandTimeout='30']
+      SELECT v."Id", v."LanguageId", l0."Code", v."Word", v."Pronunciation", v."Reading", v."Meaning", v."Example", v."Category", l."Id", l0."Id", v0."ImageUrl", v0."Id"
+      FROM "Vocabularies" AS v
+      LEFT JOIN "Languages" AS l ON v."LanguageId" = l."Id"
+      LEFT JOIN "Levels" AS l0 ON v."LevelId" = l0."Id"
+      LEFT JOIN "VocabularyImages" AS v0 ON v."Id" = v0."VocabularyId"
+      WHERE (lower(l."Code") = @__ToLower_0 OR lower(l."Name") = @__ToLower_0) AND lower(l0."Code") = @__lvl_1 AND v."Category" IS NOT NULL AND lower(v."Category") LIKE @__tpc_2_contains
+      ORDER BY v."LevelId", v."Id", l."Id", l0."Id"
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (4ms) [Parameters=[@__ToLower_0='?', @__lvl_1='?', @__tpc_2_contains='?'], CommandType='Text', CommandTimeout='30']
+      SELECT v."Id", v."LanguageId", l0."Code", v."Word", v."Pronunciation", v."Reading", v."Meaning", v."Example", v."Category", l."Id", l0."Id", v0."ImageUrl", v0."Id"
+      FROM "Vocabularies" AS v
+      LEFT JOIN "Languages" AS l ON v."LanguageId" = l."Id"
+      LEFT JOIN "Levels" AS l0 ON v."LevelId" = l0."Id"
+      LEFT JOIN "VocabularyImages" AS v0 ON v."Id" = v0."VocabularyId"
+      WHERE (lower(l."Code") = @__ToLower_0 OR lower(l."Name") = @__ToLower_0) AND lower(l0."Code") = @__lvl_1 AND v."Category" IS NOT NULL AND lower(v."Category") LIKE @__tpc_2_contains
+      ORDER BY v."LevelId", v."Id", l."Id", l0."Id"
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (3ms) [Parameters=[@__ToLower_0='?', @__lvl_1='?', @__tpc_2_contains='?'], CommandType='Text', CommandTimeout='30']
+      SELECT v."Id", v."LanguageId", l0."Code", v."Word", v."Pronunciation", v."Reading", v."Meaning", v."Example", v."Category", l."Id", l0."Id", v0."ImageUrl", v0."Id"
+      FROM "Vocabularies" AS v
+      LEFT JOIN "Languages" AS l ON v."LanguageId" = l."Id"
+      LEFT JOIN "Levels" AS l0 ON v."LevelId" = l0."Id"
+      LEFT JOIN "VocabularyImages" AS v0 ON v."Id" = v0."VocabularyId"
+      WHERE (lower(l."Code") = @__ToLower_0 OR lower(l."Name") = @__ToLower_0) AND lower(l0."Code") = @__lvl_1 AND v."Category" IS NOT NULL AND lower(v."Category") LIKE @__tpc_2_contains
+      ORDER BY v."LevelId", v."Id", l."Id", l0."Id"
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      SELECT e."Id", e."Code", e."Name", l."Id", l."Code", l."Description"
+      FROM "Exams" AS e
+      LEFT JOIN "Levels" AS l ON e."Id" = l."ExamId"
+      ORDER BY e."Id", l."Id"
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      SELECT e."Id", e."Code", e."Name", l."Id", l."Code", l."Description"
+      FROM "Exams" AS e
+      LEFT JOIN "Levels" AS l ON e."Id" = l."ExamId"
+      ORDER BY e."Id", l."Id"
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      SELECT l."Id", l."Code", l."Name"
+      FROM "Languages" AS l
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      SELECT l."Id", l."Code", l."Name"
+      FROM "Languages" AS l
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      SELECT e."Id", e."Code", e."Name", l."Id", l."Code", l."Description"
+      FROM "Exams" AS e
+      LEFT JOIN "Levels" AS l ON e."Id" = l."ExamId"
+      ORDER BY e."Id", l."Id"
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      SELECT e."Id", e."Code", e."Name", l."Id", l."Code", l."Description"
+      FROM "Exams" AS e
+      LEFT JOIN "Levels" AS l ON e."Id" = l."ExamId"
+      ORDER BY e."Id", l."Id"
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (2ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      SELECT l."Id", l."Code", l."Name"
+      FROM "Languages" AS l
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      SELECT l."Id", l."Code", l."Name"
+      FROM "Languages" AS l
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (2ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      SELECT v."Id", v."LanguageId", l."Code", v."Word", v."Pronunciation", v."Reading", v."Meaning", v."Example", v."Category", l."Id", v0."ImageUrl", v0."Id"
+      FROM "Vocabularies" AS v
+      LEFT JOIN "Levels" AS l ON v."LevelId" = l."Id"
+      LEFT JOIN "VocabularyImages" AS v0 ON v."Id" = v0."VocabularyId"
+      ORDER BY v."LevelId", v."Id", l."Id"
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      SELECT l."Id", l."Code", l."Name"
+      FROM "Languages" AS l
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      SELECT e."Id", e."Code", e."Name", l."Id", l."Code", l."Description"
+      FROM "Exams" AS e
+      LEFT JOIN "Levels" AS l ON e."Id" = l."ExamId"
+      ORDER BY e."Id", l."Id"
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      SELECT l."Id", l."Code", l."Name"
+      FROM "Languages" AS l
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      SELECT e."Id", e."Code", e."Name", l."Id", l."Code", l."Description"
+      FROM "Exams" AS e
+      LEFT JOIN "Levels" AS l ON e."Id" = l."ExamId"
+      ORDER BY e."Id", l."Id"
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      SELECT v."Category" AS topic, count(*)::int AS count
+      FROM "Vocabularies" AS v
+      WHERE v."Category" IS NOT NULL
+      GROUP BY v."Category"
+      ORDER BY v."Category"
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      SELECT v."Category" AS topic, count(*)::int AS count
+      FROM "Vocabularies" AS v
+      WHERE v."Category" IS NOT NULL
+      GROUP BY v."Category"
+      ORDER BY v."Category"
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (2ms) [Parameters=[@__lvl_0='?'], CommandType='Text', CommandTimeout='30']
+      SELECT v."Id", v."LanguageId", l."Code", v."Word", v."Pronunciation", v."Reading", v."Meaning", v."Example", v."Category", l."Id", v0."ImageUrl", v0."Id"
+      FROM "Vocabularies" AS v
+      LEFT JOIN "Levels" AS l ON v."LevelId" = l."Id"
+      LEFT JOIN "VocabularyImages" AS v0 ON v."Id" = v0."VocabularyId"
+      WHERE lower(l."Code") = @__lvl_0
+      ORDER BY v."LevelId", v."Id", l."Id"
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      SELECT l."Id", l."Code", l."Name"
+      FROM "Languages" AS l
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      SELECT e."Id", e."Code", e."Name", l."Id", l."Code", l."Description"
+      FROM "Exams" AS e
+      LEFT JOIN "Levels" AS l ON e."Id" = l."ExamId"
+      ORDER BY e."Id", l."Id"
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      SELECT l."Id", l."Code", l."Name"
+      FROM "Languages" AS l
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      SELECT e."Id", e."Code", e."Name", l."Id", l."Code", l."Description"
+      FROM "Exams" AS e
+      LEFT JOIN "Levels" AS l ON e."Id" = l."ExamId"
+      ORDER BY e."Id", l."Id"
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (4ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      SELECT v."Category" AS topic, count(*)::int AS count
+      FROM "Vocabularies" AS v
+      WHERE v."Category" IS NOT NULL
+      GROUP BY v."Category"
+      ORDER BY v."Category"
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      SELECT v."Category" AS topic, count(*)::int AS count
+      FROM "Vocabularies" AS v
+      WHERE v."Category" IS NOT NULL
+      GROUP BY v."Category"
+      ORDER BY v."Category"
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[@__lvl_0='?'], CommandType='Text', CommandTimeout='30']
+      SELECT v."Id", v."LanguageId", l."Code", v."Word", v."Pronunciation", v."Reading", v."Meaning", v."Example", v."Category", l."Id", v0."ImageUrl", v0."Id"
+      FROM "Vocabularies" AS v
+      LEFT JOIN "Levels" AS l ON v."LevelId" = l."Id"
+      LEFT JOIN "VocabularyImages" AS v0 ON v."Id" = v0."VocabularyId"
+      WHERE lower(l."Code") = @__lvl_0
+      ORDER BY v."LevelId", v."Id", l."Id"
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      SELECT e."Id", e."Code", e."Name", l."Id", l."Code", l."Description"
+      FROM "Exams" AS e
+      LEFT JOIN "Levels" AS l ON e."Id" = l."ExamId"
+      ORDER BY e."Id", l."Id"
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      SELECT v."Category" AS topic, count(*)::int AS count
+      FROM "Vocabularies" AS v
+      WHERE v."Category" IS NOT NULL
+      GROUP BY v."Category"
+      ORDER BY v."Category"
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (2ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      SELECT l."Id", l."Code", l."Name"
+      FROM "Languages" AS l
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      SELECT l."Id", l."Code", l."Name"
+      FROM "Languages" AS l
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      SELECT v."Category" AS topic, count(*)::int AS count
+      FROM "Vocabularies" AS v
+      WHERE v."Category" IS NOT NULL
+      GROUP BY v."Category"
+      ORDER BY v."Category"
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (2ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      SELECT e."Id", e."Code", e."Name", l."Id", l."Code", l."Description"
+      FROM "Exams" AS e
+      LEFT JOIN "Levels" AS l ON e."Id" = l."ExamId"
+      ORDER BY e."Id", l."Id"
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (2ms) [Parameters=[@__lvl_0='?'], CommandType='Text', CommandTimeout='30']
+      SELECT v."Id", v."LanguageId", l."Code", v."Word", v."Pronunciation", v."Reading", v."Meaning", v."Example", v."Category", l."Id", v0."ImageUrl", v0."Id"
+      FROM "Vocabularies" AS v
+      LEFT JOIN "Levels" AS l ON v."LevelId" = l."Id"
+      LEFT JOIN "VocabularyImages" AS v0 ON v."Id" = v0."VocabularyId"
+      WHERE lower(l."Code") = @__lvl_0
+      ORDER BY v."LevelId", v."Id", l."Id"
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      SELECT l."Id", l."Code", l."Name"
+      FROM "Languages" AS l
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      SELECT e."Id", e."Code", e."Name", l."Id", l."Code", l."Description"
+      FROM "Exams" AS e
+      LEFT JOIN "Levels" AS l ON e."Id" = l."ExamId"
+      ORDER BY e."Id", l."Id"
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      SELECT v."Category" AS topic, count(*)::int AS count
+      FROM "Vocabularies" AS v
+      WHERE v."Category" IS NOT NULL
+      GROUP BY v."Category"
+      ORDER BY v."Category"
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      SELECT l."Id", l."Code", l."Name"
+      FROM "Languages" AS l
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      SELECT e."Id", e."Code", e."Name", l."Id", l."Code", l."Description"
+      FROM "Exams" AS e
+      LEFT JOIN "Levels" AS l ON e."Id" = l."ExamId"
+      ORDER BY e."Id", l."Id"
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (2ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      SELECT v."Category" AS topic, count(*)::int AS count
+      FROM "Vocabularies" AS v
+      WHERE v."Category" IS NOT NULL
+      GROUP BY v."Category"
+      ORDER BY v."Category"
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[@__lvl_0='?'], CommandType='Text', CommandTimeout='30']
+      SELECT v."Id", v."LanguageId", l."Code", v."Word", v."Pronunciation", v."Reading", v."Meaning", v."Example", v."Category", l."Id", v0."ImageUrl", v0."Id"
+      FROM "Vocabularies" AS v
+      LEFT JOIN "Levels" AS l ON v."LevelId" = l."Id"
+      LEFT JOIN "VocabularyImages" AS v0 ON v."Id" = v0."VocabularyId"
+      WHERE lower(l."Code") = @__lvl_0
+      ORDER BY v."LevelId", v."Id", l."Id"
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      SELECT l."Id", l."Code", l."Name"
+      FROM "Languages" AS l
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (2ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      SELECT e."Id", e."Code", e."Name", l."Id", l."Code", l."Description"
+      FROM "Exams" AS e
+      LEFT JOIN "Levels" AS l ON e."Id" = l."ExamId"
+      ORDER BY e."Id", l."Id"
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (2ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      SELECT v."Category" AS topic, count(*)::int AS count
+      FROM "Vocabularies" AS v
+      WHERE v."Category" IS NOT NULL
+      GROUP BY v."Category"
+      ORDER BY v."Category"
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      SELECT l."Id", l."Code", l."Name"
+      FROM "Languages" AS l
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      SELECT v."Category" AS topic, count(*)::int AS count
+      FROM "Vocabularies" AS v
+      WHERE v."Category" IS NOT NULL
+      GROUP BY v."Category"
+      ORDER BY v."Category"
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      SELECT e."Id", e."Code", e."Name", l."Id", l."Code", l."Description"
+      FROM "Exams" AS e
+      LEFT JOIN "Levels" AS l ON e."Id" = l."ExamId"
+      ORDER BY e."Id", l."Id"

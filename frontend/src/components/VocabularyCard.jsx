@@ -4,10 +4,12 @@ import { API_URL } from '../utils/api'
 
 function VocabularyCard({ vocabulary, showAnswer, onToggleAnswer, onNext, onPrevious, currentIndex, total }) {
   const [imageError, setImageError] = useState(false)
-  // Resolve image URL from multiple possible server shapes:
-  // - `imageUrl` on the vocabulary object
-  // - `vocabularyImages` (or `VocabularyImages`) array with `imageUrl` on items
-  const resolvedImageUrl = vocabulary?.imageUrl
+  // Resolve image URL từ DTO mới của API (images: mảng url) hoặc các shape cũ:
+  // - `images` (mảng url) từ /api/vocabularies (từ vocabulary_images)
+  // - `imageUrl` trên object vocabulary
+  // - `vocabularyImages` (hoặc `VocabularyImages`) array với `imageUrl` trên từng item
+  const resolvedImageUrl = vocabulary?.images?.[0]
+    || vocabulary?.imageUrl
     || vocabulary?.vocabularyImages?.[0]?.imageUrl
     || vocabulary?.VocabularyImages?.[0]?.imageUrl
 
@@ -37,7 +39,7 @@ function VocabularyCard({ vocabulary, showAnswer, onToggleAnswer, onNext, onPrev
           </div>
           <div className="card-content">
             <h2 className="word">{vocabulary.word}</h2>
-            <span className="category-badge">{vocabulary.category}</span>
+            <span className="category-badge">{[vocabulary.level, vocabulary.category].filter(Boolean).join(' · ')}</span>
             <button className="reveal-button" onClick={onToggleAnswer}>
               Hiện đáp án
             </button>
@@ -58,13 +60,14 @@ function VocabularyCard({ vocabulary, showAnswer, onToggleAnswer, onNext, onPrev
           </div>
           <div className="card-content">
             <h2 className="word">{vocabulary.word}</h2>
-            <h3 className="translation">{vocabulary.translation}</h3>
+            {vocabulary.reading && <div className="reading">{vocabulary.reading}</div>}
+            <h3 className="translation">{vocabulary.meaning}</h3>
             {vocabulary.example && (
               <p className="example">
                 <strong>Ví dụ:</strong> {vocabulary.example}
               </p>
             )}
-            <span className="category-badge">{vocabulary.category}</span>
+            <span className="category-badge">{[vocabulary.level, vocabulary.category].filter(Boolean).join(' · ')}</span>
             <button className="reveal-button" onClick={onToggleAnswer}>
               Ẩn đáp án
             </button>
