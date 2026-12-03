@@ -29,10 +29,21 @@ public class AppDbContext : DbContext
     public DbSet<UserWriting> UserWritings { get; set; }
     public DbSet<Achievement> Achievements { get; set; }
     public DbSet<UserAchievement> UserAchievements { get; set; }
+    public DbSet<ArenaDeck> ArenaDecks { get; set; }
+    public DbSet<ArenaMatch> ArenaMatches { get; set; }
+    public DbSet<ArenaProfile> ArenaProfiles { get; set; }
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
         base.OnModelCreating(modelBuilder);
+
+        modelBuilder.Entity<ArenaDeck>().Property(d => d.WordsJson).HasColumnType("jsonb");
+        modelBuilder.Entity<ArenaDeck>().HasIndex(d => d.UserId);
+        modelBuilder.Entity<ArenaDeck>().HasOne(d => d.User).WithMany().HasForeignKey(d => d.UserId).OnDelete(DeleteBehavior.Cascade);
+        modelBuilder.Entity<ArenaMatch>().Property(m => m.PayloadJson).HasColumnType("jsonb");
+        modelBuilder.Entity<ArenaMatch>().HasIndex(m => new { m.UserId, m.CreatedAt });
+        modelBuilder.Entity<ArenaMatch>().HasOne(m => m.User).WithMany().HasForeignKey(m => m.UserId).OnDelete(DeleteBehavior.Cascade);
+        modelBuilder.Entity<ArenaProfile>().HasOne(p => p.User).WithOne().HasForeignKey<ArenaProfile>(p => p.UserId).OnDelete(DeleteBehavior.Cascade);
 
         // Configure Composite Keys
         modelBuilder.Entity<UserAchievement>()

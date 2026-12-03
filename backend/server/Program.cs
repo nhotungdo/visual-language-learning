@@ -25,7 +25,7 @@ builder.Services.AddCors(options =>
     options.AddPolicy("AllowReactApp",
         policy =>
         {
-            policy.WithOrigins("http://localhost:5173", "http://localhost:3000")
+            policy.WithOrigins("http://localhost:5173", "http://127.0.0.1:5173", "http://localhost:3000")
                   .AllowAnyHeader()
                   .AllowAnyMethod();
         });
@@ -121,6 +121,8 @@ using (var scope = app.Services.CreateScope())
     {
         db.Database.Migrate();
 
+        await ArenaSeeder.SeedAsync(db, app.Environment.ContentRootPath);
+
         // Seed dữ liệu flashcards IELTS/JLPT vào PostgreSQL (idempotent)
         DbSeeder.SeedVocabularies(db, logger);
 
@@ -135,3 +137,5 @@ using (var scope = app.Services.CreateScope())
 }
 
 app.Run();
+
+public partial class Program { }

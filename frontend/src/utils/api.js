@@ -1,4 +1,4 @@
-export const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:5000'
+export const API_URL = (import.meta.env.VITE_API_URL || '').replace(/\/$/, '')
 
 import { handleApiError } from './errorHandler'
 
@@ -33,7 +33,7 @@ export const clearAuthSession = () => {
  * Gọi refresh-token để đổi cặp token mới (backend sẽ rotate refresh token).
  * Trả về true nếu refresh thành công và token mới đã được lưu.
  */
-const refreshTokens = async () => {
+const performRefreshTokens = async () => {
   const accessToken = localStorage.getItem(TOKEN_KEY)
   const refreshToken = localStorage.getItem(REFRESH_TOKEN_KEY)
   if (!accessToken || !refreshToken) return false
@@ -41,6 +41,7 @@ const refreshTokens = async () => {
   try {
     const response = await fetch(`${API_URL}/api/auth/refresh-token`, {
       method: 'POST',
+      signal: AbortSignal.timeout(12000),
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ accessToken, refreshToken })
     })
@@ -48,6 +49,7 @@ const refreshTokens = async () => {
     if (!response.ok) return false
 
     const data = await response.json()
+    if (localStorage.getItem(TOKEN_KEY) !== accessToken) return false
     localStorage.setItem(TOKEN_KEY, data.token)
     localStorage.setItem(REFRESH_TOKEN_KEY, data.refreshToken)
     localStorage.setItem(USER_KEY, JSON.stringify(data.user))
@@ -57,6 +59,12 @@ const refreshTokens = async () => {
   }
 }
 
+let refreshInFlight = null
+const refreshTokens = () => {
+  refreshInFlight ??= performRefreshTokens().finally(() => { refreshInFlight = null })
+  return refreshInFlight
+}
+
 /**
  * Request helper trung tâm:
  * - Tự gắn Authorization header khi có token.
@@ -64,7 +72,7 @@ const refreshTokens = async () => {
  *   (Thay thế interval refresh 6 ngày — token được đổi đúng lúc cần, không phụ thuộc tab hoạt động.)
  * - Không tự refresh cho chính các endpoint /api/auth/* để tránh vòng lặp.
  */
-const request = async (path, options = {}, retried = false) => {
+export const request = async (path, options = {}, retried = false) => {
   const url = `${API_URL}${path}`
   const needsAuth = !path.startsWith('/api/auth/')
   const headers = {
@@ -92,13 +100,15 @@ const request = async (path, options = {}, retried = false) => {
     }
 
     if (!response.ok) {
-      const err = new Error(data?.message || 'Request failed')
+      const validationMessage = data?.errors ? Object.values(data.errors).flat()[0] : null
+      const err = new Error(data?.message || validationMessage || 'Request failed')
       err.response = { status: response.status, data }
       throw err
     }
 
     return { ok: true, status: response.status, data, response }
   } catch (error) {
+    if (error.name === 'AbortError' || error.name === 'TimeoutError') throw error
     throw handleApiError(error, url)
   }
 }

@@ -1,0 +1,23 @@
+[
+  {"id":"daily","title":"Học đường & Đời sống","subtitle":"Bắt đầu từ những điều gần gũi","level":"CƠ BẢN","words":[
+    {"en":"classroom","vi":"Lớp học","ipa":"/ˈklɑːsruːm/"},{"en":"library","vi":"Thư viện","ipa":"/ˈlaɪbrəri/"},{"en":"homework","vi":"Bài tập về nhà","ipa":"/ˈhəʊmwɜːk/"},
+    {"en":"breakfast","vi":"Bữa sáng","ipa":"/ˈbrekfəst/"},{"en":"neighbor","vi":"Hàng xóm","ipa":"/ˈneɪbə(r)/"},{"en":"journey","vi":"Chuyến đi","ipa":"/ˈdʒɜːni/"},
+    {"en":"knowledge","vi":"Kiến thức","ipa":"/ˈnɒlɪdʒ/"},{"en":"friendship","vi":"Tình bạn","ipa":"/ˈfrendʃɪp/"},{"en":"healthy","vi":"Khỏe mạnh","ipa":"/ˈhelθi/"},
+    {"en":"weather","vi":"Thời tiết","ipa":"/ˈweðə(r)/"},{"en":"schedule","vi":"Lịch trình","ipa":"/ˈʃedjuːl/"},{"en":"practice","vi":"Luyện tập","ipa":"/ˈpræktɪs/"},
+    {"en":"subject","vi":"Môn học","ipa":"/ˈsʌbdʒɪkt/"},{"en":"community","vi":"Cộng đồng","ipa":"/kəˈmjuːnəti/"},{"en":"environment","vi":"Môi trường","ipa":"/ɪnˈvaɪrənmənt/"}
+  ]},
+  {"id":"personality","title":"Hành động & Tính cách","subtitle":"Đánh thức bản lĩnh của bạn","level":"TRUNG CẤP","words":[
+    {"en":"courageous","vi":"Dũng cảm","ipa":"/kəˈreɪdʒəs/"},{"en":"ambitious","vi":"Tham vọng","ipa":"/æmˈbɪʃəs/"},{"en":"generous","vi":"Hào phóng","ipa":"/ˈdʒenərəs/"},
+    {"en":"confident","vi":"Tự tin","ipa":"/ˈkɒnfɪdənt/"},{"en":"patient","vi":"Kiên nhẫn","ipa":"/ˈpeɪʃnt/"},{"en":"creative","vi":"Sáng tạo","ipa":"/kriˈeɪtɪv/"},
+    {"en":"determined","vi":"Quyết tâm","ipa":"/dɪˈtɜːmɪnd/"},{"en":"curious","vi":"Tò mò","ipa":"/ˈkjʊəriəs/"},{"en":"honest","vi":"Trung thực","ipa":"/ˈɒnɪst/"},
+    {"en":"overcome","vi":"Vượt qua","ipa":"/ˌəʊvəˈkʌm/"},{"en":"achieve","vi":"Đạt được","ipa":"/əˈtʃiːv/"},{"en":"hesitate","vi":"Do dự","ipa":"/ˈhezɪteɪt/"},
+    {"en":"reliable","vi":"Đáng tin cậy","ipa":"/rɪˈlaɪəbl/"},{"en":"humble","vi":"Khiêm tốn","ipa":"/ˈhʌmbl/"},{"en":"resilient","vi":"Kiên cường","ipa":"/rɪˈzɪliənt/"}
+  ]},
+  {"id":"academic","title":"Học thuật & Nâng cao","subtitle":"Chinh phục IELTS & THPT","level":"NÂNG CAO","words":[
+    {"en":"sustainable","vi":"Bền vững","ipa":"/səˈsteɪnəbl/"},{"en":"significant","vi":"Đáng kể","ipa":"/sɪɡˈnɪfɪkənt/"},{"en":"hypothesis","vi":"Giả thuyết","ipa":"/haɪˈpɒθəsɪs/"},
+    {"en":"consequence","vi":"Hệ quả","ipa":"/ˈkɒnsɪkwəns/"},{"en":"innovation","vi":"Sự đổi mới","ipa":"/ˌɪnəˈveɪʃn/"},{"en":"perspective","vi":"Quan điểm","ipa":"/pəˈspektɪv/"},
+    {"en":"phenomenon","vi":"Hiện tượng","ipa":"/fəˈnɒmɪnən/"},{"en":"biodiversity","vi":"Đa dạng sinh học","ipa":"/ˌbaɪəʊdaɪˈvɜːsəti/"},{"en":"inevitable","vi":"Không thể tránh khỏi","ipa":"/ɪnˈevɪtəbl/"},
+    {"en":"comprehensive","vi":"Toàn diện","ipa":"/ˌkɒmprɪˈhensɪv/"},{"en":"analyze","vi":"Phân tích","ipa":"/ˈænəlaɪz/"},{"en":"evaluate","vi":"Đánh giá","ipa":"/ɪˈvæljueɪt/"},
+    {"en":"fundamental","vi":"Cơ bản, cốt lõi","ipa":"/ˌfʌndəˈmentl/"},{"en":"controversial","vi":"Gây tranh cãi","ipa":"/ˌkɒntrəˈvɜːʃl/"},{"en":"prosperity","vi":"Sự thịnh vượng","ipa":"/prɒˈsperəti/"}
+  ]}
+]

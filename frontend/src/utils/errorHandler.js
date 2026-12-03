@@ -80,7 +80,7 @@ export const checkConfiguration = () => {
   }
 
   // Check API URL
-  // API URL: not required because the client has a sensible runtime fallback to http://localhost:5000.
+  // API URL is optional: relative /api requests use the Vite proxy in development.
   // If you want to force configuration, uncomment the check below.
   // const apiUrl = import.meta.env.VITE_API_URL;
   // if (!apiUrl) {
