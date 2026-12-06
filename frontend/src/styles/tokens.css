@@ -1,0 +1,28 @@
+/* Design tokens – "Calm Focus" light study theme */
+:root {
+  --bg: #f6f8fb;
+  --surface: #ffffff;
+  --surface-alt: #eef2f9;
+  --border: #dde3ee;
+  --text: #1f2a44;
+  --text-muted: #5b6784;
+
+  --primary: #3b6fd8;
+  --primary-hover: #2f5ec0;
+  --primary-soft: #e4ecfb;
+  --accent-ielts: #2e9c8f;
+
+  --success: #2f9e6b;
+  --success-soft: #e3f5ec;
+  --danger: #d64545;
+  --danger-soft: #fdeaea;
+  --warning: #e0a030;
+  --warning-soft: #fff4db;
+
+  --radius: 12px;
+  --radius-sm: 8px;
+  --shadow-sm: 0 1px 3px rgba(31, 42, 68, 0.08);
+  --shadow-md: 0 4px 14px rgba(31, 42, 68, 0.1);
+
+  --font-ui: 'Inter', 'Be Vietnam Pro', system-ui, -apple-system, 'Segoe UI', sans-serif;
+}

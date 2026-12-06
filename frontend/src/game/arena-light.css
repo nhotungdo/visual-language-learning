@@ -1,0 +1,90 @@
+/* Arena – light study theme overrides (loaded after game.css / backend.css) */
+:root { color-scheme: light; }
+
+.game-app {
+  background: var(--bg) !important;
+  color: var(--text);
+  zoom: 1.12;
+}
+
+/* Header */
+.site-header {
+  background: #ffffff !important;
+  border-bottom: 1px solid var(--border) !important;
+  box-shadow: var(--shadow-sm);
+}
+.brand { color: var(--text); }
+.brand small { color: var(--text-muted) !important; }
+.main-nav button { color: var(--text-muted) !important; }
+.main-nav button:hover { color: var(--primary) !important; }
+.main-nav .nav-active { color: var(--primary) !important; }
+.main-nav .nav-active:after { background: var(--primary) !important; box-shadow: none !important; }
+.header-image-button, .icon-button { color: var(--text-muted) !important; }
+.header-image-button { background: var(--surface) !important; border-color: var(--border) !important; }
+.player-profile { color: var(--text) !important; }
+.player-profile small { color: var(--text-muted) !important; }
+
+/* Cards & panels */
+.hero-card, .setup-card, .feature, .dialog, .upload-popover, .question-panel,
+.history-match, .review-card, .backend-toolbar, .lobby-roster-bar, .result-stats > *,
+.mode-card, .difficulty-options, .topic-select select, .custom-button, .secondary-button {
+  background: var(--surface) !important;
+  border: 1px solid var(--border) !important;
+  color: var(--text) !important;
+  box-shadow: var(--shadow-sm) !important;
+}
+
+.mode-card.selected, .mode-card.active, .mode-card[aria-pressed="true"],
+.difficulty-options > button.selected, .difficulty-options > button.active {
+  background: var(--primary-soft) !important;
+  border-color: var(--primary) !important;
+  color: var(--primary) !important;
+}
+
+/* Text contrast */
+.page-heading p, .eyebrow, .help-link, .setting-section > label, .setting-note,
+.start-note, .mode-card small, .feature p, .lobby-bottom, .footer-tagline,
+.hero-footer span, .stage-caption, .question-hint, .topic-meta, .word-count {
+  color: var(--text-muted) !important;
+}
+.page-heading h1, .setup-title h2, .feature h3, .mode-card strong,
+.question-prompt h2, .answer-button strong { color: var(--text) !important; }
+
+/* Primary call to action */
+.start-button {
+  background: var(--primary) !important;
+  border-color: var(--primary) !important;
+  color: #fff !important;
+  box-shadow: var(--shadow-md) !important;
+}
+.start-button:hover { background: var(--primary-hover) !important; }
+
+/* Answers */
+.answer-button {
+  background: var(--surface) !important;
+  border: 1px solid var(--border) !important;
+  color: var(--text) !important;
+}
+.answer-button:hover:not(:disabled) { border-color: var(--primary) !important; background: var(--primary-soft) !important; }
+
+/* Footer */
+.site-footer { background: var(--surface) !important; border-top: 1px solid var(--border) !important; color: var(--text-muted) !important; }
+
+/* Make the large character stage a light card rather than a dark block */
+.hero-card .character-stage { background: linear-gradient(180deg, #e9effb 0%, #f6f8fb 100%) !important; }
+
+/* --- Round 2 fixes --- */
+.backend-toolbar { background: transparent !important; border: 0 !important; box-shadow: none !important; }
+.lobby-roster-bar strong { color: var(--text) !important; }
+.lobby-roster-bar small { color: var(--text-muted) !important; }
+.lobby-roster-bar > button, .lobby-roster-bar button {
+  background: var(--primary) !important; color: #fff !important; border: 0 !important;
+}
+.roster-bar-badge { background: var(--primary-soft) !important; color: var(--primary) !important; border-color: var(--primary-soft) !important; }
+.hero-footer { background: var(--surface) !important; border-top: 1px solid var(--border) !important; color: var(--text-muted) !important; }
+.lobby-character-actions { background: var(--surface) !important; border-top: 1px solid var(--border); }
+.lobby-character-actions > button { background: var(--surface) !important; color: var(--text) !important; border-right: 1px solid var(--border); }
+.lobby-character-actions > button:hover { background: var(--primary-soft) !important; color: var(--primary) !important; }
+.lobby-character-actions > button > span { color: var(--primary) !important; font-weight: 700; }
+.topic-select select { background: var(--surface) !important; color: var(--text) !important; }
+.topic-select > span, .topic-select svg { color: var(--primary) !important; }

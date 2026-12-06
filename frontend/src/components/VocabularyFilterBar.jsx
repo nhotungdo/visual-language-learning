@@ -5,7 +5,7 @@ import './VocabularyFilterBar.css'
 /**
  * Bộ filter dùng chung cho các trang từ vựng:
  *  - Pills ngôn ngữ: Tất cả / English (EN) / Japanese (JP)
- *  - Pills trình độ: Tất cả + các Level (IELTS: beginner..expert, JLPT: N5..N1) theo exam tương ứng
+ *  - Pills trình độ: Tất cả + các Level (IELTS: beginner..expert) theo exam tương ứng
  *  - Pills chủ đề:   Tất cả + các topic từ /api/vocabularies/topics (kèm số từ)
  *  - Ô tìm kiếm:     gửi lên ?search=
  *
@@ -57,8 +57,8 @@ function VocabularyFilterBar({ value, onChange, fixedLanguage }) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [currentLanguage])
 
-  // Levels của exam tương ứng ngôn ngữ: EN -> IELTS, JP -> JLPT
-  const languageToExamCode = { EN: 'IELTS', JP: 'JLPT' }
+  // Levels của exam tương ứng ngôn ngữ: EN -> IELTS
+  const languageToExamCode = { EN: 'IELTS' }
   const levels = useMemo(() => {
     const wantedExam = currentLanguage ? languageToExamCode[currentLanguage.toUpperCase()] : null
     const matched = wantedExam ? exams.filter(e => e.code === wantedExam) : exams

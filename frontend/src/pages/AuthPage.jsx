@@ -3,6 +3,8 @@ import { GoogleLogin } from '@react-oauth/google'
 import api from '../utils/api'
 import './AuthPage.css'
 
+const GOOGLE_ENABLED = Boolean(import.meta.env.VITE_GOOGLE_CLIENT_ID) && !import.meta.env.VITE_GOOGLE_CLIENT_ID.includes('YOUR_GOOGLE_CLIENT_ID')
+
 function AuthPage({ onLogin, onBack }) {
   const [activeTab, setActiveTab] = useState('login')
   const [showPassword, setShowPassword] = useState(false)
@@ -141,10 +143,10 @@ function AuthPage({ onLogin, onBack }) {
         <div className="auth-branding">
           <div className="auth-logo">
             <span>📚</span>
-            <span>Visual Language Learning</span>
+            <span>LEXICON</span>
           </div>
           <p className="auth-tagline">
-            Master IELTS & JLPT with AI-powered learning platform
+            Master IELTS with AI-powered learning platform
           </p>
           <div className="auth-features">
             <div className="auth-feature">
@@ -185,7 +187,8 @@ function AuthPage({ onLogin, onBack }) {
               </button>
             </div>
 
-            {/* OAuth Buttons */}
+            {GOOGLE_ENABLED && (
+              <>
             <div className="oauth-buttons">
               <div className="google-login-wrapper">
                 <GoogleLogin
@@ -202,6 +205,8 @@ function AuthPage({ onLogin, onBack }) {
             </div>
 
             <div className="divider">hoặc</div>
+              </>
+            )}
 
             {/* Error Message */}
             {error && <div className="error-message">{error}</div>}

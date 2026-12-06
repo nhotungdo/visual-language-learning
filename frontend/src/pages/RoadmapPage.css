@@ -1,12 +1,11 @@
 /* Roadmap Page Styles */
 .roadmap-page {
   min-height: 100vh;
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  background: var(--bg);
 }
 
 .roadmap-header {
-  background: rgba(255, 255, 255, 0.1);
-  backdrop-filter: blur(10px);
+  background: var(--primary);
   padding: 2rem;
   border-bottom: 1px solid rgba(255, 255, 255, 0.2);
 }
@@ -57,7 +56,7 @@
 }
 
 .levels-section h2 {
-  color: white;
+  color: var(--text);
   font-size: 2rem;
   margin-bottom: 2rem;
   text-align: center;
@@ -69,9 +68,7 @@
   gap: 1.5rem;
 }
 
-.jlpt-grid {
-  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-}
+
 
 .level-card {
   background: white;
@@ -79,16 +76,16 @@
   padding: 1.5rem;
   cursor: pointer;
   transition: all 0.3s ease;
-  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  box-shadow: 0 4px 6px rgba(31, 42, 68, 0.1);
 }
 
 .level-card:hover {
   transform: translateY(-8px);
-  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.2);
+  box-shadow: 0 12px 24px rgba(31, 42, 68, 0.2);
 }
 
 .level-card.selected {
-  border: 3px solid #ffd89b;
+  border: 3px solid var(--warning);
   box-shadow: 0 8px 16px rgba(255, 216, 155, 0.4);
 }
 
@@ -100,13 +97,13 @@
 }
 
 .level-header h3 {
-  color: #2d3748;
+  color: var(--text);
   font-size: 1.5rem;
   margin: 0;
 }
 
 .score-badge {
-  background: linear-gradient(135deg, #667eea, #764ba2);
+  background: linear-gradient(135deg, var(--primary), var(--primary-hover));
   color: white;
   padding: 0.25rem 0.75rem;
   border-radius: 20px;
@@ -121,8 +118,8 @@
 }
 
 .stat-badge {
-  background: #f0f4ff;
-  color: #667eea;
+  background: var(--primary-soft);
+  color: var(--primary);
   padding: 0.25rem 0.75rem;
   border-radius: 20px;
   font-size: 0.85rem;
@@ -130,13 +127,13 @@
 }
 
 .duration {
-  color: #718096;
+  color: var(--text-muted);
   font-size: 0.95rem;
   margin: 0.5rem 0;
 }
 
 .description {
-  color: #4a5568;
+  color: var(--text-muted);
   line-height: 1.6;
   margin: 1rem 0;
 }
@@ -144,11 +141,11 @@
 .level-details {
   margin-top: 1.5rem;
   padding-top: 1.5rem;
-  border-top: 1px solid #e2e8f0;
+  border-top: 1px solid var(--border);
 }
 
 .level-details h4 {
-  color: #2d3748;
+  color: var(--text);
   font-size: 1rem;
   margin: 1rem 0 0.5rem 0;
 }
@@ -160,7 +157,7 @@
 }
 
 .level-details li {
-  color: #4a5568;
+  color: var(--text-muted);
   padding: 0.25rem 0;
   font-size: 0.95rem;
 }
@@ -173,8 +170,8 @@
 }
 
 .topic-tag {
-  background: #f0f4ff;
-  color: #667eea;
+  background: var(--primary-soft);
+  color: var(--primary);
   padding: 0.25rem 0.75rem;
   border-radius: 12px;
   font-size: 0.85rem;
@@ -186,7 +183,7 @@
 }
 
 .learning-path-section h2 {
-  color: white;
+  color: var(--text);
   font-size: 2rem;
   margin-bottom: 2rem;
   text-align: center;
@@ -224,9 +221,9 @@
   justify-content: center;
   font-weight: bold;
   font-size: 1.25rem;
-  color: #667eea;
+  color: var(--primary);
   flex-shrink: 0;
-  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  box-shadow: 0 4px 6px rgba(31, 42, 68, 0.1);
   z-index: 1;
 }
 
@@ -235,11 +232,11 @@
   border-radius: 16px;
   padding: 1.5rem;
   flex: 1;
-  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  box-shadow: 0 4px 6px rgba(31, 42, 68, 0.1);
 }
 
 .phase-label {
-  color: #667eea;
+  color: var(--primary);
   font-weight: 600;
   font-size: 0.9rem;
   text-transform: uppercase;
@@ -247,13 +244,13 @@
 }
 
 .phase-content h3 {
-  color: #2d3748;
+  color: var(--text);
   font-size: 1.5rem;
   margin: 0.5rem 0;
 }
 
 .phase-duration {
-  color: #718096;
+  color: var(--text-muted);
   font-size: 0.95rem;
   margin: 0.5rem 0 1rem 0;
 }
@@ -265,7 +262,7 @@
 }
 
 .activities li {
-  color: #4a5568;
+  color: var(--text-muted);
   padding: 0.5rem 0;
   padding-left: 1.5rem;
   position: relative;
@@ -275,7 +272,7 @@
   content: '→';
   position: absolute;
   left: 0;
-  color: #667eea;
+  color: var(--primary);
   font-weight: bold;
 }
 
@@ -285,7 +282,7 @@
 }
 
 .tips-section h2 {
-  color: white;
+  color: var(--text);
   font-size: 2rem;
   margin-bottom: 2rem;
   text-align: center;
@@ -303,12 +300,12 @@
   padding: 2rem;
   text-align: center;
   transition: all 0.3s ease;
-  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  box-shadow: 0 4px 6px rgba(31, 42, 68, 0.1);
 }
 
 .tip-card:hover {
   transform: translateY(-8px);
-  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.2);
+  box-shadow: 0 12px 24px rgba(31, 42, 68, 0.2);
 }
 
 .tip-icon {
@@ -318,13 +315,13 @@
 }
 
 .tip-card h3 {
-  color: #2d3748;
+  color: var(--text);
   font-size: 1.25rem;
   margin: 0.5rem 0;
 }
 
 .tip-card p {
-  color: #718096;
+  color: var(--text-muted);
   line-height: 1.6;
   margin: 0;
 }
@@ -335,7 +332,7 @@
 }
 
 .exam-info-section h2 {
-  color: white;
+  color: var(--text);
   font-size: 2rem;
   margin-bottom: 2rem;
   text-align: center;
@@ -352,17 +349,17 @@
   border-radius: 16px;
   padding: 2rem;
   text-align: center;
-  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  box-shadow: 0 4px 6px rgba(31, 42, 68, 0.1);
 }
 
 .info-card h3 {
-  color: #2d3748;
+  color: var(--text);
   font-size: 1.25rem;
   margin: 0 0 1rem 0;
 }
 
 .info-card p {
-  color: #718096;
+  color: var(--text-muted);
   line-height: 1.6;
   margin: 0;
 }
@@ -391,7 +388,7 @@
 
 .cta-button {
   background: white;
-  color: #667eea;
+  color: var(--primary);
   border: none;
   padding: 1rem 3rem;
   font-size: 1.1rem;
@@ -399,39 +396,23 @@
   border-radius: 12px;
   cursor: pointer;
   transition: all 0.3s ease;
-  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  box-shadow: 0 4px 6px rgba(31, 42, 68, 0.1);
 }
 
 .cta-button:hover {
   transform: translateY(-4px);
-  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+  box-shadow: 0 8px 16px rgba(31, 42, 68, 0.2);
 }
 
-/* JLPT Theme */
-.jlpt-theme {
-  background: linear-gradient(135deg, #e74c3c 0%, #c0392b 100%);
-}
 
-.jlpt-theme .score-badge,
-.jlpt-theme .phase-label,
-.jlpt-theme .activities li::before {
-  background: linear-gradient(135deg, #e74c3c, #c0392b);
-  color: white;
-}
 
-.jlpt-theme .stat-badge,
-.jlpt-theme .topic-tag {
-  background: #ffe5e5;
-  color: #e74c3c;
-}
 
-.jlpt-theme .phase-marker {
-  color: #e74c3c;
-}
 
-.jlpt-theme .cta-button {
-  color: #e74c3c;
-}
+
+
+
+
+
 
 /* Responsive Design */
 @media (max-width: 768px) {
@@ -459,9 +440,7 @@
   }
 
   .levels-grid,
-  .jlpt-grid {
-    grid-template-columns: 1fr;
-  }
+
 
   .path-timeline {
     padding-left: 1rem;

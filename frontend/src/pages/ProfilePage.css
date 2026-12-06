@@ -1,6 +1,6 @@
 .profile-page {
   min-height: 100vh;
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  background: var(--bg);
   padding: 40px 20px;
 }
 
@@ -18,7 +18,7 @@
 
 .back-button {
   padding: 10px 20px;
-  background: rgba(255, 255, 255, 0.2);
+  background: var(--primary);
   color: white;
   border: none;
   border-radius: 10px;
@@ -33,7 +33,7 @@
 }
 
 .profile-header h1 {
-  color: white;
+  color: var(--text);
   font-size: 2.5rem;
   margin: 0;
 }
@@ -48,12 +48,12 @@
   background: white;
   border-radius: 20px;
   padding: 32px;
-  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+  box-shadow: 0 10px 40px rgba(31, 42, 68, 0.2);
 }
 
 .profile-card h3 {
   margin: 0 0 24px 0;
-  color: #2d3748;
+  color: var(--text);
   font-size: 1.5rem;
 }
 
@@ -69,7 +69,7 @@
   height: 100px;
   border-radius: 50%;
   overflow: hidden;
-  border: 4px solid #667eea;
+  border: 4px solid var(--primary);
 }
 
 .user-avatar img {
@@ -81,7 +81,7 @@
 .avatar-placeholder {
   width: 100%;
   height: 100%;
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  background: linear-gradient(135deg, var(--primary) 0%, var(--primary-hover) 100%);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -92,13 +92,13 @@
 
 .user-details h2 {
   margin: 0 0 8px 0;
-  color: #2d3748;
+  color: var(--text);
   font-size: 1.8rem;
 }
 
 .user-email {
   margin: 0 0 12px 0;
-  color: #718096;
+  color: var(--text-muted);
   font-size: 1rem;
 }
 
@@ -127,14 +127,14 @@
 
 .form-group label {
   font-weight: 600;
-  color: #2d3748;
+  color: var(--text);
   font-size: 0.95rem;
 }
 
 .form-input,
 .form-select {
   padding: 14px 16px;
-  border: 2px solid #e2e8f0;
+  border: 2px solid var(--border);
   border-radius: 12px;
   font-size: 1rem;
   transition: all 0.3s ease;
@@ -144,8 +144,8 @@
 
 .form-input:focus,
 .form-select:focus {
-  border-color: #667eea;
-  box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(59, 111, 216, 0.1);
 }
 
 .form-select {
@@ -162,24 +162,24 @@
 .exam-button {
   flex: 1;
   padding: 16px;
-  border: 2px solid #e2e8f0;
+  border: 2px solid var(--border);
   border-radius: 12px;
   background: white;
   font-size: 1.1rem;
   font-weight: 600;
-  color: #4a5568;
+  color: var(--text-muted);
   cursor: pointer;
   transition: all 0.3s ease;
 }
 
 .exam-button:hover {
   border-color: #cbd5e0;
-  background: #f7fafc;
+  background: var(--bg);
 }
 
 .exam-button.active {
-  border-color: #667eea;
-  background: #667eea;
+  border-color: var(--primary);
+  background: var(--primary);
   color: white;
 }
 
@@ -192,30 +192,30 @@
 
 .level-button {
   padding: 12px 24px;
-  border: 2px solid #e2e8f0;
+  border: 2px solid var(--border);
   border-radius: 10px;
   background: white;
   font-size: 1rem;
   font-weight: 600;
-  color: #4a5568;
+  color: var(--text-muted);
   cursor: pointer;
   transition: all 0.3s ease;
 }
 
 .level-button:hover {
   border-color: #cbd5e0;
-  background: #f7fafc;
+  background: var(--bg);
 }
 
 .level-button.active {
-  border-color: #667eea;
-  background: #667eea;
+  border-color: var(--primary);
+  background: var(--primary);
   color: white;
 }
 
 .btn-submit {
   padding: 16px;
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  background: linear-gradient(135deg, var(--primary) 0%, var(--primary-hover) 100%);
   color: white;
   border: none;
   border-radius: 12px;
@@ -228,7 +228,7 @@
 
 .btn-submit:hover {
   transform: translateY(-2px);
-  box-shadow: 0 8px 20px rgba(102, 126, 234, 0.4);
+  box-shadow: 0 8px 20px rgba(59, 111, 216, 0.4);
 }
 
 .btn-submit:disabled {
@@ -249,7 +249,7 @@
   align-items: center;
   gap: 16px;
   padding: 20px;
-  background: #f7fafc;
+  background: var(--bg);
   border-radius: 12px;
 }
 
@@ -265,12 +265,12 @@
 .stat-value {
   font-size: 2rem;
   font-weight: 700;
-  color: #2d3748;
+  color: var(--text);
 }
 
 .stat-label {
   font-size: 0.9rem;
-  color: #718096;
+  color: var(--text-muted);
 }
 
 .error-message {

@@ -4,12 +4,12 @@
   background: white;
   padding: 2rem;
   border-radius: 15px;
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+  box-shadow: 0 10px 30px rgba(31, 42, 68, 0.1);
 }
 
 .add-vocabulary-container h2 {
   text-align: center;
-  color: #2c3e50;
+  color: var(--text);
   margin-bottom: 2rem;
 }
 
@@ -27,7 +27,7 @@
 
 .form-group label {
   font-weight: 600;
-  color: #2c3e50;
+  color: var(--text);
 }
 
 .form-group input,
@@ -44,7 +44,7 @@
 .form-group textarea:focus,
 .form-group select:focus {
   outline: none;
-  border-color: #667eea;
+  border-color: var(--primary);
 }
 
 .image-preview {
@@ -88,12 +88,12 @@
 }
 
 .submit-btn {
-  background: #667eea;
+  background: var(--primary);
   color: white;
 }
 
 .submit-btn:hover {
-  background: #764ba2;
+  background: var(--primary-hover);
   transform: translateY(-2px);
-  box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+  box-shadow: 0 5px 15px rgba(59, 111, 216, 0.4);
 }

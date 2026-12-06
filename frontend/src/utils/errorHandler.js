@@ -68,15 +68,10 @@ export const handleApiError = (error, context = '') => {
 export const checkConfiguration = () => {
   const errors = [];
 
-  // Check Google Client ID
+  // Google Client ID là tùy chọn: nếu thiếu, chỉ ẩn nút đăng nhập Google, không chặn ứng dụng.
   const clientId = import.meta.env.VITE_GOOGLE_CLIENT_ID;
   if (!clientId || clientId.includes('YOUR_GOOGLE_CLIENT_ID')) {
-    errors.push({
-      type: 'CONFIG_ERROR',
-      message: 'Google Client ID not configured',
-      solution: 'Update VITE_GOOGLE_CLIENT_ID in .env file',
-      file: 'client/.env'
-    });
+    console.warn('Google Client ID chưa cấu hình (VITE_GOOGLE_CLIENT_ID trong .env) - đăng nhập Google bị tắt.');
   }
 
   // Check API URL
