@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react'
 import api from '../utils/api'
+import { ieltsFlashcards } from '../data/ieltsFlashcards'
 import VocabularyFilterBar from '../components/VocabularyFilterBar'
 import './IELTSVocabularyPage.css'
 
@@ -30,8 +31,16 @@ function IELTSVocabularyPage({ onBack, level = 'beginner' }) {
       setVocabularies(res.data || [])
       setError(null)
     } catch (err) {
-      console.error('Fetch vocabularies failed:', err)
-      setError(err.message || 'Không thể tải từ vựng')
+      console.warn('Fetch vocabularies failed, falling back to local IELTS dataset:', err)
+      const q = (filter.search || '').trim().toLowerCase()
+      const local = (ieltsFlashcards.academic || []).filter((item) => {
+        if (filter.level && item.level !== filter.level) return false
+        if (filter.topic && item.category !== filter.topic) return false
+        if (q && !item.word.toLowerCase().includes(q) && !item.meaning.toLowerCase().includes(q)) return false
+        return true
+      })
+      setVocabularies(local)
+      setError(null)
     } finally {
       setLoading(false)
     }

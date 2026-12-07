@@ -36,9 +36,11 @@ function VocabularyList({ vocabularies, onDelete, onRefresh }) {
           }
           return (
             <div key={vocab.id} className="vocabulary-item">
-              <div className="vocab-image">
-                <img src={imgSrc} alt={vocab.word} />
-              </div>
+              {imgSrc && (
+                <div className="vocab-image">
+                  <img src={imgSrc} alt={vocab.word} />
+                </div>
+              )}
               <div className="vocab-info">
                 <h3>{vocab.word}</h3>
                 <p className="vocab-translation">{vocab.meaning}</p>

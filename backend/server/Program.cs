@@ -123,7 +123,7 @@ using (var scope = app.Services.CreateScope())
 
         await ArenaSeeder.SeedAsync(db, app.Environment.ContentRootPath);
 
-        // Seed dữ liệu flashcards IELTS/JLPT vào PostgreSQL (idempotent)
+        // Seed dữ liệu flashcards IELTS vào PostgreSQL (idempotent)
         DbSeeder.SeedVocabularies(db, logger);
 
         // Seed ảnh mẫu vào vocabulary_images (idempotent)

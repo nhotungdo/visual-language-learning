@@ -1,7 +1,10 @@
-import './game/game.css'
-import './game/characters.css'
-import './game/backend.css'
-import './game/arena-light.css'
-import App from './game/App.tsx'
+import { GameBackendProvider } from './game/BackendContext'
+import ArenaExperience from './game/ArenaExperience'
 
-export default App
+export default function ArenaRoute({ onFullscreenChange, userName }) {
+  return (
+    <GameBackendProvider>
+      <ArenaExperience onFullscreenChange={onFullscreenChange} userName={userName} />
+    </GameBackendProvider>
+  )
+}

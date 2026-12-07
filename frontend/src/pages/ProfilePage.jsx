@@ -27,8 +27,8 @@ function ProfilePage({ user, onUpdateUser, onBack }) {
         api.getExams()
       ])
       if (langsRes?.ok && examsRes?.ok) {
-        setLanguages(langsRes.data)
-        setExams(examsRes.data)
+        setLanguages((langsRes.data || []).filter((l) => l.code?.toUpperCase() === 'EN'))
+        setExams((examsRes.data || []).filter((e) => e.code?.toUpperCase() === 'IELTS'))
       }
     } catch (err) {
       console.error('Error fetching reference data:', err)

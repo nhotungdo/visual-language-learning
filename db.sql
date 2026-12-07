@@ -47,13 +47,13 @@ CREATE TABLE languages (
 );
 CREATE TABLE exams (
     id SERIAL PRIMARY KEY,
-    code VARCHAR(20) UNIQUE NOT NULL, -- IELTS, JLPT
+    code VARCHAR(20) UNIQUE NOT NULL, -- IELTS
     name VARCHAR(50)
 );
 CREATE TABLE levels (
     id SERIAL PRIMARY KEY,
     exam_id INT REFERENCES exams(id),
-    code VARCHAR(20), -- IELTS 6.5 / N5 / N4
+    code VARCHAR(20), -- IELTS 6.5 / beginner / intermediate / advanced / expert
     description TEXT
 );
 CREATE TABLE topics (

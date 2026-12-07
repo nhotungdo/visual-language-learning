@@ -1,28 +1,40 @@
-/* Design tokens – "Calm Focus" light study theme */
+/* Design tokens – Warm Paper Editorial Study Theme (LEXICON) */
 :root {
-  --bg: #f6f8fb;
-  --surface: #ffffff;
-  --surface-alt: #eef2f9;
-  --border: #dde3ee;
-  --text: #1f2a44;
-  --text-muted: #5b6784;
+  --bg: #f7f3eb;
+  --surface: #fffdf9;
+  --surface-alt: #f1ebe0;
+  --border: #d8cfc0;
+  --border-ink: #1c1917;
 
-  --primary: #3b6fd8;
-  --primary-hover: #2f5ec0;
-  --primary-soft: #e4ecfb;
-  --accent-ielts: #2e9c8f;
+  --text: #1c1917;
+  --text-muted: #57534e;
 
-  --success: #2f9e6b;
-  --success-soft: #e3f5ec;
-  --danger: #d64545;
-  --danger-soft: #fdeaea;
-  --warning: #e0a030;
-  --warning-soft: #fff4db;
+  --primary: #b91c1c;
+  --primary-hover: #991b1b;
+  --primary-soft: #fdf0ee;
 
-  --radius: 12px;
-  --radius-sm: 8px;
-  --shadow-sm: 0 1px 3px rgba(31, 42, 68, 0.08);
-  --shadow-md: 0 4px 14px rgba(31, 42, 68, 0.1);
+  --ink-btn: #1c1917;
+  --ink-btn-hover: #332e2a;
 
-  --font-ui: 'Inter', 'Be Vietnam Pro', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --accent-ielts: #0f766e;
+  --accent-gold: #d97706;
+  --accent-gold-soft: #fef3c7;
+
+  --success: #15803d;
+  --success-soft: #dcfce7;
+  --danger: #dc2626;
+  --danger-soft: #fee2e2;
+  --warning: #d97706;
+  --warning-soft: #fef3c7;
+
+  --radius: 10px;
+  --radius-sm: 6px;
+  --shadow-sm: 0 2px 0 rgba(28, 25, 23, 0.08);
+  --shadow-ink: 2px 2px 0 #1c1917;
+  --shadow-md: 0 6px 20px rgba(28, 25, 23, 0.08);
+
+  --sidebar-w: 76px;
+  --topbar-h: 56px;
+
+  --font-ui: 'Be Vietnam Pro', 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
 }

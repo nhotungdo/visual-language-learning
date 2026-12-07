@@ -1,190 +1,190 @@
+import { ArrowRight, BookMarked, BookOpen, ClipboardCheck, Layers, Sparkles, Swords } from 'lucide-react'
+import { ChibiSprite } from '../game/ChibiSprites'
 import './HomePage.css'
 
-const features = [
+const IELTS_COURSES = [
   {
-    icon: '🗺️',
-    title: 'Lộ trình IELTS',
-    desc: 'Học theo từng band điểm với mục tiêu rõ ràng, từ cơ bản đến nâng cao.',
-    action: 'ielts-roadmap',
-    cta: 'Xem lộ trình',
+    id: 'beginner',
+    deckId: 'ielts-foundation',
+    tag: 'BAND 3.5 – 4.5',
+    title: 'IELTS Cấp 1',
+    subtitle: 'Nền tảng & Đời sống',
+    words: '150 từ vựng · 40 mẫu câu',
+    tone: 'crimson',
   },
   {
-    icon: '🖼️',
-    title: 'Từ vựng bằng hình ảnh',
-    desc: 'Mỗi từ đi kèm hình ảnh, phiên âm và phát âm giúp bạn nhớ lâu hơn.',
-    action: 'ielts-vocabulary',
-    params: { level: 'beginner' },
-    cta: 'Học từ vựng',
+    id: 'intermediate',
+    deckId: 'ielts-education',
+    tag: 'BAND 5.0 – 5.5',
+    title: 'IELTS Cấp 2',
+    subtitle: 'Giáo dục & Học thuật',
+    words: '220 từ vựng · 65 mẫu câu',
+    tone: 'crimson',
   },
   {
-    icon: '📝',
-    title: 'Bài tập ôn thi',
-    desc: 'Luyện câu hỏi trắc nghiệm, xem đáp án và theo dõi tiến độ của bạn.',
-    action: 'ielts-exercise',
-    cta: 'Làm bài tập',
+    id: 'intermediate',
+    deckId: 'ielts-technology',
+    tag: 'BAND 6.0 – 6.5',
+    title: 'IELTS Cấp 3',
+    subtitle: 'Công nghệ & Đổi mới',
+    words: '280 từ vựng · 80 mẫu câu',
+    tone: 'crimson',
   },
   {
-    icon: '⚔️',
-    title: 'Đấu trường từ vựng',
-    desc: 'Biến việc ôn từ thành các trận đấu 1v1 vui và có động lực.',
-    action: 'arena',
-    cta: 'Vào đấu trường',
+    id: 'advanced',
+    deckId: 'ielts-environment',
+    tag: 'BAND 6.5 – 7.0',
+    title: 'IELTS Cấp 4',
+    subtitle: 'Môi trường & Xã hội',
+    words: '320 từ vựng · 90 mẫu câu',
+    tone: 'crimson-deep',
+  },
+  {
+    id: 'advanced',
+    deckId: 'ielts-business',
+    tag: 'BAND 7.0 – 7.5',
+    title: 'IELTS Cấp 5',
+    subtitle: 'Kinh tế & Sức khỏe',
+    words: '360 từ vựng · 110 mẫu câu',
+    tone: 'crimson-deep',
+  },
+  {
+    id: 'advanced',
+    deckId: 'ielts-all',
+    tag: 'BAND 8.0+',
+    title: 'IELTS Cấp 6',
+    subtitle: 'Tổng hợp Học thuật',
+    words: '500+ từ vựng · Chuyên sâu',
+    tone: 'crimson-deep',
   },
 ]
 
-const steps = [
-  { n: '1', title: 'Chọn mục tiêu', desc: 'Chọn band điểm IELTS bạn muốn chinh phục.' },
-  { n: '2', title: 'Học từ qua hình ảnh', desc: 'Dùng flashcard và danh sách từ theo chủ đề.' },
-  { n: '3', title: 'Luyện tập & ôn lại', desc: 'Làm bài tập, thi đấu và xem lại các từ còn yếu.' },
-]
+function HomePage({ user, onNavigate }) {
+  const displayName = user?.fullName?.split(' ')[0] || 'bạn'
 
-function HomePage({ onGetStarted, user, onLogout, onNavigate }) {
   return (
-    <div className="landing">
-      {/* Navigation */}
-      <header className="landing-nav">
-        <div className="landing-nav-inner">
-          <div className="landing-logo">📚 LEXICON</div>
-
-          <nav className="landing-links">
-            <button onClick={() => onNavigate('ielts-roadmap')}>IELTS</button>
-            <button onClick={() => onNavigate('ielts-vocabulary', { level: 'beginner' })}>Từ vựng</button>
-            <button onClick={() => onNavigate('ielts-exercise')}>Bài tập</button>
-            <button onClick={() => onNavigate('arena')}>Đấu trường</button>
-            {user && <button onClick={() => onNavigate('flashcard')}>Flashcards</button>}
-          </nav>
-
-          <div className="landing-auth">
-            {user ? (
-              <>
-                <button className="landing-profile" onClick={() => onNavigate('profile')}>
-                  {user.avatarUrl ? (
-                    <img src={user.avatarUrl} alt={user.fullName} className="landing-avatar" />
-                  ) : (
-                    <span className="landing-avatar landing-avatar-placeholder">
-                      {user.fullName?.charAt(0) || user.email?.charAt(0) || '?'}
-                    </span>
-                  )}
-                  <span className="landing-username">{user.fullName || user.email}</span>
-                </button>
-                <button className="btn btn-outline" onClick={onLogout}>Đăng xuất</button>
-              </>
-            ) : (
-              <button className="btn" onClick={onGetStarted}>Đăng nhập</button>
-            )}
-          </div>
-        </div>
-      </header>
-
-      {/* Hero */}
-      <section className="landing-hero">
-        <div className="landing-container landing-hero-grid">
-          <div className="landing-hero-text">
-            <span className="badge">Học tập & ôn thi IELTS</span>
-            <h1>
-              Học từ vựng qua hình ảnh,
-              <span className="landing-accent"> nhớ lâu hơn</span>
-            </h1>
-            <p>
-              Flashcard hình ảnh, bài tập ôn thi và đấu trường từ vựng — mọi thứ bạn cần
-              để tăng band điểm trong một nơi, với giao diện sáng và dễ tập trung.
-            </p>
-            <div className="landing-cta">
-              <button className="btn landing-btn-lg" onClick={user ? () => onNavigate('flashcard') : onGetStarted}>
-                {user ? 'Tiếp tục học' : 'Bắt đầu ngay'}
-              </button>
-              <button className="btn btn-outline landing-btn-lg" onClick={() => onNavigate('ielts-roadmap')}>
-                Xem lộ trình
-              </button>
-            </div>
-            <ul className="landing-stats">
-              <li><strong>IELTS</strong><span>Lộ trình & bài tập</span></li>
-              <li><strong>Flashcard</strong><span>Từ vựng hình ảnh</span></li>
-              <li><strong>1v1</strong><span>Đấu trường từ vựng</span></li>
-            </ul>
-          </div>
-
-          <div className="landing-demo">
-            <div className="card landing-demo-card">
-              <img
-                src="https://images.unsplash.com/photo-1481627834876-b7833e8f5570?w=600&h=380&fit=crop"
-                alt="Thư viện với nhiều sách"
-                className="landing-demo-image"
-              />
-              <div className="landing-demo-body">
-                <div className="landing-demo-word">
-                  <span>Library</span>
-                  <small>/ˈlaɪbreri/</small>
-                </div>
-                <div className="landing-demo-meaning">Thư viện</div>
-                <p>“I go to the library every weekend.”</p>
-              </div>
-            </div>
-          </div>
+    <div className="dash">
+      {/* Greeting Section (mirrors 00:00 top greeting) */}
+      <section className="dash-greeting">
+        <h1>Chào {displayName} 👋</h1>
+        <p>
+          Luyện từ vựng tiếng Anh & ôn thi IELTS mỗi ngày qua flashcard hình ảnh, bài tập tình huống
+          và chế độ <strong>Đấu trí 1-1</strong> trực quan.
+        </p>
+        <div className="dash-quick-actions">
+          <button
+            className="btn"
+            onClick={() => onNavigate(user ? 'flashcard' : 'ielts-vocabulary', { level: 'beginner' })}
+          >
+            <Layers size={16} />
+            <span>{user ? 'Ôn tập Flashcard' : 'Học từ vựng ngay'}</span>
+          </button>
+          <button className="btn btn-outline" onClick={() => onNavigate('grammar')}>
+            <BookMarked size={16} />
+            <span>Ngữ pháp A–Z</span>
+          </button>
+          <button className="btn btn-outline" onClick={() => onNavigate('ielts-exercise')}>
+            <ClipboardCheck size={16} />
+            <span>Làm bài tập IELTS</span>
+          </button>
+          <button className="btn btn-outline" onClick={() => onNavigate('ielts-roadmap')}>
+            <BookOpen size={16} />
+            <span>Xem lộ trình</span>
+          </button>
         </div>
       </section>
 
-      {/* Features */}
-      <section className="landing-section">
-        <div className="landing-container">
-          <h2 className="landing-title">Mọi thứ bạn cần để ôn thi</h2>
-          <p className="landing-subtitle">Chọn một mục để bắt đầu ngay hôm nay.</p>
-          <div className="landing-features">
-            {features.map((f) => (
-              <div key={f.title} className="card landing-feature">
-                <div className="landing-feature-icon">{f.icon}</div>
-                <h3>{f.title}</h3>
-                <p>{f.desc}</p>
-                <button className="landing-link" onClick={() => onNavigate(f.action, f.params)}>
-                  {f.cta} →
-                </button>
-              </div>
-            ))}
+      {/* Featured 1v1 Battle Arena Promo Banner (mirrors 00:00 chibi VS banner) */}
+      <section className="dash-arena-banner">
+        <div className="dash-arena-art" aria-hidden="true">
+          <div className="dash-arena-chibi left">
+            <ChibiSprite id="knight" pose="idle" size={88} />
+          </div>
+          <span className="dash-arena-vs">VS</span>
+          <div className="dash-arena-chibi right">
+            <ChibiSprite id="mage" pose="idle" flip size={88} />
           </div>
         </div>
-      </section>
 
-      {/* How it works */}
-      <section className="landing-section landing-section-alt">
-        <div className="landing-container">
-          <h2 className="landing-title">Học như thế nào?</h2>
-          <div className="landing-steps">
-            {steps.map((s) => (
-              <div key={s.n} className="landing-step">
-                <span className="landing-step-n">{s.n}</span>
-                <h3>{s.title}</h3>
-                <p>{s.desc}</p>
-              </div>
-            ))}
+        <div className="dash-arena-copy">
+          <div className="dash-arena-title-row">
+            <span className="dash-badge-new">
+              <Sparkles size={12} /> MỚI
+            </span>
+            <h2>Đấu trí — đối kháng từ vựng 1-1</h2>
           </div>
+          <p>
+            Chọn trong 14 nhân vật chiến binh (Kỵ sĩ, Cung thủ, Thánh kỵ sĩ, Băng pháp sư, Hỏa sư, Xạ thủ...). Trả lời đúng thật nhanh để tung đòn và leo bảng xếp hạng!
+          </p>
         </div>
+
+        <button className="dash-arena-cta" onClick={() => onNavigate('arena')}>
+          <Swords size={16} />
+          <span>Vào đấu ngay</span>
+          <ArrowRight size={16} />
+        </button>
       </section>
 
-      {/* CTA */}
-      {!user && (
-        <section className="landing-section">
-          <div className="landing-container">
-            <div className="landing-cta-box">
-              <h2>Sẵn sàng chinh phục IELTS?</h2>
-              <p>Tạo tài khoản để lưu tiến độ và đồng bộ trên mọi thiết bị.</p>
-              <button className="btn landing-btn-lg landing-btn-light" onClick={onGetStarted}>
-                Bắt đầu ngay
-              </button>
-            </div>
-          </div>
-        </section>
-      )}
-
-      {/* Footer */}
-      <footer className="landing-footer">
-        <div className="landing-container landing-footer-inner">
+      {/* IELTS Course / Level Cards Grid (mirrors 00:00 HSK 1-6 crimson textured cards) */}
+      <section className="dash-courses">
+        <div className="dash-section-head">
           <div>
-            <strong>📚 LEXICON</strong>
-            <p>Học ngôn ngữ thông minh hơn với hình ảnh.</p>
+            <span className="dash-kicker">CHƯƠNG TRÌNH IELTS</span>
+            <h2>Chọn cấp độ học của bạn</h2>
           </div>
-          <p>© 2026 LEXICON</p>
+          <button className="dash-text-link" onClick={() => onNavigate('ielts-roadmap')}>
+            Xem lộ trình chi tiết →
+          </button>
         </div>
-      </footer>
+
+        <div className="dash-course-grid">
+          {IELTS_COURSES.map((course) => (
+            <button
+              key={course.title}
+              className={`course-tile ${course.tone}`}
+              onClick={() => onNavigate('ielts-vocabulary', { level: course.id })}
+            >
+              <span className="course-tile-tag">{course.tag}</span>
+              <strong className="course-tile-title">{course.title}</strong>
+              <span className="course-tile-sub">{course.subtitle}</span>
+              <span className="course-tile-meta">{course.words}</span>
+            </button>
+          ))}
+        </div>
+      </section>
+
+      {/* Bottom Study Modes Strip */}
+      <section className="dash-modes">
+        <div className="dash-mode-card card" onClick={() => onNavigate('arena')}>
+          <div className="dash-mode-icon crimson">
+            <Swords size={20} />
+          </div>
+          <div>
+            <h3>Đấu trí 4 dạng câu hỏi</h3>
+            <p>Từ → Nghĩa, Nghĩa → Từ, Phiên âm IPA và Điền từ vào câu với hoạt ảnh chiến đấu 2D.</p>
+          </div>
+        </div>
+
+        <div className="dash-mode-card card" onClick={() => onNavigate('ielts-vocabulary', { level: 'beginner' })}>
+          <div className="dash-mode-icon gold">
+            <BookOpen size={20} />
+          </div>
+          <div>
+            <h3>Từ vựng có hình ảnh & phát âm</h3>
+            <p>Lọc theo trình độ, chủ đề và nghe phát âm tiếng Anh chuẩn cho từng từ vựng.</p>
+          </div>
+        </div>
+
+        <div className="dash-mode-card card" onClick={() => onNavigate('ielts-exercise')}>
+          <div className="dash-mode-icon teal">
+            <ClipboardCheck size={20} />
+          </div>
+          <div>
+            <h3>Bài tập kiểm tra trình độ</h3>
+            <p>Thực hành câu hỏi trắc nghiệm theo band điểm và xem giải thích chi tiết ngay lập tức.</p>
+          </div>
+        </div>
+      </section>
     </div>
   )
 }

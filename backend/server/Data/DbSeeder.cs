@@ -77,9 +77,9 @@ public static class DbSeeder
         // (word, languageId, imageUrl)
         var sampleImages = new (string Word, int LanguageId, string Url)[]
         {
-            ("本", 2, "https://images.unsplash.com/photo-1495446815901-a7297e633e8d?w=600&h=400&fit=crop"),      // book
-            ("図書館", 2, "https://images.unsplash.com/photo-1481627834876-b7833e8f5570?w=600&h=400&fit=crop"),  // library
-            ("読む", 2, "https://images.unsplash.com/photo-1434030216411-0b793f4b4173?w=600&h=400&fit=crop"),    // read/study
+            ("curriculum", 1, "https://images.unsplash.com/photo-1495446815901-a7297e633e8d?w=600&h=400&fit=crop"),
+            ("lecture", 1, "https://images.unsplash.com/photo-1481627834876-b7833e8f5570?w=600&h=400&fit=crop"),
+            ("assignment", 1, "https://images.unsplash.com/photo-1434030216411-0b793f4b4173?w=600&h=400&fit=crop"),
         };
 
         var added = 0;

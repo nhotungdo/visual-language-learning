@@ -4,7 +4,7 @@ import './VocabularyFilterBar.css'
 
 /**
  * Bộ filter dùng chung cho các trang từ vựng:
- *  - Pills ngôn ngữ: Tất cả / English (EN) / Japanese (JP)
+ *  - Pills ngôn ngữ: Tất cả / English (EN)
  *  - Pills trình độ: Tất cả + các Level (IELTS: beginner..expert) theo exam tương ứng
  *  - Pills chủ đề:   Tất cả + các topic từ /api/vocabularies/topics (kèm số từ)
  *  - Ô tìm kiếm:     gửi lên ?search=
@@ -29,8 +29,8 @@ function VocabularyFilterBar({ value, onChange, fixedLanguage }) {
       try {
         const [langsRes, examsRes] = await Promise.all([api.getLanguages(), api.getExams()])
         if (cancelled) return
-        setLanguages(langsRes?.data || [])
-        setExams(examsRes?.data || [])
+        setLanguages((langsRes?.data || []).filter((l) => l.code?.toUpperCase() === 'EN'))
+        setExams((examsRes?.data || []).filter((e) => e.code?.toUpperCase() === 'IELTS'))
       } catch (err) {
         console.error('VocabularyFilterBar: load languages/exams failed', err)
       }

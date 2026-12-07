@@ -1,0 +1,147 @@
+// Phần 8 (Tầm quan trọng) & Phần 9 (Lộ trình học ngữ pháp 5 Level)
+export const GRAMMAR_IMPORTANCE = {
+  id: 'importance',
+  number: '8',
+  title: 'Tầm quan trọng của ngữ pháp tiếng Anh cơ bản',
+  intro:
+    'Nếu từ vựng là những viên gạch thì ngữ pháp chính là khung sườn và xi-măng giữ cho ngôi nhà ngôn ngữ vững chắc. Nắm chắc ngữ pháp cơ bản giúp bạn bứt phá đồng thời cả 4 kỹ năng.',
+  pillars: [
+    {
+      skill: 'Reading (Đọc hiểu)',
+      title: 'Giải mã câu dài nhanh gấp đôi',
+      desc: 'Nhận diện ngay mệnh đề chính, mệnh đề quan hệ và liên từ để nắm ý cốt lõi thay vì dịch từng từ rời rạc.',
+    },
+    {
+      skill: 'Writing (Viết học thuật)',
+      title: 'Tránh lỗi mất điểm oan & tăng band IELTS',
+      desc: 'Tiêu chí Grammatical Range & Accuracy chiếm 25% điểm IELTS Writing; dùng đúng thì, bị động và câu phức giúp bài viết thuyết phục.',
+    },
+    {
+      skill: 'Speaking (Nói tự tin)',
+      title: 'Diễn đạt rõ ràng, không ngại sai',
+      desc: 'Tự động hóa 12 thì và các cấu trúc thông dụng giúp bạn nói trôi chảy hơn mà không bị khựng lại suy nghĩ cách chia động từ.',
+    },
+    {
+      skill: 'Listening (Nghe hiểu)',
+      title: 'Bắt trọn sắc thái & mốc thời gian',
+      desc: 'Phân biệt nhanh việc đã xảy ra, đang diễn ra hay chỉ là giả định ("would have") để chọn đáp án nghe chính xác.',
+    },
+  ],
+}
+
+export const GRAMMAR_ROADMAP = {
+  id: 'roadmap',
+  number: '9',
+  title: 'Lộ trình học ngữ pháp tiếng Anh hiệu quả (5 Level)',
+  subtitle:
+    'Đi từ nền tảng đến nâng cao theo 5 chặng rõ ràng. Bấm vào từng chủ điểm để mở bài học tương ứng và đánh dấu "Đã nắm vững" để theo dõi tiến độ.',
+  levels: [
+    {
+      level: 1,
+      code: '9.1',
+      title: 'Level 1: Từ loại và cấu trúc câu',
+      duration: 'Tuần 1 – 2',
+      goal: 'Xây móng: nhận biết chính xác 9 từ loại, ghép được 5 mẫu câu cơ bản và đặt câu hỏi đơn giản.',
+      sectionId: 'parts-of-speech',
+      lessonIds: [
+        'pronouns',
+        'nouns',
+        'adjectives',
+        'verbs',
+        'adverbs',
+        'articles',
+        'prepositions',
+        'basic-patterns',
+        'wh-words',
+        'yes-no-questions',
+      ],
+      tips: [
+        'Mỗi ngày học 1–2 loại từ và tự đặt 3 câu ngắn liên quan đến cuộc sống của bạn.',
+        'Luôn phân tích S – V – O khi đọc bất kỳ câu tiếng Anh mẫu nào.',
+      ],
+    },
+    {
+      level: 2,
+      code: '9.2',
+      title: 'Level 2: Hiện tại đơn, Quá khứ đơn và Tương lai đơn',
+      duration: 'Tuần 3 – 4',
+      goal: 'Làm chủ 3 mốc thời gian cốt lõi chiếm hơn 70% giao tiếp tiếng Anh hằng ngày.',
+      sectionId: 'tenses',
+      lessonIds: ['present-simple', 'past-simple', 'future-simple', 'wh-questions', 'choice-questions'],
+      tips: [
+        'Luyện kể 1 ngày của bạn ở 3 thì: thói quen (HTĐ), hôm qua làm gì (QKĐ), ngày mai dự định gì (TLĐ).',
+        'Học thuộc dần bảng 50 động từ bất quy tắc thông dụng nhất.',
+      ],
+    },
+    {
+      level: 3,
+      code: '9.3',
+      title: 'Level 3: Các thì còn lại và Modal Verbs',
+      duration: 'Tuần 5 – 7',
+      goal: 'Hoàn thiện trọn bộ 12 thì, phân biệt rõ Quá khứ đơn vs Hiện tại hoàn thành, và dùng nhuần nhuyễn động từ khuyết thiếu, lượng từ, liên từ.',
+      sectionId: 'tenses',
+      lessonIds: [
+        'present-continuous',
+        'present-perfect',
+        'present-perfect-continuous',
+        'past-continuous',
+        'past-perfect',
+        'past-perfect-continuous',
+        'future-continuous',
+        'future-perfect',
+        'future-perfect-continuous',
+        'quantifiers',
+        'conjunctions',
+      ],
+      tips: [
+        'Vẽ trục thời gian (timeline) để phân biệt các thì tiếp diễn và hoàn thành thay vì học vẹt công thức.',
+        'Làm ngay bài tập chia động từ trong ngoặc (Mục 7.1) sau mỗi cụm 4 thì.',
+      ],
+    },
+    {
+      level: 4,
+      code: '9.4',
+      title: 'Level 4: Câu bị động, Câu so sánh và Câu điều kiện',
+      duration: 'Tuần 8 – 10',
+      goal: 'Nâng cấp khả năng paraphrase, viết lại câu không đổi nghĩa — trọng tâm của đề thi IELTS & THPT.',
+      sectionId: 'sentence-structures',
+      lessonIds: [
+        'comparisons',
+        'conditionals',
+        'wish-sentences',
+        'passive-voice',
+        'imperatives',
+        'tag-questions',
+        'ving-tov',
+        'habit-structures',
+      ],
+      tips: [
+        'Tập chuyển đổi qua lại giữa câu chủ động ↔ bị động và điều kiện ↔ unless.',
+        'Thực hành bài tập Viết lại câu (Mục 7.2) để ghi nhớ phản xạ paraphrase.',
+      ],
+    },
+    {
+      level: 5,
+      code: '9.5',
+      title: 'Level 5: Mệnh đề và các cấu trúc nâng cao',
+      duration: 'Tuần 11 – 12+',
+      goal: 'Viết câu phức học thuật chuẩn xác với mệnh đề quan hệ rút gọn, câu gián tiếp, giả định, hòa hợp S–V và đảo ngữ.',
+      sectionId: 'sentence-structures',
+      lessonIds: [
+        'subjunctive',
+        'reported-speech',
+        'relative-clauses',
+        'noun-adverb-clauses',
+        'subject-verb-agreement',
+        'preference-suggestion',
+        'condition-structures',
+        'purpose-result',
+        'advanced-structures',
+      ],
+      tips: [
+        'Ôn kỹ Bảng cấu trúc dễ nhầm lẫn (Mục 5.7) trước mỗi kỳ thi.',
+        'Áp dụng thử 1 cấu trúc câu chẻ hoặc đảo ngữ vào đoạn văn ngắn 100 chữ mỗi tuần.',
+      ],
+    },
+  ],
+}

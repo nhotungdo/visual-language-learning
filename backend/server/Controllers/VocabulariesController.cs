@@ -18,11 +18,10 @@ public class VocabulariesController : ControllerBase
         _context = context;
     }
 
-    // GET: api/Vocabularies?level=n5&topic=verbs&language=jp&search=an
-    // Ví dụ: ?language=ie&level=beginner&topic=education
-    //  - language: mã language (EN/JP, không phân biệt hoa thường) 
-    //  - level   : mã Level (N5, beginner, "6.0", ...)
-    //  - topic   : category (education, verbs, food, ...) hoặc id của Topic
+    // GET: api/Vocabularies?level=beginner&topic=education&language=en&search=cur
+    //  - language: mã language (EN, không phân biệt hoa thường)
+    //  - level   : mã Level (beginner, intermediate, advanced, expert, "6.0", ...)
+    //  - topic   : category (education, technology, ...) hoặc id của Topic
     //  - search  : tìm trong Word / Reading / Meaning
     // Trả về DTO phẳng (tránh cycle khi serialize navigation Property Language <-> Vocabularies)
     [HttpGet]
@@ -36,6 +35,7 @@ public class VocabulariesController : ControllerBase
             .Include(v => v.VocabularyImages)
             .Include(v => v.Level)
             .Include(v => v.Language)
+            .Where(v => v.Language == null || v.Language.Code == "EN")
             .AsQueryable();
 
         if (!string.IsNullOrWhiteSpace(language))
@@ -106,12 +106,14 @@ public class VocabulariesController : ControllerBase
             .ToListAsync();
     }
 
-    // GET: api/Vocabularies/topics?language=jp
+    // GET: api/Vocabularies/topics?language=en
     // Liệt kê các category (chủ đề) hiện có và số từ vựng mỗi chủ đề, để UI dựng bộ lọc
     [HttpGet("topics")]
     public async Task<ActionResult<object>> GetTopics([FromQuery] string? language)
     {
-        var query = _context.Vocabularies.AsQueryable();
+        var query = _context.Vocabularies
+            .Where(v => v.Language == null || v.Language.Code == "EN")
+            .AsQueryable();
 
         if (!string.IsNullOrWhiteSpace(language))
         {

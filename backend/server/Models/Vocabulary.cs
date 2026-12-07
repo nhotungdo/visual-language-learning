@@ -8,7 +8,7 @@ public class Vocabulary
     public string? Word { get; set; }
     public string? Pronunciation { get; set; }
 
-    // Reading kana (JLPT) — phương âm "reading" từ dữ liệu flashcards
+    // Phiên âm phụ / cách đọc bổ sung (nếu có)
     public string? Reading { get; set; }
 
     public string? Meaning { get; set; }

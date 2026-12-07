@@ -51,15 +51,13 @@ public class AppDbContext : DbContext
 
         // Enum conversions if needed, relationships etc here
         
-        // Seed basic data
+        // Seed basic data (English / IELTS only)
         modelBuilder.Entity<Language>().HasData(
-            new Language { Id = 1, Code = "EN", Name = "English" },
-            new Language { Id = 2, Code = "JP", Name = "Japanese" }
+            new Language { Id = 1, Code = "EN", Name = "English" }
         );
 
         modelBuilder.Entity<Exam>().HasData(
-            new Exam { Id = 1, Code = "IELTS", Name = "IELTS" },
-            new Exam { Id = 2, Code = "JLPT", Name = "JLPT" }
+            new Exam { Id = 1, Code = "IELTS", Name = "IELTS" }
         );
 
         modelBuilder.Entity<Level>().HasData(
@@ -67,13 +65,7 @@ public class AppDbContext : DbContext
             new Level { Id = 1, ExamId = 1, Code = "5.5", Description = "Band 5.5" },
             new Level { Id = 2, ExamId = 1, Code = "6.0", Description = "Band 6.0" },
             new Level { Id = 3, ExamId = 1, Code = "6.5", Description = "Band 6.5" },
-            new Level { Id = 4, ExamId = 1, Code = "7.0", Description = "Band 7.0" },
-            // JLPT
-            new Level { Id = 5, ExamId = 2, Code = "N5", Description = "N5" },
-            new Level { Id = 6, ExamId = 2, Code = "N4", Description = "N4" },
-            new Level { Id = 7, ExamId = 2, Code = "N3", Description = "N3" },
-            new Level { Id = 8, ExamId = 2, Code = "N2", Description = "N2" },
-            new Level { Id = 9, ExamId = 2, Code = "N1", Description = "N1" }
+            new Level { Id = 4, ExamId = 1, Code = "7.0", Description = "Band 7.0" }
         );
 
         // Levels IELTS theo mức định hướng của trang Roadmap (co tồn tại với band cũ)

@@ -19,7 +19,9 @@ public class ReferenceController : ControllerBase
     [HttpGet("languages")]
     public async Task<ActionResult<IEnumerable<Language>>> GetLanguages()
     {
-        return await _context.Languages.ToListAsync();
+        return await _context.Languages
+            .Where(l => l.Code == "EN")
+            .ToListAsync();
     }
 
     // GET: api/reference/exams
@@ -29,6 +31,7 @@ public class ReferenceController : ControllerBase
     {
         return await _context.Exams
             .Include(e => e.Levels)
+            .Where(e => e.Code == "IELTS")
             .OrderBy(e => e.Id)
             .Select(e => new
             {

@@ -1,7 +1,7 @@
 .auth-page {
   min-height: 100vh;
   display: flex;
-  background: linear-gradient(135deg, var(--primary) 0%, var(--primary-hover) 100%);
+  background: var(--bg);
   position: relative;
   overflow: hidden;
 }
@@ -32,24 +32,25 @@
 /* Left Side - Branding */
 .auth-branding {
   flex: 1;
-  color: white;
+  color: var(--text);
   display: flex;
   flex-direction: column;
-  gap: 24px;
+  gap: 20px;
 }
 
 .auth-logo {
-  font-size: 3rem;
+  font-size: 2.6rem;
   font-weight: 800;
+  color: var(--primary);
   display: flex;
   align-items: center;
   gap: 12px;
 }
 
 .auth-tagline {
-  font-size: 1.5rem;
+  font-size: 1.25rem;
   line-height: 1.6;
-  opacity: 0.95;
+  color: var(--text-muted);
 }
 
 .auth-features {
@@ -69,8 +70,9 @@
 .auth-feature-icon {
   width: 40px;
   height: 40px;
-  background: rgba(255, 255, 255, 0.2);
-  border-radius: 50%;
+  background: var(--surface);
+  border: 1.5px solid var(--border-ink);
+  border-radius: 10px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -84,10 +86,11 @@
 }
 
 .auth-card {
-  background: white;
-  border-radius: 24px;
-  padding: 48px;
-  box-shadow: 0 20px 60px rgba(31, 42, 68, 0.3);
+  background: var(--surface);
+  border: 2px solid var(--border-ink);
+  border-radius: 14px;
+  padding: 40px;
+  box-shadow: 4px 4px 0 rgba(28, 25, 23, 0.16);
 }
 
 .auth-tabs {

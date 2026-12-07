@@ -3,18 +3,14 @@ using server.Models;
 namespace server.Data;
 
 /// <summary>
-/// Dữ liệu seed từ vựng được port từ flashcards tĩnh của frontend:
-/// frontend/src/data/ieltsFlashcards.js (100 từ, 7 chủ đề) và
-/// frontend/src/data/jlptFlashcards.js (100 từ N5, 12 chủ đề).
+/// Dữ liệu seed từ vựng tiếng Anh IELTS (100 từ, 7 chủ đề) từ frontend/src/data/ieltsFlashcards.js.
 ///
 /// Mapping:
-/// - IELTS  -> LanguageId = 1 (EN), Level: beginner=10, intermediate=11, advanced=12, expert=13
-/// - JLPT   -> LanguageId = 2 (JP), Level: n5=5, n4=6, n3=7, n2=8, n1=9
-/// - JLPT có thêm field "reading" (kana) -> cột Reading
+/// - IELTS -> LanguageId = 1 (EN), Level: beginner=10, intermediate=11, advanced=12, expert=13
 /// </summary>
 public static class VocabularySeedData
 {
-    public static Vocabulary[] GetAll() => IeltsVocabulary.Concat(JlptVocabulary).ToArray();
+    public static Vocabulary[] GetAll() => IeltsVocabulary.ToArray();
 
     private static int IeltsLevelId(string? level) => level switch
     {
@@ -23,15 +19,6 @@ public static class VocabularySeedData
         "advanced" => 12,
         "expert" => 13,
         _ => 11
-    };
-
-    private static int JlptLevelId(string? level) => level switch
-    {
-        "n4" => 6,
-        "n3" => 7,
-        "n2" => 8,
-        "n1" => 9,
-        _ => 5 // n5
     };
 
     private static IEnumerable<Vocabulary> IeltsVocabulary =>
@@ -138,127 +125,12 @@ public static class VocabularySeedData
         mapIelts(100, "elaborate", "/ɪˈlæbəreɪt/", "trình bày chi tiết", "Could you elaborate on that?", "advanced", "communication"),
     ];
 
-    private static IEnumerable<Vocabulary> JlptVocabulary =>
-    [
-        mapJlpt(1, "一", "いち", "one, một", "一つ (ひとつ)", "n5", "numbers"),
-        mapJlpt(2, "二", "に", "two, hai", "二人 (ふたり)", "n5", "numbers"),
-        mapJlpt(3, "三", "さん", "three, ba", "三つ (みっつ)", "n5", "numbers"),
-        mapJlpt(4, "四", "よん/し", "four, bốn", "四時 (よじ)", "n5", "numbers"),
-        mapJlpt(5, "五", "ご", "five, năm", "五日 (いつか)", "n5", "numbers"),
-        mapJlpt(6, "今日", "きょう", "today, hôm nay", "今日は暑い", "n5", "time"),
-        mapJlpt(7, "明日", "あした", "tomorrow, ngày mai", "明日会いましょう", "n5", "time"),
-        mapJlpt(8, "昨日", "きのう", "yesterday, hôm qua", "昨日は雨でした", "n5", "time"),
-        mapJlpt(9, "毎日", "まいにち", "every day, mỗi ngày", "毎日勉強する", "n5", "time"),
-        mapJlpt(10, "今", "いま", "now, bây giờ", "今、忙しい", "n5", "time"),
-        mapJlpt(11, "食べる", "たべる", "to eat, ăn", "ご飯を食べる", "n5", "verbs"),
-        mapJlpt(12, "飲む", "のむ", "to drink, uống", "水を飲む", "n5", "verbs"),
-        mapJlpt(13, "見る", "みる", "to see/watch, xem", "テレビを見る", "n5", "verbs"),
-        mapJlpt(14, "聞く", "きく", "to listen/ask, nghe", "音楽を聞く", "n5", "verbs"),
-        mapJlpt(15, "話す", "はなす", "to speak, nói", "日本語を話す", "n5", "verbs"),
-        mapJlpt(16, "行く", "いく", "to go, đi", "学校に行く", "n5", "verbs"),
-        mapJlpt(17, "来る", "くる", "to come, đến", "友達が来る", "n5", "verbs"),
-        mapJlpt(18, "帰る", "かえる", "to return, về", "家に帰る", "n5", "verbs"),
-        mapJlpt(19, "買う", "かう", "to buy, mua", "本を買う", "n5", "verbs"),
-        mapJlpt(20, "読む", "よむ", "to read, đọc", "新聞を読む", "n5", "verbs"),
-        mapJlpt(21, "書く", "かく", "to write, viết", "手紙を書く", "n5", "verbs"),
-        mapJlpt(22, "勉強する", "べんきょうする", "to study, học", "日本語を勉強する", "n5", "verbs"),
-        mapJlpt(23, "働く", "はたらく", "to work, làm việc", "会社で働く", "n5", "verbs"),
-        mapJlpt(24, "休む", "やすむ", "to rest, nghỉ", "日曜日に休む", "n5", "verbs"),
-        mapJlpt(25, "寝る", "ねる", "to sleep, ngủ", "夜寝る", "n5", "verbs"),
-        mapJlpt(26, "父", "ちち", "father, bố", "私の父", "n5", "family"),
-        mapJlpt(27, "母", "はは", "mother, mẹ", "私の母", "n5", "family"),
-        mapJlpt(28, "兄", "あに", "older brother, anh trai", "私の兄", "n5", "family"),
-        mapJlpt(29, "姉", "あね", "older sister, chị gái", "私の姉", "n5", "family"),
-        mapJlpt(30, "弟", "おとうと", "younger brother, em trai", "私の弟", "n5", "family"),
-        mapJlpt(31, "妹", "いもうと", "younger sister, em gái", "私の妹", "n5", "family"),
-        mapJlpt(32, "友達", "ともだち", "friend, bạn bè", "友達と遊ぶ", "n5", "people"),
-        mapJlpt(33, "先生", "せんせい", "teacher, giáo viên", "日本語の先生", "n5", "people"),
-        mapJlpt(34, "学生", "がくせい", "student, học sinh", "大学生", "n5", "people"),
-        mapJlpt(35, "人", "ひと", "person, người", "いい人", "n5", "people"),
-        mapJlpt(36, "学校", "がっこう", "school, trường học", "学校に行く", "n5", "places"),
-        mapJlpt(37, "家", "いえ", "house, nhà", "家に帰る", "n5", "places"),
-        mapJlpt(38, "会社", "かいしゃ", "company, công ty", "会社で働く", "n5", "places"),
-        mapJlpt(39, "駅", "えき", "station, ga", "駅で待つ", "n5", "places"),
-        mapJlpt(40, "店", "みせ", "shop, cửa hàng", "コンビニの店", "n5", "places"),
-        mapJlpt(41, "病院", "びょういん", "hospital, bệnh viện", "病院に行く", "n5", "places"),
-        mapJlpt(42, "銀行", "ぎんこう", "bank, ngân hàng", "銀行でお金を下ろす", "n5", "places"),
-        mapJlpt(43, "レストラン", "レストラン", "restaurant, nhà hàng", "レストランで食べる", "n5", "places"),
-        mapJlpt(44, "図書館", "としょかん", "library, thư viện", "図書館で勉強する", "n5", "places"),
-        mapJlpt(45, "公園", "こうえん", "park, công viên", "公園で遊ぶ", "n5", "places"),
-        mapJlpt(46, "ご飯", "ごはん", "rice/meal, cơm", "ご飯を食べる", "n5", "food"),
-        mapJlpt(47, "パン", "パン", "bread, bánh mì", "パンを食べる", "n5", "food"),
-        mapJlpt(48, "水", "みず", "water, nước", "水を飲む", "n5", "food"),
-        mapJlpt(49, "お茶", "おちゃ", "tea, trà", "お茶を飲む", "n5", "food"),
-        mapJlpt(50, "コーヒー", "コーヒー", "coffee, cà phê", "コーヒーを飲む", "n5", "food"),
-        mapJlpt(51, "肉", "にく", "meat, thịt", "肉を食べる", "n5", "food"),
-        mapJlpt(52, "魚", "さかな", "fish, cá", "魚を食べる", "n5", "food"),
-        mapJlpt(53, "野菜", "やさい", "vegetables, rau", "野菜を食べる", "n5", "food"),
-        mapJlpt(54, "果物", "くだもの", "fruit, trái cây", "果物が好き", "n5", "food"),
-        mapJlpt(55, "卵", "たまご", "egg, trứng", "卵を食べる", "n5", "food"),
-        mapJlpt(56, "大きい", "おおきい", "big, lớn", "大きい家", "n5", "adjectives"),
-        mapJlpt(57, "小さい", "ちいさい", "small, nhỏ", "小さい犬", "n5", "adjectives"),
-        mapJlpt(58, "新しい", "あたらしい", "new, mới", "新しい車", "n5", "adjectives"),
-        mapJlpt(59, "古い", "ふるい", "old, cũ", "古い本", "n5", "adjectives"),
-        mapJlpt(60, "高い", "たかい", "expensive/tall, đắt/cao", "高い山", "n5", "adjectives"),
-        mapJlpt(61, "安い", "やすい", "cheap, rẻ", "安い店", "n5", "adjectives"),
-        mapJlpt(62, "良い", "いい/よい", "good, tốt", "いい天気", "n5", "adjectives"),
-        mapJlpt(63, "悪い", "わるい", "bad, xấu", "悪い人", "n5", "adjectives"),
-        mapJlpt(64, "暑い", "あつい", "hot, nóng", "暑い日", "n5", "adjectives"),
-        mapJlpt(65, "寒い", "さむい", "cold, lạnh", "寒い冬", "n5", "adjectives"),
-        mapJlpt(66, "楽しい", "たのしい", "fun, vui", "楽しい時間", "n5", "adjectives"),
-        mapJlpt(67, "難しい", "むずかしい", "difficult, khó", "難しい問題", "n5", "adjectives"),
-        mapJlpt(68, "易しい", "やさしい", "easy, dễ", "易しい問題", "n5", "adjectives"),
-        mapJlpt(69, "忙しい", "いそがしい", "busy, bận", "忙しい日", "n5", "adjectives"),
-        mapJlpt(70, "美味しい", "おいしい", "delicious, ngon", "美味しい料理", "n5", "adjectives"),
-        mapJlpt(71, "本", "ほん", "book, sách", "本を読む", "n5", "objects"),
-        mapJlpt(72, "車", "くるま", "car, xe hơi", "車で行く", "n5", "objects"),
-        mapJlpt(73, "電車", "でんしゃ", "train, tàu điện", "電車に乗る", "n5", "objects"),
-        mapJlpt(74, "バス", "バス", "bus, xe buýt", "バスで行く", "n5", "objects"),
-        mapJlpt(75, "自転車", "じてんしゃ", "bicycle, xe đạp", "自転車に乗る", "n5", "objects"),
-        mapJlpt(76, "時計", "とけい", "clock/watch, đồng hồ", "時計を見る", "n5", "objects"),
-        mapJlpt(77, "鞄", "かばん", "bag, túi xách", "鞄を持つ", "n5", "objects"),
-        mapJlpt(78, "傘", "かさ", "umbrella, ô", "傘を持つ", "n5", "objects"),
-        mapJlpt(79, "机", "つくえ", "desk, bàn", "机の上", "n5", "objects"),
-        mapJlpt(80, "椅子", "いす", "chair, ghế", "椅子に座る", "n5", "objects"),
-        mapJlpt(81, "窓", "まど", "window, cửa sổ", "窓を開ける", "n5", "objects"),
-        mapJlpt(82, "ドア", "ドア", "door, cửa", "ドアを開ける", "n5", "objects"),
-        mapJlpt(83, "部屋", "へや", "room, phòng", "部屋に入る", "n5", "objects"),
-        mapJlpt(84, "テレビ", "テレビ", "TV, ti vi", "テレビを見る", "n5", "objects"),
-        mapJlpt(85, "電話", "でんわ", "telephone, điện thoại", "電話をかける", "n5", "objects"),
-        mapJlpt(86, "天気", "てんき", "weather, thời tiết", "いい天気", "n5", "nature"),
-        mapJlpt(87, "雨", "あめ", "rain, mưa", "雨が降る", "n5", "nature"),
-        mapJlpt(88, "雪", "ゆき", "snow, tuyết", "雪が降る", "n5", "nature"),
-        mapJlpt(89, "風", "かぜ", "wind, gió", "風が強い", "n5", "nature"),
-        mapJlpt(90, "空", "そら", "sky, bầu trời", "青い空", "n5", "nature"),
-        mapJlpt(91, "海", "うみ", "sea, biển", "海で泳ぐ", "n5", "nature"),
-        mapJlpt(92, "山", "やま", "mountain, núi", "山に登る", "n5", "nature"),
-        mapJlpt(93, "川", "かわ", "river, sông", "川で遊ぶ", "n5", "nature"),
-        mapJlpt(94, "花", "はな", "flower, hoa", "花が咲く", "n5", "nature"),
-        mapJlpt(95, "木", "き", "tree, cây", "木が多い", "n5", "nature"),
-        mapJlpt(96, "犬", "いぬ", "dog, chó", "犬を飼う", "n5", "animals"),
-        mapJlpt(97, "猫", "ねこ", "cat, mèo", "猫が好き", "n5", "animals"),
-        mapJlpt(98, "鳥", "とり", "bird, chim", "鳥が飛ぶ", "n5", "animals"),
-        mapJlpt(99, "色", "いろ", "color, màu sắc", "好きな色", "n5", "common"),
-        mapJlpt(100, "名前", "なまえ", "name, tên", "名前を書く", "n5", "common"),
-    ];
-
     private static Vocabulary mapIelts(int id, string word, string pronunciation, string meaning, string example, string level, string category) => new()
     {
         LanguageId = 1,
         LevelId = IeltsLevelId(level),
         Word = word,
         Pronunciation = pronunciation,
-        Meaning = meaning,
-        Example = example,
-        Category = category,
-    };
-
-    private static Vocabulary mapJlpt(int id, string word, string reading, string meaning, string example, string level, string category) => new()
-    {
-        LanguageId = 2,
-        LevelId = JlptLevelId(level),
-        Word = word,
-        Reading = reading,
         Meaning = meaning,
         Example = example,
         Category = category,
